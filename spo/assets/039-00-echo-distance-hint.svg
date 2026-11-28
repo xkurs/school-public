@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="344" viewBox="0 0 440 344" role="img" aria-labelledby="title desc">
+  <title id="title">Расстояние по эху</title>
+  <desc id="desc">Блок-схема с пропусками для самостоятельной работы. Следуйте подписям на стрелках и заполните условия или действия.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#24627d"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="438" height="342" rx="15" fill="#fff" stroke="#c9dce4"/>
+  <g fill="none" stroke="#24627d" stroke-width="2.2" marker-end="url(#arrow)">
+    <path d="M135 60V82"/>
+    <path d="M250 123H278"/>
+    <path d="M135 164V192"/>
+    <path d="M135 274V289"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, sans-serif" fill="#123247">
+    <rect x="20" y="18" width="230" height="42" rx="15" fill="#e7f4fa" stroke="#397894" stroke-width="1.6"/>
+    <text x="135" y="45" font-size="17">Строка с задержкой</text>
+    <path d="M135 82L250 123L135 164L20 123Z" fill="#fff2d6" stroke="#9a641d" stroke-width="1.6"/>
+    <text x="135" y="121" font-size="17" font-weight="600">Задержка допустима?</text>
+    <text x="135" y="141" font-size="15">Условие: ?</text>
+    <text x="264" y="114" font-size="15" font-weight="700">Нет</text>
+    <text x="158" y="184" font-size="16" font-weight="700">Да</text>
+    <rect x="278" y="102" width="152" height="42" rx="15" fill="#e7f4fa" stroke="#397894" stroke-width="1.6"/>
+    <text x="354" y="129" font-size="17">Сообщить об ошибке</text>
+    <rect x="17" y="192" width="236" height="82" rx="12" fill="#fff2d6" stroke="#9a641d" stroke-width="1.6"/>
+    <text x="135" y="240" font-size="17" font-weight="600">Расстояние = задержка × ?</text>
+    <rect x="26" y="289" width="218" height="42" rx="15" fill="#e2f3eb" stroke="#287355" stroke-width="1.6"/>
+    <text x="135" y="316" font-size="17">Вывести расстояние</text>
+  </g>
+</svg>
