@@ -14,7 +14,8 @@
   <script defer src="../assets/offline.js"></script>
   <script defer src="../assets/quotes.js"></script>
   
-  
+  <script src="../assets/math.js"></script>
+<script defer src="../assets/mathjax/es5/tex-svg.js"></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main-content">К содержанию</a>
@@ -39,36 +40,87 @@
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="разделение-задачи-на-функции-и-обработка-неверных-значений">Разделение задачи на функции и обработка неверных значений</h1>
-<p>Напишите программу, которая получает длину и ширину прямоугольника как текст, проверяет обе стороны и выводит площадь или сообщение об ошибке. Примените <a href="038-kotlin-functions-and-nullable-types.html">функции и тип <code>Int?</code></a> из предыдущей пары. Запускайте Kotlin/JVM в OpenIDE или Kotlin Playground. Для каждого опыта меняйте строки в <code>main</code> и сохраняйте решение в файле <code>Rectangle.kt</code>.</p>
+<p>В каждой задаче выделите функции для проверки текстовых данных и для расчёта или принятия решения. Примените <a href="038-kotlin-functions-and-nullable-types.html">функции и тип <code>Int?</code></a> из предыдущей пары. Храните решения в отдельных файлах <code>.kt</code> и запускайте их по одному в OpenIDE или Kotlin Playground в режиме JVM. Начните с прямоугольника, затем проверьте существование треугольника и посчитайте стоимость заказа с доставкой. Перед каждым запуском с новыми строками в <code>main</code> предскажите вывод.</p>
 <nav aria-label="Содержание" class="article-contents">
 <p class="callout-title">Содержание</p><ul>
 <li><a href="039-kotlin-functions-and-invalid-input.html#%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80">Демонстрационный пример</a></li>
-<li><a href="039-kotlin-functions-and-invalid-input.html#%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8">Условия задачи</a></li>
-<li><a href="039-kotlin-functions-and-invalid-input.html#%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D0%B5-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%83-%D0%BC%D0%B5%D0%B6%D0%B4%D1%83-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F%D0%BC%D0%B8">Разделите работу между функциями</a></li>
-<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83">Проверьте программу</a></li>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0-1-%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C-%D0%BF%D1%80%D1%8F%D0%BC%D0%BE%D1%83%D0%B3%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0">Задача 1. Площадь прямоугольника</a></li>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0-2-%D1%81%D1%83%D1%89%D0%B5%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82-%D0%BB%D0%B8-%D1%82%D1%80%D0%B5%D1%83%D0%B3%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA">Задача 2. Существует ли треугольник</a></li>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0-3-%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C-%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0-%D1%81-%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%BE%D0%B9">Задача 3. Стоимость заказа с доставкой</a></li>
 <li><a href="039-kotlin-functions-and-invalid-input.html#%D0%BF%D0%BE%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82">Покажите результат</a></li>
 </ul>
 </nav>
 <h2 id="демонстрационный-пример">Демонстрационный пример</h2>
-<p>В задаче о НОД из <a href="037-kotlin-actions-and-boundary-tests.html">пары 37</a> нужно было проверять делимость. Вынесем одну такую проверку в функцию. <code>isDivisor</code> возвращает <code>Boolean</code>, а <code>main</code> решает, что делать с полученным значением.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">isDivisor</span><span class="p">(</span><span class="n">number</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">divisor</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">divisor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">divisor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span>
+<p>Найдём действительные корни уравнения <span class="arithmatex">\(ax^2+bx+c=0\)</span>. Функция <code>discriminant</code> вычисляет и возвращает дискриминант <span class="arithmatex">\(D=b^2-4ac\)</span>. В <code>main</code> проверяем коэффициент <code>a</code>, а затем по знаку <code>D</code> определяем, сколько корней нужно вывести.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">kotlin.math.sqrt</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">discriminant</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="p">):</span><span class="w"> </span><span class="kt">Double</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span>
 <span class="p">}</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">isDivisor</span><span class="p">(</span><span class="m">18</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">))</span>
-<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">isDivisor</span><span class="p">(</span><span class="m">18</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">))</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">5.0</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6.0</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;При a = 0 уравнение не квадратное&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">discriminant</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">denominator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span>
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0.0</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Действительных корней нет&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">d</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0.0</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Один действительный корень: </span><span class="si">${</span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">denominator</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">sqrtD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">x1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">sqrtD</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">denominator</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sqrtD</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">denominator</span>
+<span class="w">            </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Два действительных корня: </span><span class="si">$</span><span class="n">x1</span><span class="s"> и </span><span class="si">$</span><span class="n">x2</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Предскажите обе строки вывода, затем запустите пример отдельно. Объясните, почему при <code>isDivisor(18, 0)</code> выражение с <code>%</code> пропускается. В своём задании примените тот же приём: сначала проверьте данные, а затем выполните вычисление.</p>
-<h2 id="условия-задачи">Условия задачи</h2>
-<p>Длина и ширина задаются строками в <code>main</code>. Разрешите пробелы по краям строки и целые значения от 1 до 100 включительно. Стороны заданы в сантиметрах. Если обе допустимы, выведите <code>Площадь: 24 см²</code> для длины <code>"6"</code> и ширины <code>"4"</code>.</p>
+<p>Для <span class="arithmatex">\(x^2-5x+6=0\)</span> дискриминант равен <span class="arithmatex">\(1\)</span>, поэтому программа выводит два корня: <code>2.0</code> и <code>3.0</code>. Проверьте остальные ветки. Меняйте коэффициенты в <code>main</code> и предсказывайте результат перед запуском.</p>
+<table>
+<thead>
+<tr>
+<th><code>a</code></th>
+<th><code>b</code></th>
+<th><code>c</code></th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1.0</code></td>
+<td><code>-4.0</code></td>
+<td><code>4.0</code></td>
+<td>Дискриминант равен нулю.</td>
+</tr>
+<tr>
+<td><code>1.0</code></td>
+<td><code>0.0</code></td>
+<td><code>1.0</code></td>
+<td>Дискриминант отрицательный.</td>
+</tr>
+<tr>
+<td><code>0.0</code></td>
+<td><code>2.0</code></td>
+<td><code>-4.0</code></td>
+<td>Уравнение перестаёт быть квадратным.</td>
+</tr>
+</tbody>
+</table>
+<p>Объясните, почему <code>sqrt(d)</code> вызывается только при положительном дискриминанте. В задании с прямоугольником примените тот же принцип: сначала проверьте данные, затем передайте их в функцию вычисления.</p>
+<h2 id="задача-1-площадь-прямоугольника">Задача 1. Площадь прямоугольника</h2>
+<p>Сохраните решение как <code>Rectangle.kt</code>. Длина и ширина задаются строками в <code>main</code>. Разрешите пробелы по краям строки и целые значения от 1 до 100 включительно. Стороны заданы в сантиметрах. Если обе допустимы, выведите <code>Площадь: 24 см²</code> для длины <code>"6"</code> и ширины <code>"4"</code>.</p>
 <p>При неверной длине выведите <code>Длина должна быть целым числом от 1 до 100</code>. Если длина верна, но ширина неверна, выведите <code>Ширина должна быть целым числом от 1 до 100</code>. За один запуск выведите ровно одну строку. Если неверны обе стороны, сообщение должно быть о длине.</p>
 <aside class="callout" data-callout="important">
 <p class="callout-title">Сначала проверка, потом вычисление</p><p>Строка <code>"0"</code> преобразуется в число, но ноль выходит за допустимый диапазон. Строка <code>"2.5"</code> не преобразуется в <code>Int</code>. В обоих случаях площадь вычислять нельзя.</p>
 </aside>
-<h2 id="разделите-работу-между-функциями">Разделите работу между функциями</h2>
+<h3 id="разделите-работу-между-функциями">Разделите работу между функциями</h3>
 <ol>
 <li>Напишите <code>parseSide(text: String): Int?</code>. Уберите пробелы по краям через <code>trim()</code>, затем попробуйте преобразовать строку через <code>toIntOrNull()</code>. Если преобразование не удалось или число вне диапазона, верните <code>null</code>. В остальных случаях верните число.</li>
 <li>Напишите <code>rectangleArea(length: Int, width: Int): Int</code>. Передайте ей две уже проверенные стороны и верните их произведение.</li>
@@ -84,7 +136,7 @@
 <details class="callout" data-callout="tip">
 <summary class="callout-title">Блок-схема-подсказка к функции <code>parseSide</code></summary><p><img alt="После преобразования строки сначала проверьте наличие числа, затем его допустимость. Определите, что вернуть в каждом случае." src="assets/039-00-parse-side-hint.svg"></p>
 </details>
-<h2 id="проверьте-программу">Проверьте программу</h2>
+<h3 id="проверьте-программу">Проверьте программу</h3>
 <p>Перед каждым запуском запишите ожидаемую строку вывода. Сравните её с результатом. Кавычки обозначают границы строки в Kotlin. В последней строке таблицы между кавычками нет символов.</p>
 <table>
 <thead>
@@ -128,9 +180,88 @@
 </tbody>
 </table>
 <p>Если вывод отличается от прогноза, найдите, где возникает расхождение: при преобразовании строки, проверке диапазона или вычислении. После правки сначала повторите запуск с теми же данными.</p>
+<h2 id="задача-2-существует-ли-треугольник">Задача 2. Существует ли треугольник</h2>
+<p>Сохраните решение как <code>Triangle.kt</code>. Задайте в <code>main</code> три строки со сторонами <code>a</code>, <code>b</code>, <code>c</code>. Перенесите <code>parseSide</code> из первой задачи в этот файл: каждая сторона должна быть целым числом от 1 до 100 включительно, пробелы по краям разрешены. Если хотя бы одна строка не прошла проверку, выведите <code>Каждая сторона должна быть целым числом от 1 до 100</code> и завершите работу.</p>
+<p>Напишите <code>canFormTriangle(a: Int, b: Int, c: Int): Boolean</code>. Три стороны образуют треугольник, если сумма любых двух строго больше третьей. Порядок сторон может быть любым. В <code>main</code> выведите <code>Треугольник существует</code> или <code>Треугольник не существует</code> по результату функции.</p>
+<details class="callout" data-callout="tip">
+<summary class="callout-title">Блок-схема-подсказка к <code>canFormTriangle</code></summary><p><img alt="Функция получает три проверенные стороны. В ромбе нужно записать условие, а затем определить результат веток «да» и «нет»." src="assets/039-00-triangle-hint.svg"></p>
+</details>
+<table>
+<thead>
+<tr>
+<th>Строки с длинами</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"3"</code>, <code>"4"</code>, <code>"5"</code></td>
+<td>Стороны обычного треугольника.</td>
+</tr>
+<tr>
+<td><code>"2"</code>, <code>"3"</code>, <code>"5"</code></td>
+<td>Сумма двух сторон равна третьей.</td>
+</tr>
+<tr>
+<td><code>"6"</code>, <code>"2"</code>, <code>"3"</code></td>
+<td>Самая длинная сторона введена первой.</td>
+</tr>
+<tr>
+<td><code>"3"</code>, <code>"кот"</code>, <code>"5"</code></td>
+<td>Одна из строк не преобразуется в число.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="задача-3-стоимость-заказа-с-доставкой">Задача 3. Стоимость заказа с доставкой</h2>
+<p>Сохраните решение как <code>OrderTotal.kt</code>. Задайте в <code>main</code> две строки: цену одного товара в целых рублях от 1 до 10 000 и количество от 1 до 100. Разрешите пробелы по краям. Если один из параметров неверен, выведите <code>Проверьте цену и количество</code> и завершите работу.</p>
+<p>Доставка стоит 150 руб. при стоимости товаров меньше 1 000 руб. Начиная с 1 000 руб. доставка бесплатная. Выведите одну строку вида <code>К оплате: 950 руб.</code>. Такой результат должен получиться при цене 400 руб. и количестве 2.</p>
+<ol>
+<li>Напишите <code>parseInRange(text: String, min: Int, max: Int): Int?</code> и вызовите её для цены и количества с разными пределами.</li>
+<li>Напишите <code>deliveryFee(subtotal: Int): Int</code>. Она получает стоимость товаров и возвращает цену доставки.</li>
+<li>В <code>main</code> проверьте значения, вычислите стоимость товаров и прибавьте результат <code>deliveryFee</code>.</li>
+</ol>
+<details class="callout" data-callout="tip">
+<summary class="callout-title">Блок-схема-подсказка к <code>deliveryFee</code></summary><p><img alt="Функция получает стоимость товаров. В ромбе нужно записать условие бесплатной доставки и определить возвращаемую сумму для каждой ветки." src="assets/039-00-delivery-fee-hint.svg"></p>
+</details>
+<table>
+<thead>
+<tr>
+<th>Цена</th>
+<th>Количество</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>" 999 "</code></td>
+<td><code>"1"</code></td>
+<td>Стоимость товаров на рубль ниже порога.</td>
+</tr>
+<tr>
+<td><code>"500"</code></td>
+<td><code>"2"</code></td>
+<td>Стоимость товаров ровно 1 000 руб.</td>
+</tr>
+<tr>
+<td><code>"1001"</code></td>
+<td><code>"1"</code></td>
+<td>Стоимость товаров на рубль выше порога.</td>
+</tr>
+<tr>
+<td><code>"10001"</code></td>
+<td><code>"1"</code></td>
+<td>Цена выше допустимого значения.</td>
+</tr>
+<tr>
+<td><code>"500"</code></td>
+<td><code>"0"</code></td>
+<td>Количество ниже допустимого значения.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="покажите-результат">Покажите результат</h2>
-<p>Покажите файл <code>Rectangle.kt</code> и результаты двух запусков: с допустимыми сторонами и с ошибкой в одной из них. Объясните, зачем <code>parseSide</code> возвращает <code>Int?</code>, где выполнение <code>main</code> завершается при ошибке и почему <code>rectangleArea</code> получает <code>Int</code>. По просьбе преподавателя измените одну входную строку, назовите ожидаемый вывод и выполните ещё один запуск.</p>
-<p>Если запуск недоступен в обеих средах, сохраните <code>.kt</code>, запишите ожидаемые строки для таблицы и отметьте «без запуска».</p></main>
+<p>Покажите, какие задачи успели решить. Для одной решённой задачи откройте файл <code>.kt</code> и покажите два запуска: с допустимыми данными и с ошибкой. Объясните, какая функция проверяет данные и что возвращает. Затем придумайте ещё один граничный случай, назовите ожидаемый вывод и запустите программу с новыми данными.</p>
+<p>Если запуск недоступен в обеих средах, сохраните <code>.kt</code>, запишите ожидаемые строки для проверенных вручную наборов и отметьте «без запуска».</p></main>
     <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../index.html">Старт</a></li><li><a href="index.html">СПО</a></li><li aria-current="page">Разделение задачи на функции и обработка неверных значений</li></ol></nav>
   </div>
 </body>

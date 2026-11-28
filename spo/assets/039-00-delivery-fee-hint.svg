@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="285" viewBox="0 0 420 285" role="img" aria-labelledby="title desc">
+  <title id="title">Подсказка к функции deliveryFee</title>
+  <desc id="desc">Функция получает стоимость товаров. В ромбе требуется записать условие бесплатной доставки, затем определить возвращаемое значение для каждой ветки.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#24627d"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="418" height="283" rx="15" fill="#fff" stroke="#c9dce4"/>
+  <g fill="none" stroke="#24627d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M210 61V84"/>
+    <path d="M47 144H32V190H102V218"/>
+    <path d="M373 144H388V190H318V218"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, sans-serif" fill="#123247">
+    <rect x="67" y="17" width="286" height="44" rx="20" fill="#e7f4fa" stroke="#397894" stroke-width="1.6"/>
+    <text x="210" y="45" font-size="19" font-weight="600">Стоимость товаров</text>
+    <path d="M210 84L373 144L210 204L47 144Z" fill="#fff2d6" stroke="#9a641d" stroke-width="1.6"/>
+    <text x="210" y="142" font-size="18" font-weight="600">Доставка бесплатная?</text>
+    <text x="210" y="166" font-size="16">Условие: ?</text>
+    <text x="64" y="179" font-size="18" font-weight="700">Да</text>
+    <text x="353" y="179" font-size="18" font-weight="700">Нет</text>
+    <rect x="26" y="218" width="152" height="47" rx="18" fill="#e2f3eb" stroke="#287355" stroke-width="1.6"/>
+    <rect x="242" y="218" width="152" height="47" rx="18" fill="#e7f4fa" stroke="#397894" stroke-width="1.6"/>
+    <text x="102" y="248" font-size="19">Вернуть ?</text>
+    <text x="318" y="248" font-size="19">Вернуть ?</text>
+  </g>
+</svg>
