@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="366" viewBox="0 0 420 366" role="img" aria-labelledby="title desc">
+  <title id="title">Подсказка к функции parseSide</title>
+  <desc id="desc">Убрать крайние пробелы и попробовать получить целое число. Если числа нет или оно вне диапазона, перейти в ветку ошибки. Иначе перейти в ветку успеха. Что вернуть в каждой ветке, нужно определить самостоятельно.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#24627d"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="418" height="364" rx="15" fill="#fff" stroke="#c9dce4"/>
+  <g fill="none" stroke="#24627d" stroke-width="2.2" marker-end="url(#arrow)">
+    <path d="M149 80V100"/>
+    <path d="M149 168V194"/>
+    <path d="M149 274V292"/>
+    <path d="M263 134H346V292"/>
+    <path d="M263 234H346"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, sans-serif" fill="#123247">
+    <rect x="25" y="16" width="248" height="64" rx="8" fill="#e7f4fa" stroke="#397894" stroke-width="1.6"/>
+    <text x="149" y="41" font-size="18">Убрать крайние пробелы</text>
+    <text x="149" y="64" font-size="18">и попробовать получить число</text>
+    <path d="M149 100L263 134L149 168L35 134Z" fill="#fff2d6" stroke="#9a641d" stroke-width="1.6"/>
+    <text x="149" y="140" font-size="19" font-weight="600">Есть число?</text>
+    <path d="M149 194L263 234L149 274L35 234Z" fill="#fff2d6" stroke="#9a641d" stroke-width="1.6"/>
+    <text x="149" y="230" font-size="18" font-weight="600">Число</text>
+    <text x="149" y="250" font-size="18" font-weight="600">в диапазоне?</text>
+    <text x="171" y="186" font-size="17" font-weight="700">Да</text>
+    <text x="171" y="289" font-size="17" font-weight="700">Да</text>
+    <text x="294" y="125" font-size="17" font-weight="700">Нет</text>
+    <text x="294" y="225" font-size="17" font-weight="700">Нет</text>
+    <rect x="64" y="292" width="170" height="58" rx="19" fill="#e2f3eb" stroke="#287355" stroke-width="1.6"/>
+    <text x="149" y="329" font-size="18">Успех → вернуть ?</text>
+    <rect x="278" y="292" width="136" height="58" rx="19" fill="#fceae4" stroke="#a35643" stroke-width="1.6"/>
+    <text x="346" y="318" font-size="18">Ошибка</text>
+    <text x="346" y="339" font-size="17">Вернуть ?</text>
+  </g>
+</svg>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Разделение задачи на функции и обработка неверных значений — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/spo/039-kotlin-functions-and-invalid-input.html">
+  <link rel="icon" href="../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/offline.js"></script>
+  <script defer src="../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../assets/icons/header-tree.png" alt=".">site</span></p>
+    <section class="site-updates" id="site-updates" hidden aria-label="Обновление сайта">
+      <figure class="site-quote" id="daily-quote" hidden>
+        <blockquote>
+          <details class="quote-disclosure" data-quote-disclosure>
+            <summary lang="la" data-quote-latin></summary>
+            <p class="quote-translation" data-quote-translation lang="ru"></p>
+          </details>
+        </blockquote>
+        <figcaption><cite><a data-quote-source></a></cite></figcaption>
+      </figure>
+    </section>
+    <nav class="site-section-links" aria-label="Разделы сайта">
+      <a href="index.html">СПО</a>
+      <a href="../topics/index.html">Школа</a>
+      <a href="../qr.html">QR</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="разделение-задачи-на-функции-и-обработка-неверных-значений">Разделение задачи на функции и обработка неверных значений</h1>
+<p>Напишите программу, которая получает длину и ширину прямоугольника как текст, проверяет обе стороны и выводит площадь или сообщение об ошибке. Примените <a href="038-kotlin-functions-and-nullable-types.html">функции и тип <code>Int?</code></a> из предыдущей пары. Запускайте Kotlin/JVM в OpenIDE или Kotlin Playground. Для каждого опыта меняйте строки в <code>main</code> и сохраняйте решение в файле <code>Rectangle.kt</code>.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><ul>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80">Демонстрационный пример</a></li>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8">Условия задачи</a></li>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D0%B5-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%83-%D0%BC%D0%B5%D0%B6%D0%B4%D1%83-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F%D0%BC%D0%B8">Разделите работу между функциями</a></li>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83">Проверьте программу</a></li>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%BF%D0%BE%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82">Покажите результат</a></li>
+</ul>
+</nav>
+<h2 id="демонстрационный-пример">Демонстрационный пример</h2>
+<p>В задаче о НОД из <a href="037-kotlin-actions-and-boundary-tests.html">пары 37</a> нужно было проверять делимость. Вынесем одну такую проверку в функцию. <code>isDivisor</code> возвращает <code>Boolean</code>, а <code>main</code> решает, что делать с полученным значением.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">isDivisor</span><span class="p">(</span><span class="n">number</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">divisor</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">divisor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">divisor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">isDivisor</span><span class="p">(</span><span class="m">18</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">))</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">isDivisor</span><span class="p">(</span><span class="m">18</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">))</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Предскажите обе строки вывода, затем запустите пример отдельно. Объясните, почему при <code>isDivisor(18, 0)</code> выражение с <code>%</code> пропускается. В своём задании примените тот же приём: сначала проверьте данные, а затем выполните вычисление.</p>
+<h2 id="условия-задачи">Условия задачи</h2>
+<p>Длина и ширина задаются строками в <code>main</code>. Разрешите пробелы по краям строки и целые значения от 1 до 100 включительно. Стороны заданы в сантиметрах. Если обе допустимы, выведите <code>Площадь: 24 см²</code> для длины <code>"6"</code> и ширины <code>"4"</code>.</p>
+<p>При неверной длине выведите <code>Длина должна быть целым числом от 1 до 100</code>. Если длина верна, но ширина неверна, выведите <code>Ширина должна быть целым числом от 1 до 100</code>. За один запуск выведите ровно одну строку. Если неверны обе стороны, сообщение должно быть о длине.</p>
+<aside class="callout" data-callout="important">
+<p class="callout-title">Сначала проверка, потом вычисление</p><p>Строка <code>"0"</code> преобразуется в число, но ноль выходит за допустимый диапазон. Строка <code>"2.5"</code> не преобразуется в <code>Int</code>. В обоих случаях площадь вычислять нельзя.</p>
+</aside>
+<h2 id="разделите-работу-между-функциями">Разделите работу между функциями</h2>
+<ol>
+<li>Напишите <code>parseSide(text: String): Int?</code>. Уберите пробелы по краям через <code>trim()</code>, затем попробуйте преобразовать строку через <code>toIntOrNull()</code>. Если преобразование не удалось или число вне диапазона, верните <code>null</code>. В остальных случаях верните число.</li>
+<li>Напишите <code>rectangleArea(length: Int, width: Int): Int</code>. Передайте ей две уже проверенные стороны и верните их произведение.</li>
+<li>В <code>main</code> вызовите <code>parseSide</code> для длины. При <code>null</code> выведите сообщение о длине и завершите <code>main</code> через <code>return</code>. Повторите проверку для ширины. Если выполнение дошло до вызова <code>rectangleArea</code>, обе переменные уже прошли проверку на <code>null</code>.</li>
+</ol>
+<p>Начните с этих данных в своём файле.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lengthText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;6&quot;</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">widthText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;4&quot;</span>
+<span class="w">    </span><span class="c1">// Здесь вызовите функции и выведите результат.</span>
+<span class="p">}</span>
+</code></pre></div>
+<details class="callout" data-callout="tip">
+<summary class="callout-title">Блок-схема-подсказка к функции <code>parseSide</code></summary><p><img alt="После преобразования строки сначала проверьте наличие числа, затем его допустимость. Определите, что вернуть в каждом случае." src="assets/039-00-parse-side-hint.svg"></p>
+</details>
+<h2 id="проверьте-программу">Проверьте программу</h2>
+<p>Перед каждым запуском запишите ожидаемую строку вывода. Сравните её с результатом. Кавычки обозначают границы строки в Kotlin. В последней строке таблицы между кавычками нет символов.</p>
+<table>
+<thead>
+<tr>
+<th>Длина</th>
+<th>Ширина</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"6"</code></td>
+<td><code>"4"</code></td>
+<td>Обычный расчёт площади.</td>
+</tr>
+<tr>
+<td><code>"1"</code></td>
+<td><code>" 100 "</code></td>
+<td>Обе границы допустимы, пробелы по краям убираются.</td>
+</tr>
+<tr>
+<td><code>"0"</code></td>
+<td><code>"4"</code></td>
+<td>Число ниже нижней границы.</td>
+</tr>
+<tr>
+<td><code>"6"</code></td>
+<td><code>"101"</code></td>
+<td>Число выше верхней границы.</td>
+</tr>
+<tr>
+<td><code>"6"</code></td>
+<td><code>"2.5"</code></td>
+<td>Десятичная дробь вместо целого числа.</td>
+</tr>
+<tr>
+<td><code>""</code></td>
+<td><code>"кот"</code></td>
+<td>Обе строки неверны, срабатывает проверка длины.</td>
+</tr>
+</tbody>
+</table>
+<p>Если вывод отличается от прогноза, найдите, где возникает расхождение: при преобразовании строки, проверке диапазона или вычислении. После правки сначала повторите запуск с теми же данными.</p>
+<h2 id="покажите-результат">Покажите результат</h2>
+<p>Покажите файл <code>Rectangle.kt</code> и результаты двух запусков: с допустимыми сторонами и с ошибкой в одной из них. Объясните, зачем <code>parseSide</code> возвращает <code>Int?</code>, где выполнение <code>main</code> завершается при ошибке и почему <code>rectangleArea</code> получает <code>Int</code>. По просьбе преподавателя измените одну входную строку, назовите ожидаемый вывод и выполните ещё один запуск.</p>
+<p>Если запуск недоступен в обеих средах, сохраните <code>.kt</code>, запишите ожидаемые строки для таблицы и отметьте «без запуска».</p></main>
+    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../index.html">Старт</a></li><li><a href="index.html">СПО</a></li><li aria-current="page">Разделение задачи на функции и обработка неверных значений</li></ol></nav>
+  </div>
+</body>
+</html>
