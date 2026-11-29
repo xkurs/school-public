@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Модель данных и операции со списком записей — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/spo/041-kotlin-route-list-operations.html">
+  <link rel="icon" href="../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/offline.js"></script>
+  
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../assets/icons/header-tree.png" alt=".">site</span></p>
+    <nav class="site-section-links" aria-label="Разделы сайта">
+      <a href="../index.html">Старт</a>
+      <a href="../calendar/index.html">Календарь</a>
+      <a href="index.html">СПО</a>
+      <a href="../topics/index.html">Школа</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="модель-данных-и-операции-со-списком-записей">Модель данных и операции со списком записей</h1>
+<p>На <a href="040-kotlin-classes-and-collections.html">предыдущей паре</a> мы описали остановку с помощью <code>data class Stop</code> и меняли записи в списке. Сегодня соберём небольшой консольный маршрут для школьной экскурсии и напишем команду, которая меняет длительность остановки по её номеру в маршруте. На экране первая остановка имеет номер <code>1</code>, а в Kotlin её индекс равен <code>0</code>. Программа должна корректно обработать и номер, которого в маршруте нет.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><ul>
+<li><a href="041-kotlin-route-list-operations.html#%D0%BA%D0%B0%D0%BA-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C-%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B8-%D1%81-%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8">Как показать остановки с номерами</a></li>
+<li><a href="041-kotlin-route-list-operations.html#%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82">Исходный маршрут</a></li>
+<li><a href="041-kotlin-route-list-operations.html#%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D1%88%D0%B0%D0%B3%D0%B0%D0%BC">Задание по шагам</a></li>
+<li><a href="041-kotlin-route-list-operations.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B">Проверка программы</a></li>
+<li><a href="041-kotlin-route-list-operations.html#%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B">Показ работы</a></li>
+</ul>
+</nav>
+<h2 id="как-показать-остановки-с-номерами">Как показать остановки с номерами</h2>
+<p>На маршруте по выставке есть два зала. Порядок элементов уже задан списком, поэтому номер для показа можно получить из индекса: <code>index + 1</code>. Свойство <code>stops.indices</code> даёт диапазон действительных индексов списка. Для двух элементов это индексы <code>0</code> и <code>1</code>.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Stop</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">printRoute</span><span class="p">(</span><span class="n">stops</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Stop</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">stops</span><span class="p">.</span><span class="na">indices</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stops</span><span class="o">[</span><span class="n">index</span><span class="o">]</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;</span><span class="si">$</span><span class="n">number</span><span class="s">. </span><span class="si">${</span><span class="n">stop</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s"> — </span><span class="si">${</span><span class="n">stop</span><span class="p">.</span><span class="na">minutes</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">exhibition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Зал карт&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">),</span><span class="w"> </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Зал макетов&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">))</span>
+<span class="w">    </span><span class="n">printRoute</span><span class="p">(</span><span class="n">exhibition</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">1. Зал карт — 6 мин
+2. Зал макетов — 9 мин
+</code></pre></div>
+<p>Функции <code>printRoute</code> достаточно параметра типа <code>List&lt;Stop&gt;</code>: она читает список и выводит записи. Для изменения длительности понадобится <code>MutableList&lt;Stop&gt;</code>. Если пользователь назвал номер <code>2</code>, для обращения к списку нужно выполнить обратное преобразование: <code>2 - 1 = 1</code>.</p>
+<h2 id="исходный-маршрут">Исходный маршрут</h2>
+<p>Время указано для каждой остановки. Время переходов между ними в этой модели не учитывается.</p>
+<table>
+<thead>
+<tr>
+<th>Номер</th>
+<th>Остановка</th>
+<th style="text-align: right;">Время, мин</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Школьный двор</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Музей</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Парк</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+<p>В OpenIDE используйте проект Kotlin/JVM. Можно также запустить программу в Kotlin Playground в режиме JVM. Для практики замените пример с выставкой целиком или откройте новый проект Kotlin/JVM, чтобы в программе осталось по одному объявлению <code>Stop</code> и <code>main</code>.</p>
+<details>
+<summary>Заготовка для первого запуска</summary>
+<p>Если вы уже создали маршрут самостоятельно, переходите к заданию. Эта заготовка выводит исходный маршрут и его суммарное время.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Stop</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">totalMinutes</span><span class="p">(</span><span class="n">stops</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Stop</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">stops</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">stop</span><span class="p">.</span><span class="na">minutes</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">total</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Школьный двор&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Музей&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Парк&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">route</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">stop</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s"> — </span><span class="si">${</span><span class="n">stop</span><span class="p">.</span><span class="na">minutes</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Итого: </span><span class="si">${</span><span class="n">totalMinutes</span><span class="p">(</span><span class="n">route</span><span class="p">)</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+<h2 id="задание-по-шагам">Задание по шагам</h2>
+<ol>
+<li><strong>Выведите маршрут.</strong> Создайте три записи <code>Stop</code> в указанном порядке. Перенесите вывод в функцию <code>printRoute</code> и пронумеруйте остановки по образцу с выставкой. Проверьте исходное время: 30 минут.</li>
+<li><strong>Добавьте остановку.</strong> В <code>main</code> добавьте в конец списка «Библиотеку» с длительностью 8 минут. Выведите маршрут после добавления и проверьте, что у библиотеки номер <code>4</code>, а общее время увеличилось до 38 минут.</li>
+<li><strong>Измените длительность.</strong> Напишите функцию <code>changeDuration</code>, которая принимает рабочий список, номер остановки и новое время. Функция возвращает <code>true</code>, если замена выполнена. Если номера нет в маршруте или новое время меньше одной минуты, она возвращает <code>false</code>, сохраняя весь список. Для успешной замены создайте копию нужного <code>Stop</code> с новым временем и запишите её в ту же ячейку списка. Название, место в списке и число остановок должны сохраниться.</li>
+<li><strong>Проверьте результат.</strong> Вызовите функцию для остановки <code>2</code> и нового значения <code>12</code>. Выведите результат вызова, маршрут и итоговое время. Затем проверьте ошибочные варианты из таблицы ниже. Все значения для проверок можно записать прямо в <code>main</code>.</li>
+</ol>
+<p>Заголовок функции: <code>fun changeDuration(route: MutableList&lt;Stop&gt;, number: Int, newMinutes: Int): Boolean</code>.</p>
+<aside class="callout" data-callout="important">
+<p class="callout-title">Проверка перед обращением к списку</p><p>Вычислить индекс можно для любого целого номера. Читать или заменять <code>route[index]</code> можно только после проверки границ. Если проверка номера или времени не прошла, завершите функцию до обращения к этой ячейке.</p>
+</aside>
+<p>Сверьте порядок проверок по схеме.</p>
+<details class="callout" data-callout="tip">
+<summary class="callout-title">Блок-схема с пропущенным условием</summary><div class="code-block"><div class="code-block-header"><span class="code-language">Код</span></div><pre><code>Получить route, number и newMinutes
+                 ↓
+        index = number − 1
+                 ↓
+        ⟨ _________________ ⟩? ── нет ─→ Вернуть false
+                 │ да
+                 ↓
+        ⟨ newMinutes ≥ 1 ⟩? ────── нет ─→ Вернуть false
+                 │ да
+                 ↓
+   Создать копию записи с новым временем
+                 ↓
+      Записать копию в route[index]
+                 ↓
+             Вернуть true
+</code></pre></div>
+<p>Заполните пропуск условием, которое означает «индекс есть в списке». Проверьте своё условие для первого и последнего элементов, а затем для номера <code>0</code>.</p>
+</details>
+<h2 id="проверка-программы">Проверка программы</h2>
+<p>Выполните вызовы в порядке строк таблицы. Перед первым вызовом в маршруте уже должна быть библиотека. Для каждого ошибочного вызова сравните весь список до и после вызова. Например, перед вызовом можно сохранить снимок <code>val before = route.toList()</code>, а затем вывести результат сравнения <code>route == before</code>. Сравнение учитывает порядок и значения записей <code>Stop</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Номер</th>
+<th style="text-align: right;">Новое время, мин</th>
+<th>Результат вызова</th>
+<th>Состояние маршрута после вызова</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+<td><code>true</code></td>
+<td>У музея 12 минут, четыре остановки, всего 35 минут.</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td><code>false</code></td>
+<td>Маршрут совпадает со снимком перед вызовом.</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td><code>false</code></td>
+<td>Маршрут совпадает со снимком перед вызовом.</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td><code>false</code></td>
+<td>Маршрут совпадает со снимком перед вызовом.</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout" data-callout="question">
+<p class="callout-title">Дополнительная проверка границ</p><p>На копии рабочего списка проверьте первую и последнюю остановки. Какой индекс соответствует каждой? Примет ли функция значение <code>1</code> для длительности? Что она вернёт для номера <code>1</code>, если список пуст?</p>
+</aside>
+<h2 id="показ-работы">Показ работы</h2>
+<p>Покажите маршрут после добавления библиотеки и после изменения времени у музея. Затем выберите один ошибочный вызов и покажите возвращаемое значение и результат сравнения со снимком. Объясните, почему номер <code>2</code> ведёт к индексу <code>1</code>, где в вашей функции проверяются границы и как <code>copy</code> сохраняет название при замене длительности.</p>
+<p>На <a href="042-kotlin-lambdas-and-filtering.html">следующей паре</a> будем показывать остановки, подходящие под заданное ограничение по времени.</p></main>
+    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../index.html">Старт</a></li><li><a href="index.html">СПО</a></li><li aria-current="page">Модель данных и операции со списком записей</li></ol></nav>
+  </div>
+</body>
+</html>

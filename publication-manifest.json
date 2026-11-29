@@ -177,6 +177,11 @@
       "title": "28.11.2026"
     },
     {
+      "source": "schedules/personal/2026-11-30.md",
+      "output": "schedules/personal/2026-11-30.html",
+      "title": "30.11.2026"
+    },
+    {
       "source": "spo/001-mobile-app-types.md",
       "output": "spo/001-mobile-app-types.html",
       "title": "Какие бывают мобильные приложения"
@@ -375,6 +380,21 @@
       "source": "spo/040-kotlin-classes-and-collections.md",
       "output": "spo/040-kotlin-classes-and-collections.html",
       "title": "Классы, data class, списки и изменяемые коллекции"
+    },
+    {
+      "source": "spo/041-kotlin-route-list-operations.md",
+      "output": "spo/041-kotlin-route-list-operations.html",
+      "title": "Модель данных и операции со списком записей"
+    },
+    {
+      "source": "spo/042-kotlin-lambdas-and-filtering.md",
+      "output": "spo/042-kotlin-lambdas-and-filtering.html",
+      "title": "Лямбды, отбор данных и состояние программы"
+    },
+    {
+      "source": "spo/043-kotlin-console-route-prototype.md",
+      "output": "spo/043-kotlin-console-route-prototype.html",
+      "title": "Консольный прототип логики будущего приложения"
     },
     {
       "source": "spo/README.md",
@@ -622,6 +642,11 @@
       "title": "Явление тяготения. Сила тяжести"
     },
     {
+      "source": "topics/physics-7-2h/023-gravity-on-other-planets.md",
+      "output": "topics/physics-7-2h/gravity-on-other-planets.html",
+      "title": "Сила тяжести на других планетах. Физические характеристики планет"
+    },
+    {
       "source": "topics/physics-7-2h/006-horizontal-launch-height-and-range.md",
       "output": "topics/physics-7-2h/horizontal-launch-height-and-range.html",
       "title": "Как высота пуска влияет на дальность полёта шарика"
@@ -800,6 +825,11 @@
       "source": "topics/physics-9-3h/001-mechanical-motion-and-material-point.md",
       "output": "topics/physics-9-3h/mechanical-motion-and-material-point.html",
       "title": "Механическое движение. Материальная точка"
+    },
+    {
+      "source": "topics/physics-9-3h/034-mechanical-work-and-power.md",
+      "output": "topics/physics-9-3h/mechanical-work-and-power.html",
+      "title": "Механическая работа и мощность"
     },
     {
       "source": "topics/physics-9-3h/031-momentum-and-collisions.md",
@@ -998,6 +1028,7 @@
     "topics/physics-7-2h/assets/016-displacement-volume.svg",
     "topics/physics-7-2h/assets/019-spring-extension-and-force.svg",
     "topics/physics-7-2h/assets/021-direction-of-gravity.svg",
+    "topics/physics-7-2h/assets/023-earth-mars-gravity.svg",
     "topics/physics-8-2h/assets/017-fuel-energy-transfer.svg",
     "topics/physics-8-2h/assets/018-ice-melting-heating-graph.svg",
     "topics/physics-8-2h/assets/021-boiling-pressure.svg",
@@ -1014,10 +1045,11 @@
     "topics/physics-9-3h/assets/030-variant-2-velocity.svg",
     "topics/physics-9-3h/assets/031-elastic-and-inelastic-collisions.svg",
     "topics/physics-9-3h/assets/032-opposite-momenta.svg",
-    "topics/physics-9-3h/assets/033-opposite-momenta.svg"
+    "topics/physics-9-3h/assets/033-opposite-momenta.svg",
+    "topics/physics-9-3h/assets/034-force-displacement-and-work.svg"
   ],
   "stamp_version": 1,
-  "source_digest": "749ab240325a944ed972113f50eb18821f386dfde17c652d4305238878bd2a41",
+  "source_digest": "23c8d5d64ec579bd603ccb2fb00c73962ace3f205283b66726e50ba030fd55dd",
   "output_files": {
     ".gitattributes": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1112,6 +1144,7 @@
     "assets/media/topics/physics-7-2h/assets/016-displacement-volume.svg": "a4ec81d812e628252211d1984cbab2e1255c3cb4ad7929a6975b0ff9c1d69c7b",
     "assets/media/topics/physics-7-2h/assets/019-spring-extension-and-force.svg": "d99956ade52fd2fcfc5db5f8da60c8934c2cc55f184a42bd378337381f74cf1d",
     "assets/media/topics/physics-7-2h/assets/021-direction-of-gravity.svg": "e07c05859c5f182ebff5c65a36815e7a98449b999a7c1ebf90a3f0a592e72f9d",
+    "assets/media/topics/physics-7-2h/assets/023-earth-mars-gravity.svg": "0dc7ba6bd7244c2186813795f81c4895d50536584567d1985c7efe7450a90a46",
     "assets/media/topics/physics-8-2h/assets/017-fuel-energy-transfer.svg": "ffbfc0012f3c5eb79797d16198fa6fc9c5d7aefa81d2d84ff854510825f1e1d7",
     "assets/media/topics/physics-8-2h/assets/018-ice-melting-heating-graph.svg": "0a8c69338d22702d511e8c50edf80b83a97158fb29914fdc187d28a787fdd5c3",
     "assets/media/topics/physics-8-2h/assets/021-boiling-pressure.svg": "21424b2c2551d23b77c1309c9a9cd3517fd0fb3d4921c753568b9c00cd168fda",
@@ -1129,13 +1162,14 @@
     "assets/media/topics/physics-9-3h/assets/031-elastic-and-inelastic-collisions.svg": "d4f9c0b641ab2c615895f640e2a8813aab881ec037ee007db6bf2685daca9ace",
     "assets/media/topics/physics-9-3h/assets/032-opposite-momenta.svg": "bfcd74b4f3d5da42d8667a452b3f17124996b40f258846c70012750010ca56f5",
     "assets/media/topics/physics-9-3h/assets/033-opposite-momenta.svg": "f4362742b851fba2ecc7aa63dbd420be22a91e8dfa31d2d1f6024230dd14317e",
+    "assets/media/topics/physics-9-3h/assets/034-force-displacement-and-work.svg": "5f627ee8cfbace0309500f86b49c5c1f246bb0ef9f532f0b3533e49a999d3040",
     "assets/offline.js": "afedd032c7dacda88e45418ec334ee55112abedb38b60a2e1c0fd02d2946ae21",
     "assets/quotes.js": "e584b98033a40728a190cd5a379f7998e678926c1a5b5ca9035ebd4ba3ee9526",
     "assets/site-qr.svg": "16bc79deb9d4a3b2a3335861d0950eeef92de31e7988e96c7eec68fd5bff3b21",
     "assets/style.css": "0fd709ffd48887ea556e9db0b6bfe91a1dddd4671df2ebd9dfdbfc233b2b711c",
-    "calendar/2026-10.html": "672b184a671968e1acfab03247c866c669e9222f4edf7c800cdd7bb13268dbe7",
-    "calendar/2026-11.html": "42bd5230d985fcdec9635267a539abc2fecc179af6831e1b3b98cee50400a48a",
-    "calendar/index.html": "c250ed8faa801c9d8ee3f46a3bc277b1185222d309de93666ceb3f66117d0caf",
+    "calendar/2026-10.html": "739c432f6d98d40dcea0049fc97a777feb781d6df11dfc0fa08bf825512cc10a",
+    "calendar/2026-11.html": "b030432af8f311cfd57754db76a057875056be35081af96583b8d2ad82792d90",
+    "calendar/index.html": "18a6f840fb643af6312429b2d654d3cb04f60f4e1cba2cd14ada06771be379fa",
     "CNAME": "a88e58d2742981a3f92b2ca125fdde4b4072ab55106487f4973ceb23b7e66a12",
     "favicon.ico": "db28c1f3a1477b9fe964d09306431d787457f1e95d61dd0effcc461d20837f4c",
     "index.html": "7716bf1b0fd8a6ccf1d2e4f950fa88a178533cd14fe0ee8c92fb9c4efc5423b2",
@@ -1172,6 +1206,7 @@
     "schedules/personal/2026-11-26.html": "e1e4da03e57f5615d99526b0c5d5b832a213733ef13267120fd67ee95dd6bf50",
     "schedules/personal/2026-11-27.html": "2d9913b40946cb1eb3a58b8ea7bae8ecd30640d732f283c9c2db4ee3c64ed468",
     "schedules/personal/2026-11-28.html": "fa8c9a39c4c495ba9eef6ea2cab8a219a2e3d58c61174dd3361773a592377249",
+    "schedules/personal/2026-11-30.html": "41cb25d5c95f3fdac7c2f3d66b34e664bbb440ed1c3f6cef48c0bcd8f6199f71",
     "spo/001-mobile-app-types.html": "f9eaee1934adccf1f18cf93cf5d0a29d54080ef88a0e82bf2fc67071c6d398f6",
     "spo/002-technology-choice-and-diagnostics.html": "a10adcc373be907e79737572702d7754f13278b6884cae12d7c9ebb341f14777",
     "spo/003-mit-app-inventor.html": "06244fe478702c43e0b6758a9b72725df57be46f57b9ec40c79aa59fffa34251",
@@ -1212,6 +1247,9 @@
     "spo/038-kotlin-functions-and-nullable-types.html": "593c10eebca4d7abf38af3b999a16650a8ab86532363550ba220ea7cd1d83b01",
     "spo/039-kotlin-functions-and-invalid-input.html": "56a37dc5dbebdc4cca9376609a455a9c3b4a521c2dcce39812ecd1896d12da8a",
     "spo/040-kotlin-classes-and-collections.html": "e147da2a6cf2ceedfb90e1cb3bebb44ba616915467fc012825bd22816aa69683",
+    "spo/041-kotlin-route-list-operations.html": "a3a57c3b924155873487751bb4fa266a416f8bde98c6d8dcabf744add967ec97",
+    "spo/042-kotlin-lambdas-and-filtering.html": "e91c087f11840e225108d57f39c5d51329d55b2fa02f8bb611352a33a9006475",
+    "spo/043-kotlin-console-route-prototype.html": "76f3d10ad9e511e6405c47d3c2f349919057d8557285f53399ffc65e710d3c89",
     "spo/assets/003-00-blocks-screenshot.jpg": "574a062ab7e8ccf9fe731c5ec545ac4bf6c88cd8a02551d752be2597b264e1bf",
     "spo/assets/003-00-button-properties-screenshot.jpg": "6d15427fc17d8f758bc6add4f5320d0050e9204ce096a12e27a96a4f702ddcb2",
     "spo/assets/003-00-connect-usb-screenshot.jpg": "c8f30aa965893f3c8442b0589a66bf0e29738ff93109b0bdcad33fbadc88fafa",
@@ -1314,8 +1352,8 @@
     "spo/assets/039-00-echo-distance-hint.svg": "96449ebb563172d86d333fcc0a551688cc5388e0801fddb02e29d597cbe0cd23",
     "spo/assets/039-00-floating-body-hint.svg": "4f3eaf651f1bbaa98dbfa677a3c8d52e2c8c47b92903017bc68cfde94952e782",
     "spo/assets/039-00-lens-image-hint.svg": "652a59a0754b2685e256a570a3250b9d36f25945188d588c76e6f992bc60ec46",
-    "spo/index.html": "aeeb297a5f397504ba56ef728bef6a4fac12eca2de051960567bc8e0af017334",
-    "sw.js": "8ab1d471b4cf50d52b6957271c2aad23da9f89d8da9c1cdb3d295c178a5376c9",
+    "spo/index.html": "187f56300260a0645bb212b7d8999e5cd8b62369f21ccaf5e8dd8924918453e9",
+    "sw.js": "ec2d2cef9c97bdd0f1247b2c574140e40fb28141a71f97d8fccea92a31f675ca",
     "topics/index.html": "a3afa5d2b75fcfb4cd6b9a80b219f0edd61e7132b2aaefa3ca1bc0f2916456aa",
     "topics/informatics-10-1h/computer-safety-and-principles-of-operation.html": "edb0b85bd4597a3664eca63acfd0b6ba920ba438d26e76ab76cc5093267fd170",
     "topics/informatics-10-1h/computer-technology-development-trends.html": "1bfe63e2c5e9ced4767df10a0fcf68b65950d738b0fcaf1a576968b5c0a5c35d",
@@ -1364,8 +1402,9 @@
     "topics/physics-7-2h/distance-and-travel-time.html": "97d726a33e3a8518f24d2b671fb915cf0a84599eb10b30db3488664c2be6bd38",
     "topics/physics-7-2h/force-elasticity-and-hookes-law.html": "2e2a56d125dd28723f4d7fd0f661f60f5dd0da32f018c95164b9d37ecd595674",
     "topics/physics-7-2h/gravitation-and-gravity.html": "37a9381c9fc48e8fb41095dab6da46823d8ce90311283e4bb9f10cc1cda299aa",
+    "topics/physics-7-2h/gravity-on-other-planets.html": "d7c42412266974d2d1c0326ce56b2298a69b8a7b8554a13cfaa4c181a7c39e22",
     "topics/physics-7-2h/horizontal-launch-height-and-range.html": "b7af5f2e836631ac4c063f529ef8ee5ce9eeaaa1c8fdb5b7d2742dfc1b1e11e7",
-    "topics/physics-7-2h/index.html": "20e6e1b0733ef3077483554941c4802895dcd11fbd3803e663cefe6959b5b60a",
+    "topics/physics-7-2h/index.html": "eaf726ff6ca761f8617b5d75f2063973a46c1b3d6c087295dbfddff1d58b210e",
     "topics/physics-7-2h/inertia-and-interaction-of-bodies.html": "c9d747fb44aea64c4e9c9a1997c26a6edac158fe20d1bdcc741802d7172f3f3c",
     "topics/physics-7-2h/mechanical-motion-uniform-and-nonuniform.html": "5dc43150703ed4f04d61e31fb64e85190b051acfc551ea3b48f9f312426540f1",
     "topics/physics-7-2h/motion-of-particles.html": "a7758c2c3dedbf37b901da8972de3c7d391973969a1e40fa13f5bafb4c9d0c29",
@@ -1384,7 +1423,7 @@
     "topics/physics-8-2h/heat-quantity-and-specific-heat-capacity.html": "44718b7bf730c1c472f241b51d37f5e630d65d85c1c06f70cd182f47d8c6debd",
     "topics/physics-8-2h/heating-and-cooling-heat-calculations.html": "2893dfd58109eb9261111cd5e8fe33962d067cad769edb35adc43e3b248fa328",
     "topics/physics-8-2h/ice-specific-latent-heat-lab.html": "5f126f25b408a4102efa18c618d36cec66546990c9a7a8e8be44d3019191f552",
-    "topics/physics-8-2h/index.html": "dba4c65c97ef2c86af58821fff8d7b645ace1ae7759af1063184e9cc520094c9",
+    "topics/physics-8-2h/index.html": "2b1052e92600e55384e99db2a3bda78f48ba62b50a581dd21d7bbc79d64c7203",
     "topics/physics-8-2h/internal-energy-and-ways-of-changing-it.html": "e891c20de3710019a69e6ea082a59e9c5f901f400e7630596dd0277ced520dc3",
     "topics/physics-8-2h/mass-and-size-of-atoms-and-molecules.html": "4aa7c0ec177b6c7ee97970ccb6be1b7fe32e8ed1d1310fe42fbbada6ef5736b5",
     "topics/physics-8-2h/melting-solidification-and-specific-latent-heat.html": "1e8af2d7f48d9716295ee1500ea48c4c4f256cf95df1b5160695d305560c6414",
@@ -1398,8 +1437,9 @@
     "topics/physics-9-3h/friction-force.html": "5a6ea68bc9b79e62824c420c6306addf9ceb7497c4a19c5482c255e2e5aba7eb",
     "topics/physics-9-3h/gravity-and-universal-gravitation-problems.html": "ade10cbf3b5ff6b3a8dc2c8bc585898092f0c7e5affd1ee764d57f72829e24f8",
     "topics/physics-9-3h/gravity-and-universal-gravitation.html": "72074c3f02eb08a8592e9261c9321770ff7a1807cbf9d7f6fa9c25baeaf79f48",
-    "topics/physics-9-3h/index.html": "8a380c6cb8a7de63b310d55f63596a86ff3812a611649d3cd25b2057705ec264",
+    "topics/physics-9-3h/index.html": "c855efff7b13a77000b0c7dec631dd37dfd0c37409b29f8d789ff3453db75608",
     "topics/physics-9-3h/mechanical-motion-and-material-point.html": "21034d3d5cb0da5128964b10e821c69e379d1d12a621eb0f0cd85ccf28f66d96",
+    "topics/physics-9-3h/mechanical-work-and-power.html": "7b4fd88d2faf898fc9582c0880614a0ec1c68266e815df6225d6c96e8dfbe1e0",
     "topics/physics-9-3h/momentum-and-collisions.html": "c76e139279323b5b617e9d19951def07bcd5c815ceaec69974d27c083f364c52",
     "topics/physics-9-3h/momentum-conservation-problems.html": "854ed5dabb913cf0cc152a812ca6506b2ec6fb4ec1d66ccd3b4f4532ee328196",
     "topics/physics-9-3h/motion-and-interaction-review.html": "ef3defdb79c45205ab4d62c56123420fc910c3cc9d09d2e49abb91ebd9da135a",
@@ -1415,5 +1455,5 @@
     "topics/physics-9-3h/uniform-rectilinear-motion.html": "19ec5e245f8fd01a3d5d75f1312009a92d816f07dca1a00325161aab401a768f",
     "topics/physics-9-3h/uniformly-accelerated-motion-and-acceleration.html": "f3b8337fcb07ca110f185f57a6298f4aec9785e3eaaf4403f32255e536e9e273"
   },
-  "manifest_digest": "539608b27c5183d4ee37298c1b3881f44abe844c1245752535202714ddb97970"
+  "manifest_digest": "81bf9cb0aa6e0beaf3cac87c34a0b67ba8db8162727c359833c985a99dd3e9d6"
 }

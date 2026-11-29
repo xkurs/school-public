@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 325" role="img" aria-labelledby="title desc">
+  <title id="title">Как направление силы влияет на знак работы</title>
+  <desc id="desc">В каждом случае перемещение направлено вправо. Стрелки силы направлены наискосок вправо вверх, вертикально вверх и горизонтально влево. Работа при этом положительная, нулевая и отрицательная соответственно.</desc>
+  <defs>
+    <marker id="force-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#a03521"/>
+    </marker>
+    <marker id="shift-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#215487"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="416" height="321" rx="14" fill="#f2f6fc"/>
+  <path d="M18 108H402M18 215H402" fill="none" stroke="#c2ccdb" stroke-width="2"/>
+  <g fill="none" stroke-width="4">
+    <g stroke="#215487" marker-end="url(#shift-arrow)">
+      <path d="M92 78H183"/>
+      <path d="M92 185H183"/>
+      <path d="M92 292H183"/>
+    </g>
+    <g stroke="#a03521" marker-end="url(#force-arrow)">
+      <path d="M92 78L146 31"/>
+      <path d="M92 185V133"/>
+      <path d="M92 292H32"/>
+    </g>
+    <path d="M92 166H111V185" stroke="#64798c" stroke-width="2"/>
+  </g>
+  <g fill="#1d334a">
+    <circle cx="92" cy="78" r="4"/>
+    <circle cx="92" cy="185" r="4"/>
+    <circle cx="92" cy="292" r="4"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="21" font-weight="600">
+    <g fill="#a03521">
+      <text x="151" y="32">F</text>
+      <text x="106" y="140">F</text>
+      <text x="32" y="279">F</text>
+    </g>
+    <g fill="#215487">
+      <text x="191" y="85">s</text>
+      <text x="191" y="192">s</text>
+      <text x="191" y="299">s</text>
+    </g>
+    <g fill="#1d334a">
+      <text x="223" y="43">Острый угол</text>
+      <text x="223" y="76">A &gt; 0</text>
+      <text x="223" y="150">Прямой угол</text>
+      <text x="223" y="183">A = 0</text>
+      <text x="223" y="257">Против движения</text>
+      <text x="223" y="290">A &lt; 0</text>
+    </g>
+  </g>
+</svg>
