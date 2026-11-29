@@ -159,6 +159,10 @@ main img {
   margin-inline: 0;
 }
 
+main .site-qr {
+  margin-inline: auto;
+}
+
 main mark {
   color: #172033;
   background-color: #fff09a;
@@ -555,19 +559,9 @@ aside.callout {
 }
 .site-section-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
-.site-updates {
-  text-align: center;
-  width: min(72rem, 100%);
-  margin: 0;
-  padding: .25rem 0;
-  border: 0;
-  background: transparent;
-  color: #34475a;
-  font-size: 1rem;
-  overflow-wrap: anywhere;
-}
 .site-quote {
-  margin: 0 auto;
+  margin: 0 auto 1.5rem;
+  overflow-wrap: anywhere;
   max-width: 48rem;
   text-align: center;
   color: #102f51;
@@ -642,7 +636,6 @@ aside.callout {
   outline: 2px solid #075db8;
   outline-offset: 4px;
 }
-.site-updates[hidden] { display: none; }
 
 @media (max-width: 48rem) {
   .section-cards {

@@ -9,7 +9,38 @@
   if (page.protocol !== "https:" && !(page.protocol === "http:" && loopback)) return;
   const root = new URL("../", script.src);
   if (root.origin !== page.origin) return;
-  const panel = document.getElementById?.("site-updates");
+  const isStart = page.pathname === root.pathname ||
+    page.pathname === new URL("index.html", root).pathname;
+  const visitedKey = "school-left-start:" + root.pathname;
+  const referrer = document.referrer && new URL(document.referrer);
+  const fromSite = referrer && referrer.origin === root.origin &&
+    referrer.pathname.startsWith(root.pathname);
+  let stayedOnStart = isStart && !fromSite;
+  try {
+    if (!isStart) {
+      sessionStorage.setItem(visitedKey, "1");
+    } else {
+      const navigation = performance.getEntriesByType("navigation")[0];
+      if (!fromSite && navigation?.type === "navigate") sessionStorage.removeItem(visitedKey);
+      stayedOnStart &&= !sessionStorage.getItem(visitedKey);
+    }
+  } catch {
+    // The referrer still identifies an in-site return when storage is unavailable.
+  }
+  let leaving = false;
+  window.addEventListener("pagehide", () => { leaving = true; });
+  window.addEventListener("pageshow", () => { leaving = false; });
+  if (isStart) {
+    window.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target?.closest?.("a[href]");
+      if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+      const destination = new URL(link.href);
+      if (destination.origin !== page.origin || destination.pathname !== page.pathname ||
+          destination.search !== page.search) leaving = true;
+    });
+  }
   let registration;
   let checking = false;
   let lastCheck = 0;
@@ -22,15 +53,11 @@
       registration?.waiting || registration?.active?.state === "activating"
     );
   }
-  function showState() {
-    if (panel) panel.hidden = !updateInProgress();
-  }
   function watch(worker) {
     if (!worker || watched.has(worker)) return;
     watched.add(worker);
     worker.addEventListener("statechange", () => {
       if (worker.state !== "redundant") activateWaiting();
-      showState();
     });
   }
   function activateWaiting() {
@@ -44,22 +71,55 @@
     // with another update, especially when several tabs regain connectivity.
     if (updateInProgress()) {
       activateWaiting();
-      showState();
       return;
     }
     if (!force && Date.now() - lastCheck < 60000) return;
     lastCheck = Date.now();
-    if (navigator.onLine === false) { showState(); return; }
+    if (navigator.onLine === false) return;
     checking = true;
     try {
       await registration.update();
       watch(registration.installing);
       activateWaiting();
-      showState();
     } catch {
-      showState();
+      // Keep the active version when the network check fails.
     } finally {
       checking = false;
+    }
+  }
+  function openUpdatedPage(worker) {
+    if (leaving) return;
+    if (!stayedOnStart) {
+      location.reload();
+      return;
+    }
+    try {
+      // A page restored from the back/forward cache may have left Start
+      // since this script first ran.
+      if (sessionStorage.getItem(visitedKey)) {
+        location.reload();
+        return;
+      }
+    } catch {
+      // Continue without tab history if storage is unavailable.
+    }
+    const channel = new MessageChannel();
+    function finish(destination) {
+      clearTimeout(timeout);
+      channel.port1.close();
+      if (leaving) return;
+      if (destination && location.href === page.href) {
+        location.replace(new URL(destination, root).href);
+      } else {
+        location.reload();
+      }
+    }
+    const timeout = setTimeout(finish, 2000);
+    channel.port1.onmessage = ({ data }) => finish(data?.destination);
+    try {
+      worker.postMessage({ type: "GET_UPDATE_DESTINATION" }, [channel.port2]);
+    } catch {
+      finish();
     }
   }
   navigator.serviceWorker.addEventListener?.("controllerchange", () => {
@@ -69,9 +129,7 @@
     controller = next;
     if (replaced && !reloading) {
       reloading = true;
-      location.reload();
-    } else {
-      showState();
+      openUpdatedPage(next);
     }
   });
   navigator.serviceWorker.register(new URL("sw.js", root).href, {
@@ -84,13 +142,10 @@
     activateWaiting();
     result.addEventListener?.("updatefound", () => {
       watch(result.installing);
-      showState();
     });
-    showState();
     lastCheck = Date.now();
     if (typeof window !== "undefined") {
       window.addEventListener("online", () => update(true));
-      window.addEventListener("offline", () => showState());
       window.addEventListener("pageshow", () => update());
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible") update();
@@ -100,6 +155,6 @@
       }, 5 * 60 * 1000);
     }
   }).catch(() => {
-    showState();
+    // The site remains readable if service worker registration fails.
   });
 })();
