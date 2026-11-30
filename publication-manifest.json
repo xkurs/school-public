@@ -192,6 +192,16 @@
       "title": "01.12.2026"
     },
     {
+      "source": "schedules/personal/2026-12-02.md",
+      "output": "schedules/personal/2026-12-02.html",
+      "title": "02.12.2026"
+    },
+    {
+      "source": "schedules/personal/2026-12-05.md",
+      "output": "schedules/personal/2026-12-05.html",
+      "title": "05.12.2026"
+    },
+    {
       "source": "spo/001-mobile-app-types.md",
       "output": "spo/001-mobile-app-types.html",
       "title": "Какие бывают мобильные приложения"
@@ -1077,7 +1087,7 @@
     "topics/physics-9-3h/assets/035-spring-work-graph.svg"
   ],
   "stamp_version": 1,
-  "source_digest": "d707bad0fd276bd9892895bad0f428a7769d4179b39d2dc5d3bd1c02b698112c",
+  "source_digest": "74e165780e9673fe912c7172fe1fcddecbb6b45a5d6c898aabaeaf43ccf12454",
   "output_files": {
     ".gitattributes": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1198,13 +1208,13 @@
     "assets/quotes.js": "e584b98033a40728a190cd5a379f7998e678926c1a5b5ca9035ebd4ba3ee9526",
     "assets/site-qr.svg": "16bc79deb9d4a3b2a3335861d0950eeef92de31e7988e96c7eec68fd5bff3b21",
     "assets/style.css": "837515dc73d15276202d66e6f326f464e4326e96755c67a9ba8e32a337f2a482",
-    "calendar/2026-10.html": "66706e26800c3021fe66155b1f07e4aa2f51e4dd30ba6a6e77608ba8ab305545",
-    "calendar/2026-11.html": "40e7d4a1197fb5c926b7f06c97bbd3b47ac2776c7d3b8d89063e46f2f78ef3b9",
-    "calendar/2026-12.html": "f2013b9bbdd063273c0e9a1573ec747e6dd63bb548ad0600318843e70309360b",
+    "calendar/2026-10.html": "0f51102cadde52bc1bdeb504e56d9cf99cc80be563ef980a5f1ec56d1b0b77c9",
+    "calendar/2026-11.html": "733a6d6eb23986c203589bb132e3e42ada8d2e4476b3ffea8c8ff1f1019bb544",
+    "calendar/2026-12.html": "6107bda281e3c6bc4cad43c8a7eecbda2b94b07146630dc63dd4456ee67be33a",
     "calendar/index.html": "6717decbf91075b75b3746693f9994099c226d8ef155eefbbdb7a3ef7dfc620f",
     "CNAME": "a88e58d2742981a3f92b2ca125fdde4b4072ab55106487f4973ceb23b7e66a12",
     "favicon.ico": "db28c1f3a1477b9fe964d09306431d787457f1e95d61dd0effcc461d20837f4c",
-    "index.html": "bd5f569c348c2d4ba8a1127855a470e387060ab86eaa55b186fb8abf0edf8cd8",
+    "index.html": "6545b81487a48e8c0007feb43bc258f4132acc2e9e65849c8c28439466423589",
     "manifest.webmanifest": "ba674853c58c5a3c0e5e39fead502e046df483b587a4424326be2fb40560a5e0",
     "schedules/personal/2026-10-14.html": "fadcc064898975121e870c206b8af41d1f29d5bb6d08bd6bf7c215291c3c8c86",
     "schedules/personal/2026-10-15.html": "dd13b17b6850777a777085ffb0414d6f0afcf5e9be6d7dabf7a115b2cea06433",
@@ -1239,6 +1249,8 @@
     "schedules/personal/2026-11-28.html": "259a3184eebd8cce631c3f8b5bc6f359bafa88ca0a3576b329b62bdde2a5c81b",
     "schedules/personal/2026-11-30.html": "7123c4c68e5000d453ffca152062749904db576ae427419112892e496e4f5b4f",
     "schedules/personal/2026-12-01.html": "a4a3ccf34cdf7fca393df8502cbc011abeede31a604237ff4e27dbd5fbdf3d07",
+    "schedules/personal/2026-12-02.html": "d5d4e4d162ddfc4847ca3a9a7f3a385581e59be38b1370d483c2ec4330c302d3",
+    "schedules/personal/2026-12-05.html": "8338bcb37790be3989f1ba69b9143b1de631f41f468f36b57d1eb74384045374",
     "spo/001-mobile-app-types.html": "a66580b8e8d6279dcca546c13a1784402d362267ea5c59972c6ab929d82033d4",
     "spo/002-technology-choice-and-diagnostics.html": "33233c354013e8f7fb7c5144943e4af6c824b60032d4366b8fd380db743113c3",
     "spo/003-mit-app-inventor.html": "08f81bac8b771925ebe3732f4ff822cb18b4d2a50f34321d2c66ba14ef480e8d",
@@ -1384,8 +1396,8 @@
     "spo/assets/039-00-echo-distance-hint.svg": "96449ebb563172d86d333fcc0a551688cc5388e0801fddb02e29d597cbe0cd23",
     "spo/assets/039-00-floating-body-hint.svg": "4f3eaf651f1bbaa98dbfa677a3c8d52e2c8c47b92903017bc68cfde94952e782",
     "spo/assets/039-00-lens-image-hint.svg": "652a59a0754b2685e256a570a3250b9d36f25945188d588c76e6f992bc60ec46",
-    "spo/index.html": "b99e7d9f254ab713113de7917a15ab85f9e64912726f0778a5a80ca091321715",
-    "sw.js": "4d11b2417bac33aceddf294869c3f9ab08f18837e1670f5ac720da196d414d75",
+    "spo/index.html": "ab1ea185246b8df2dff70aaf3f80190cdd122c55305e0a9b9aa1f5d10b5d6baa",
+    "sw.js": "34da7f5fdb9e4cd68f5a8c154d8a5932d968527359dc8608fd37fe4f8935215f",
     "topics/index.html": "6d9e2bd8bc3e4e533a5520bf75683397c4358196ba31d8452d9ac31e2fffbcbf",
     "topics/informatics-10-1h/computer-safety-and-principles-of-operation.html": "5395e17e799285ce1fd477527f9dbd502a4b4a17d410a2ddc3ffd79682e63acd",
     "topics/informatics-10-1h/computer-technology-development-trends.html": "92f7c386f6328a4a922b21fe40fbaeb0e33228d5e9f780bd9adfee5725d31455",
@@ -1490,5 +1502,5 @@
     "topics/physics-9-3h/uniformly-accelerated-motion-and-acceleration.html": "2eeb2a834bf38e0c65de92a282818ae8fa9a3e1b805d900fbb7415b062d7b191",
     "topics/physics-9-3h/work-of-gravity-elasticity-and-friction.html": "dc821db0d387d4d3ac7e0a6564bb78f963eacd0a5a3c84995ef9b0448cbdaf63"
   },
-  "manifest_digest": "d0d7f1702e293bb0a5f9d9901d9a562fa99211bc2da9786242e08fe47a9cc4cb"
+  "manifest_digest": "5c2ff445956674c5e1e6e38b1da2b566e98316906948b585bb38bb5228e6ac3b"
 }
