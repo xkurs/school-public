@@ -155,7 +155,7 @@ main:not(.start-content), .calendar-start, .site-quote-card {
 
 .site-quote-card {
   margin-block-start: 1rem;
-  padding-block-end: 0.5rem;
+  padding-block: 0.5rem;
 }
 
 main img {
@@ -565,11 +565,20 @@ aside.callout {
 .site-section-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 .site-quote {
-  margin: 0 auto 0.5rem;
+  margin: 0.5rem auto 0;
   overflow-wrap: anywhere;
   max-width: 48rem;
   text-align: center;
   color: #102f51;
+}
+
+.site-quote::after {
+  /* Match the four-module white margin above the QR pattern. */
+  content: "";
+  display: block;
+  width: min(330px, 100%);
+  aspect-ratio: 33 / 4;
+  margin-inline: auto;
 }
 
 .site-quote blockquote {
