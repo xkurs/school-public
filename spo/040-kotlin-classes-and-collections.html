@@ -152,7 +152,7 @@
 Показать название и длительность остановки</code></p>
 </details>
 <h2 id="демонстрационный-пример-с-маршрутом">Демонстрационный пример с маршрутом</h2>
-<p>Запустите программу целиком в OpenIDE в проекте Kotlin/JVM или в Kotlin Playground в режиме JVM. В примере исходный маршрут хранится отдельно. Изменения вносятся в рабочий список.</p>
+<p>В примере исходный маршрут хранится отдельно. Изменения вносятся в рабочий список. Проследите их по коду и заполните таблицу перед запуском программы в OpenIDE в проекте Kotlin/JVM или в Kotlin Playground в режиме JVM.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Stop</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">totalMinutes</span><span class="p">(</span><span class="n">stops</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Stop</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
@@ -182,6 +182,39 @@
 <span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Новое время: </span><span class="si">${</span><span class="n">totalMinutes</span><span class="p">(</span><span class="n">route</span><span class="p">)</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>Запишите остановки в порядке индексов, начиная с <code>0</code>, и укажите суммарное время после каждой операции.</p>
+<table>
+<thead>
+<tr>
+<th>Состояние <code>route</code></th>
+<th>Остановки по порядку и их длительность</th>
+<th style="text-align: right;">Сумма, мин</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сразу после <code>initial.toMutableList()</code></td>
+<td>Вход (5), Смотровая площадка (15)</td>
+<td style="text-align: right;">?</td>
+</tr>
+<tr>
+<td>После <code>route.add(...)</code></td>
+<td>?</td>
+<td style="text-align: right;">?</td>
+</tr>
+<tr>
+<td>После замены <code>route[0]</code></td>
+<td>?</td>
+<td style="text-align: right;">?</td>
+</tr>
+<tr>
+<td>После <code>route.removeAt(1)</code></td>
+<td>?</td>
+<td style="text-align: right;">?</td>
+</tr>
+</tbody>
+</table>
+<p>Какая из трёх операций сохраняет число остановок? После запуска сверьте последнюю строку таблицы с выводом программы.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">Вход: 7 мин
 Выход: 4 мин
 Удалена остановка: Смотровая площадка
