@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" role="img" aria-labelledby="title description">
+  <title id="title">Сила тяжести и вес книги</title>
+  <desc id="description">Две направленные вниз стрелки показывают разные точки приложения. Сила тяжести приложена к центру книги, вес — к столу.</desc>
+  <rect width="420" height="300" rx="16" fill="#f3f6fa"/>
+  <rect x="38" y="127" width="147" height="38" rx="6" fill="#bed8f3" stroke="#334a69" stroke-width="2"/>
+  <text x="50" y="152" fill="#172638" font-family="sans-serif" font-size="17">Книга</text>
+  <rect x="24" y="165" width="372" height="25" rx="4" fill="#e7dac5" stroke="#65513c" stroke-width="2"/>
+  <text x="303" y="183" fill="#382c1f" font-family="sans-serif" font-size="17">Стол</text>
+  <g stroke="#145ba2" stroke-width="4" fill="#145ba2">
+    <circle cx="112" cy="146" r="3"/>
+    <path d="M112 146v69"/>
+    <path d="m105 207 7 12 7-12z" stroke="none"/>
+    <path d="M112 146 153 79h38" fill="none" stroke-width="1.5"/>
+  </g>
+  <g stroke="#a33420" stroke-width="4" fill="#a33420">
+    <circle cx="160" cy="165" r="3"/>
+    <path d="M160 165v69"/>
+    <path d="m153 226 7 12 7-12z" stroke="none"/>
+    <path d="M160 165h41l32 74" fill="none" stroke-width="1.5"/>
+  </g>
+  <g font-family="sans-serif" font-size="18">
+    <text x="201" y="75" fill="#145ba2">Сила тяжести</text>
+    <text x="201" y="98" fill="#145ba2">действует на книгу</text>
+    <text x="243" y="242" fill="#a33420">Вес книги</text>
+    <text x="243" y="265" fill="#a33420">действует на стол</text>
+  </g>
+</svg>
