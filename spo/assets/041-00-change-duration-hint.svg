@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="718" viewBox="0 0 468 718" role="img" aria-labelledby="title description">
+  <title id="title">Проверки перед изменением длительности</title>
+  <desc id="description">Вычислите индекс и допишите условие первой проверки. Если любая проверка не пройдена, верните false. Иначе создайте копию остановки с новым временем, запишите её на прежнее место и верните true.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#415a70"/>
+    </marker>
+    <style>
+      text { font: 600 18px Arial, sans-serif; fill: #163047; text-anchor: middle; }
+      .branch .down { text-anchor: start; }
+      .action, .decision, .result, .stop { stroke-width: 1.6; }
+      .action { fill: #edf6ff; stroke: #53799e; }
+      .decision { fill: #fff2d4; stroke: #a67122; }
+      .result { fill: #e5f6ef; stroke: #42785f; }
+      .stop { fill: #f3edf5; stroke: #815e89; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="466" height="716" rx="15" fill="#fbfdff" stroke="#d2dfe9"/>
+  <g fill="none" stroke="#415a70" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M140 80 V105"/>
+    <path d="M140 153 V178"/>
+    <path d="M263 234 H315"/>
+    <path d="M140 290 V328"/>
+    <path d="M263 384 H315"/>
+    <path d="M140 440 V478"/>
+    <path d="M140 540 V565"/>
+    <path d="M140 627 V652"/>
+  </g>
+  <g>
+    <rect class="action" x="17" y="18" width="246" height="62" rx="10"/>
+    <text x="140" y="44"><tspan x="140">Получить route, number</tspan><tspan x="140" dy="22">и newMinutes</tspan></text>
+    <rect class="action" x="17" y="105" width="246" height="48" rx="10"/>
+    <text x="140" y="135"><tspan x="140">index = number − 1</tspan></text>
+    <path class="decision" d="M140 178 L263 234 L140 290 L17 234 Z"/>
+    <text x="140" y="229"><tspan x="140">Условие</tspan><tspan x="140" dy="22">___ ?</tspan></text>
+    <rect class="stop" x="315" y="203" width="136" height="62" rx="20"/>
+    <text x="383" y="229"><tspan x="383">Вернуть</tspan><tspan x="383" dy="22">false</tspan></text>
+    <path class="decision" d="M140 328 L263 384 L140 440 L17 384 Z"/>
+    <text x="140" y="390"><tspan x="140">newMinutes ≥ 1?</tspan></text>
+    <rect class="stop" x="315" y="353" width="136" height="62" rx="20"/>
+    <text x="383" y="379"><tspan x="383">Вернуть</tspan><tspan x="383" dy="22">false</tspan></text>
+    <rect class="action" x="17" y="478" width="246" height="62" rx="10"/>
+    <text x="140" y="504"><tspan x="140">Создать копию записи</tspan><tspan x="140" dy="22">с новым временем</tspan></text>
+    <rect class="action" x="17" y="565" width="246" height="62" rx="10"/>
+    <text x="140" y="591"><tspan x="140">Записать копию</tspan><tspan x="140" dy="22">в route[index]</tspan></text>
+    <rect class="result" x="17" y="652" width="246" height="48" rx="22"/>
+    <text x="140" y="682"><tspan x="140">Вернуть true</tspan></text>
+  </g>
+  <g class="branch">
+    <text x="289" y="224">Нет</text>
+    <text class="down" x="162" y="313">Да</text>
+    <text x="289" y="374">Нет</text>
+    <text class="down" x="162" y="463">Да</text>
+  </g>
+</svg>

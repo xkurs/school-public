@@ -1,37 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="344" viewBox="0 0 440 344" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="471" viewBox="0 0 468 471" role="img" aria-labelledby="title description">
   <title id="title">Плавание тела</title>
-  <desc id="desc">Блок-схема с пропусками для самостоятельной работы. Следуйте подписям на стрелках и заполните условия или действия.</desc>
+  <desc id="description">После проверки ввода вычислите плотность тела. Сначала проверьте равенство плотностей, затем выясните, плотнее ли тело воды. Подберите сообщение для каждого исхода.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0L10 5L0 10Z" fill="#24627d"/>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#415a70"/>
     </marker>
+    <style>
+      text { font: 600 18px Arial, sans-serif; fill: #163047; text-anchor: middle; }
+      .branch .down { text-anchor: start; }
+      .action, .decision, .result, .stop { stroke-width: 1.6; }
+      .action { fill: #edf6ff; stroke: #53799e; }
+      .decision { fill: #fff2d4; stroke: #a67122; }
+      .result { fill: #e5f6ef; stroke: #42785f; }
+      .stop { fill: #f3edf5; stroke: #815e89; }
+    </style>
   </defs>
-  <rect x="1" y="1" width="438" height="342" rx="15" fill="#fff" stroke="#c9dce4"/>
-  <g fill="none" stroke="#24627d" stroke-width="2.2" marker-end="url(#arrow)">
-    <path d="M135 60V82"/>
-    <path d="M250 123H278"/>
-    <path d="M135 164V192"/>
-    <path d="M135 274V289"/>
-    <path d="M250 233H278"/>
+  <rect x="1" y="1" width="466" height="469" rx="15" fill="#fbfdff" stroke="#d2dfe9"/>
+  <g fill="none" stroke="#415a70" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M140 80 V105"/>
+    <path d="M263 161 H315"/>
+    <path d="M140 217 V255"/>
+    <path d="M263 311 H315"/>
+    <path d="M140 367 V405"/>
   </g>
-  <g text-anchor="middle" font-family="Arial, sans-serif" fill="#123247">
-    <rect x="20" y="18" width="230" height="42" rx="15" fill="#e7f4fa" stroke="#397894" stroke-width="1.6"/>
-    <text x="135" y="45" font-size="17">Вычислить плотность тела</text>
-    <path d="M135 82L250 123L135 164L20 123Z" fill="#fff2d6" stroke="#9a641d" stroke-width="1.6"/>
-    <text x="135" y="121" font-size="17" font-weight="600">Плотности равны?</text>
-    <text x="135" y="141" font-size="15">Условие: ?</text>
-    <text x="264" y="114" font-size="15" font-weight="700">Да</text>
-    <text x="158" y="184" font-size="16" font-weight="700">Нет</text>
-    <rect x="278" y="102" width="152" height="42" rx="15" fill="#e7f4fa" stroke="#397894" stroke-width="1.6"/>
-    <text x="354" y="129" font-size="17">Вывести ?</text>
-    <path d="M135 192L250 233L135 274L20 233Z" fill="#fff2d6" stroke="#9a641d" stroke-width="1.6"/>
-    <text x="135" y="231" font-size="17" font-weight="600">Тело плотнее воды?</text>
-    <text x="135" y="251" font-size="15">Условие: ?</text>
-    <text x="264" y="224" font-size="15" font-weight="700">Да</text>
-    <text x="158" y="286" font-size="16" font-weight="700">Нет</text>
-    <rect x="278" y="212" width="152" height="42" rx="15" fill="#e7f4fa" stroke="#397894" stroke-width="1.6"/>
-    <text x="354" y="239" font-size="17">Вывести ?</text>
-    <rect x="26" y="289" width="218" height="42" rx="15" fill="#e2f3eb" stroke="#287355" stroke-width="1.6"/>
-    <text x="135" y="316" font-size="17">Вывести ?</text>
+  <g>
+    <rect class="action" x="17" y="18" width="246" height="62" rx="10"/>
+    <text x="140" y="44"><tspan x="140">Вычислить плотность</tspan><tspan x="140" dy="22">по проверенным данным</tspan></text>
+    <path class="decision" d="M140 105 L263 161 L140 217 L17 161 Z"/>
+    <text x="140" y="156"><tspan x="140">Плотности</tspan><tspan x="140" dy="22">равны?</tspan></text>
+    <rect class="result" x="315" y="130" width="136" height="62" rx="20"/>
+    <text x="383" y="156"><tspan x="383">Вывести</tspan><tspan x="383" dy="22">___</tspan></text>
+    <path class="decision" d="M140 255 L263 311 L140 367 L17 311 Z"/>
+    <text x="140" y="306"><tspan x="140">Тело плотнее</tspan><tspan x="140" dy="22">воды?</tspan></text>
+    <rect class="result" x="315" y="280" width="136" height="62" rx="20"/>
+    <text x="383" y="306"><tspan x="383">Вывести</tspan><tspan x="383" dy="22">___</tspan></text>
+    <rect class="result" x="17" y="405" width="246" height="48" rx="22"/>
+    <text x="140" y="435"><tspan x="140">Вывести ___</tspan></text>
+  </g>
+  <g class="branch">
+    <text x="289" y="151">Да</text>
+    <text class="down" x="162" y="240">Нет</text>
+    <text x="289" y="301">Да</text>
+    <text class="down" x="162" y="390">Нет</text>
   </g>
 </svg>

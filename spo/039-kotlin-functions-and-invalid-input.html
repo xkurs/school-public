@@ -111,7 +111,7 @@
 <li><code>distanceCm(delayMs: Int): Int</code> определяет расстояние в сантиметрах. Выведите множитель для перевода из миллисекунд в сантиметры из формулы <span class="arithmatex">\(s=vt/2\)</span> и соотношений между единицами, затем используйте его в функции.</li>
 </ol>
 <p>В <code>main</code> выведите <code>Расстояние: 340 см</code> для строки <code>"20"</code>. При неверном вводе выведите <code>Введите целое число миллисекунд от 1 до 500</code>.</p>
-<details class="callout" data-callout="tip">
+<details class="callout" data-callout="tip" open>
 <summary class="callout-title">Блок-схема-подсказка</summary><p><img alt="Прочитайте задержку и проверьте её. При успехе получите расстояние простым умножением. Множитель нужно вывести самостоятельно." src="assets/039-00-echo-distance-hint.svg"></p>
 </details>
 <table>
@@ -148,7 +148,7 @@
 <p>Тело полностью погрузили в неподвижную воду и отпустили. Для этой модели примите плотность воды равной 1 г/см³. Тело тонет, если его средняя плотность больше плотности воды, всплывает, если меньше, и остаётся на той же глубине, если плотности равны.</p>
 <p>Сохраните программу как <code>FloatingBody.kt</code>. В <code>main</code> задайте строками массу в граммах и объём тела в кубических сантиметрах. Напишите <code>parseMeasurement(text: String): Int?</code>. Каждое значение должно быть целым числом от 1 до 10 000, пробелы по краям разрешены. Если хотя бы одно значение неверно, выведите <code>Масса и объём должны быть целыми числами от 1 до 10000</code>.</p>
 <p>Для допустимых данных напишите <code>density(massG: Int, volumeCm3: Int): Double</code> и <code>floatState(bodyDensity: Double): String</code>. Для плотности переведите массу в <code>Double</code> перед делением на объём, чтобы сохранить дробную часть. В <code>main</code> выведите результат <code>floatState</code>: <code>Всплывёт</code>, <code>Утонет</code> или <code>Останется на той же глубине</code>.</p>
-<details class="callout" data-callout="tip">
+<details class="callout" data-callout="tip" open>
 <summary class="callout-title">Блок-схема-подсказка</summary><p><img alt="Сравните плотность тела с плотностью воды. Определите, что вернуть при равенстве и при каждом из двух неравенств." src="assets/039-00-floating-body-hint.svg"></p>
 </details>
 <table>
@@ -191,7 +191,7 @@
 <p>В модели тонкой собирающей линзы предмет находится на расстоянии <span class="arithmatex">\(d\)</span>, а фокусное расстояние равно <span class="arithmatex">\(f\)</span>. Расстояния задаются в сантиметрах. При <span class="arithmatex">\(d&gt;f\)</span> линза даёт действительное изображение на расстоянии <span class="arithmatex">\(b\)</span>, которое можно найти по формуле <span class="arithmatex">\(1/f=1/d+1/b\)</span>. При <span class="arithmatex">\(d=f\)</span> лучи от каждой точки предмета после линзы идут параллельно. При <span class="arithmatex">\(d&lt;f\)</span> получается мнимое изображение.</p>
 <p>Сохраните программу как <code>LensImage.kt</code>. Напишите <code>parseDistance(text: String): Int?</code> для целого значения от 1 до 100 с разрешёнными пробелами по краям. Если ввод неверен, выведите <code>Введите целые расстояния от 1 до 100 см</code>.</p>
 <p>Выразите <span class="arithmatex">\(b\)</span> из формулы линзы и напишите <code>realImageDistance(objectDistance: Int, focalLength: Int): Double?</code>. Верните расстояние для действительного изображения и <code>null</code> при <span class="arithmatex">\(d\le f\)</span>. В <code>main</code> обработайте результат. Для <span class="arithmatex">\(d=30\)</span> см и <span class="arithmatex">\(f=10\)</span> см выведите <code>Действительное изображение: 15.0 см</code>. В двух остальных случаях выведите <code>На экране изображения нет: лучи параллельны</code> или <code>Изображение мнимое</code>.</p>
-<details class="callout" data-callout="tip">
+<details class="callout" data-callout="tip" open>
 <summary class="callout-title">Блок-схема-подсказка</summary><p><img alt="Сравните расстояние до предмета с фокусным. Только в одной ветке можно вычислить расстояние до действительного изображения." src="assets/039-00-lens-image-hint.svg"></p>
 </details>
 <table>

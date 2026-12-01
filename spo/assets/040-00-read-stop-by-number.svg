@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="422" viewBox="0 0 468 422" role="img" aria-labelledby="title description">
+  <title id="title">Как безопасно прочитать остановку по номеру</title>
+  <desc id="description">Вычтите единицу из номера остановки и вызовите route.getOrNull(index). Если получили null, сообщите, что такой остановки нет. Иначе покажите её название и длительность.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#415a70"/>
+    </marker>
+    <style>
+      text { font: 600 18px Arial, sans-serif; fill: #163047; text-anchor: middle; }
+      .branch .down { text-anchor: start; }
+      .action, .decision, .result, .stop { stroke-width: 1.6; }
+      .action { fill: #edf6ff; stroke: #53799e; }
+      .decision { fill: #fff2d4; stroke: #a67122; }
+      .result { fill: #e5f6ef; stroke: #42785f; }
+      .stop { fill: #f3edf5; stroke: #815e89; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="466" height="420" rx="15" fill="#fbfdff" stroke="#d2dfe9"/>
+  <g fill="none" stroke="#415a70" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M140 80 V105"/>
+    <path d="M140 167 V192"/>
+    <path d="M263 248 H315"/>
+    <path d="M140 304 V342"/>
+  </g>
+  <g>
+    <rect class="action" x="17" y="18" width="246" height="62" rx="10"/>
+    <text x="140" y="44"><tspan x="140">Вычислить индекс</tspan><tspan x="140" dy="22">index = номер − 1</tspan></text>
+    <rect class="action" x="17" y="105" width="246" height="62" rx="10"/>
+    <text x="140" y="131"><tspan x="140">Вызвать</tspan><tspan x="140" dy="22">route.getOrNull(index)</tspan></text>
+    <path class="decision" d="M140 192 L263 248 L140 304 L17 248 Z"/>
+    <text x="140" y="254">Получили null?</text>
+    <rect class="stop" x="315" y="217" width="136" height="62" rx="20"/>
+    <text x="383" y="243"><tspan x="383">Остановки</tspan><tspan x="383" dy="22">нет</tspan></text>
+    <rect class="result" x="17" y="342" width="246" height="62" rx="22"/>
+    <text x="140" y="368"><tspan x="140">Показать название</tspan><tspan x="140" dy="22">и длительность</tspan></text>
+  </g>
+  <g class="branch">
+    <text x="289" y="238">Да</text>
+    <text class="down" x="162" y="327">Нет</text>
+  </g>
+</svg>
