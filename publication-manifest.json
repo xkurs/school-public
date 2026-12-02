@@ -1112,7 +1112,7 @@
     "topics/physics-9-3h/assets/036-friction-work-forces.svg"
   ],
   "stamp_version": 1,
-  "source_digest": "41491da4023bc532de006a6fa0ab06cb503a92314f8d943ad59b689e4a328006",
+  "source_digest": "6f2130b370faee3151bd3a21149f248bb7ecaad3704dcca9529d11e87e19e82d",
   "output_files": {
     ".gitattributes": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1277,7 +1277,7 @@
     "schedules/personal/2026-11-30.html": "7123c4c68e5000d453ffca152062749904db576ae427419112892e496e4f5b4f",
     "schedules/personal/2026-12-01.html": "a4a3ccf34cdf7fca393df8502cbc011abeede31a604237ff4e27dbd5fbdf3d07",
     "schedules/personal/2026-12-02.html": "d5d4e4d162ddfc4847ca3a9a7f3a385581e59be38b1370d483c2ec4330c302d3",
-    "schedules/personal/2026-12-03.html": "8d214e9dd3b0350d80a997be4e68b6aa89fc0c226bdf017332c47cd790862797",
+    "schedules/personal/2026-12-03.html": "0a363055106030e4540c56b0cda7b8e9752938c5a9b2c6faadd6d62e583fb4d0",
     "schedules/personal/2026-12-05.html": "8338bcb37790be3989f1ba69b9143b1de631f41f468f36b57d1eb74384045374",
     "spo/001-mobile-app-types.html": "a66580b8e8d6279dcca546c13a1784402d362267ea5c59972c6ab929d82033d4",
     "spo/002-technology-choice-and-diagnostics.html": "33233c354013e8f7fb7c5144943e4af6c824b60032d4366b8fd380db743113c3",
@@ -1428,7 +1428,7 @@
     "spo/assets/040-00-read-stop-by-number.svg": "a151bb9b93228ae7d86affc3b72e6bc9f74670628aa5dc273024a2541cd228d6",
     "spo/assets/041-00-change-duration-hint.svg": "cd1465b2079fd835e9892f6e17dac137b6f63c114e9686373bac4f36fe61cb3b",
     "spo/index.html": "ab1ea185246b8df2dff70aaf3f80190cdd122c55305e0a9b9aa1f5d10b5d6baa",
-    "sw.js": "17b40f733163cf5f1baca2c5884a36883b356a81d26840ca20e58f43dd9bd3b8",
+    "sw.js": "ba462d9fca9690d5ee65410c31bf2bddd824084ae91e54c74aea3c0bc0759271",
     "topics/index.html": "6d9e2bd8bc3e4e533a5520bf75683397c4358196ba31d8452d9ac31e2fffbcbf",
     "topics/informatics-10-1h/computer-safety-and-principles-of-operation.html": "5395e17e799285ce1fd477527f9dbd502a4b4a17d410a2ddc3ffd79682e63acd",
     "topics/informatics-10-1h/computer-technology-development-trends.html": "92f7c386f6328a4a922b21fe40fbaeb0e33228d5e9f780bd9adfee5725d31455",
@@ -1463,7 +1463,7 @@
     "topics/physics-11-2h/electromagnetic-waves-and-spectrum.html": "3dcaa684802d581d58ee5be13356f13433f6cab123dce44073001bc80d87f3d7",
     "topics/physics-11-2h/free-mechanical-and-harmonic-oscillations.html": "bdb55e31f3d3fa3f24cda139233a8cab9ebc538606c4093feb8576627f5bfbb5",
     "topics/physics-11-2h/ideal-lc-circuit-and-oscillation-analogy.html": "6315026208328e5595077d59dfb5a802db2c81378cf82dc12364e03bdb7bfd59",
-    "topics/physics-11-2h/index.html": "d35ee3d898b2e3da51181fc7fae547540c9ae1f3d6ff4745c9b4927d13f50cd3",
+    "topics/physics-11-2h/index.html": "e7e0dba7ccde23f47f3a6ffc201a6ae865924c35aae7f137a47b7a291a5748ab",
     "topics/physics-11-2h/inductance-self-induction-and-magnetic-field-energy.html": "91a1ca59b3bf224adbb63f5525df20d1f315c51141b202a372fa00fa2c0e2b1b",
     "topics/physics-11-2h/lorentz-force-and-its-work.html": "7a36a4a2e8c745f35fe7487b464fd1d5c60291190becec3befdd910f5b9dd436",
     "topics/physics-11-2h/magnetic-field-and-electromagnetic-induction-test.html": "04ffecf24f341114b7904f18aaa0e3db21335ae06df1a85f11d89221e6f6a412",
@@ -1536,5 +1536,5 @@
     "topics/physics-9-3h/uniformly-accelerated-motion-and-acceleration.html": "2eeb2a834bf38e0c65de92a282818ae8fa9a3e1b805d900fbb7415b062d7b191",
     "topics/physics-9-3h/work-of-gravity-elasticity-and-friction.html": "dc821db0d387d4d3ac7e0a6564bb78f963eacd0a5a3c84995ef9b0448cbdaf63"
   },
-  "manifest_digest": "41f759efa6fe4dae192d744d97bdbd824692e642a225204c383e3556d854bf3a"
+  "manifest_digest": "eab66f801195f1f1f8562107d5456a932404e609643ce950b24af7f29bb15174"
 }
