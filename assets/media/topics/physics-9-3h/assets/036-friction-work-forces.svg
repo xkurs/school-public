@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 225" role="img" aria-labelledby="title">
+  <title id="title">Сила трения, сила тяги и перемещение бруска</title>
+  <rect x="1" y="1" width="438" height="223" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="Arial, sans-serif" font-size="17" text-anchor="middle">
+    <text x="220" y="29" fill="#334155">Перемещение</text>
+    <text x="94" y="106" fill="#9a3412">Сила трения</text>
+    <text x="346" y="106" fill="#1e40af">Сила тяги</text>
+    <text x="220" y="190" fill="#334155">Горизонтальная поверхность</text>
+  </g>
+  <rect x="168" y="89" width="104" height="66" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 156h384" stroke="#475569"/>
+    <path d="M168 51h104m-9-7 9 7-9 7" stroke="#334155"/>
+    <path d="M168 124H50m9-7-9 7 9 7" stroke="#9a3412"/>
+    <path d="M272 124h118m-9-7 9 7-9 7" stroke="#1e40af"/>
+  </g>
+</svg>
