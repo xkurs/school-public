@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 258" width="480" height="258" role="img" aria-labelledby="title desc">
+  <title id="title">Ход лучей при отражении от плоского зеркала</title>
+  <desc id="desc">Лучи из точки P отражаются в точках A и B. Пунктирные продолжения отражённых лучей пересекаются в точке P′, симметричной P относительно зеркала.</desc>
+  <defs>
+    <marker id="incident" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+      <path d="M0 0L5 2.5L0 5Z" fill="#995217"/>
+    </marker>
+    <marker id="reflected" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+      <path d="M0 0L5 2.5L0 5Z" fill="#126c70"/>
+    </marker>
+    <pattern id="backing" width="10" height="9" patternUnits="userSpaceOnUse">
+      <path d="M-4 9L5 0M6 9L15 0" stroke="#8da4b5"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="258" rx="14" fill="#f5f9fb"/>
+  <path d="M196 37V140" fill="none" stroke="#687888" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="27" y="140" width="426" height="9" fill="url(#backing)"/>
+  <path d="M27 140H453" stroke="#253e52" stroke-width="3"/>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="M92 218L196 140M92 218L260 140" stroke="#71568a" stroke-dasharray="6 5"/>
+    <path d="M92 62L144 101L196 140M92 62L176 101L260 140" stroke="#995217" marker-mid="url(#incident)"/>
+    <path d="M196 140L248 101L300 62M260 140L344 101L428 62" stroke="#126c70" marker-mid="url(#reflected)"/>
+  </g>
+  <g fill="#23394a">
+    <circle cx="92" cy="62" r="4"/>
+    <circle cx="196" cy="140" r="3.5"/>
+    <circle cx="260" cy="140" r="3.5"/>
+    <circle cx="92" cy="218" r="4" fill="#71568a"/>
+  </g>
+  <g fill="#23394a" font-family="sans-serif" font-size="16" font-weight="600">
+    <text x="73" y="58">P</text>
+    <text x="70" y="237">P′</text>
+    <text x="189" y="171">A</text>
+    <text x="254" y="171">B</text>
+    <text x="196" y="29" text-anchor="middle">Нормаль</text>
+    <text x="449" y="172" text-anchor="end">Зеркало</text>
+  </g>
+</svg>
