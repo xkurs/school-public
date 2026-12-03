@@ -345,11 +345,13 @@
 </ol>
 <p>Запишите в тетрадь путь к проекту и два коротких хеша с сообщениями. Рабочую папку с <code>.git</code> сохраните для следующей пары.</p>
 <aside class="callout" data-callout="question">
-<p class="callout-title">Проверьте понимание</p><p>- Почему до <code>git init</code> сообщение <code>not a git repository</code> может быть ожидаемым?
-- Почему перед <code>init</code> нужно прочитать путь папки?
-- Что произойдёт, если после сохранения HTML забыть выполнить <code>git add</code>?
-- Чем различаются <code>git diff</code> и <code>git diff --cached</code>?
-- Появился ли проект на GitHub после <code>git commit</code>? Где сейчас находится история?</p>
+<p class="callout-title">Проверьте понимание</p><ul>
+<li>Почему до <code>git init</code> сообщение <code>not a git repository</code> может быть ожидаемым?</li>
+<li>Почему перед <code>init</code> нужно прочитать путь папки?</li>
+<li>Что произойдёт, если после сохранения HTML забыть выполнить <code>git add</code>?</li>
+<li>Чем различаются <code>git diff</code> и <code>git diff --cached</code>?</li>
+<li>Появился ли проект на GitHub после <code>git commit</code>? Где сейчас находится история?</li>
+</ul>
 </aside>
 <h2 id="если-закончили-раньше">Если закончили раньше</h2>
 <p>Прочитайте старый коммит, подставив его настоящий короткий хеш из <code>log</code> в команду <code>git show ХЕШ -- index.html</code>. Она только показывает историю и не меняет рабочие файлы. Сравните её с <code>git show HEAD -- index.html</code> и объясните, какое состояние было сохранено раньше.</p>
