@@ -65,16 +65,23 @@
 .calendar-weekdays { text-align: center; font-weight: 600; }
 ol.calendar-grid { list-style: none; margin: .5rem 0 0; padding: 0; }
 .calendar-day { display: flex; min-height: 2.75rem; border: 1px solid #d4e2f0; border-radius: .45rem; background: #fff; }
-.calendar-day > time, .calendar-day > a { display: flex; align-items: center; flex: 1; padding: .5rem; }
-.calendar-day > a { border-radius: inherit; background: #e5f2ff; font-weight: 600; text-decoration: none; }
+.calendar-day > a { display: flex; align-items: center; flex: 1; padding: .5rem; border-radius: inherit; text-decoration: none; }
+.calendar-day > a:where(:not(.calendar-quote-link)) { font-weight: 600; }
+.calendar-day > a.calendar-quote-link { color: inherit; }
 .calendar-day > a:hover { background: #cfe7ff; }
+.calendar-day > .calendar-school-link { background: #e2f4e3; }
+.calendar-day > .calendar-school-link:hover { background: #ccebcf; }
+.calendar-day > .calendar-spo-link { background: #e5f2ff; }
+.calendar-day > .calendar-spo-link:hover { background: #cfe7ff; }
+.calendar-day > .calendar-other-link { background: #fff6d8; }
+.calendar-day > .calendar-other-link:hover { background: #f8e9ad; }
 .calendar-today { outline: 3px solid #075db8; outline-offset: 0; }
 .calendar-today time { font-weight: 800; }
 #calendar-empty, .calendar > noscript > p { margin-bottom: 0; }
 #calendar-empty:empty { display: none; }
 @media (max-width: 480px) {
   .calendar-controls, .calendar-weekdays, .calendar-grid { gap: .2rem; }
-  .calendar-day > time, .calendar-day > a { padding: .3rem .15rem; justify-content: center; }
+  .calendar-day > a { padding: .3rem .15rem; justify-content: center; }
 }
 .calendar-start .calendar-controls button,
 .calendar-start .calendar-day { min-height: 4.125rem; }
@@ -145,7 +152,7 @@ body {
   margin: .75rem auto 1.5rem;
 }
 
-main:not(.start-content), .calendar-start, .site-quote-card {
+main:not(.start-content), .calendar-start {
   background: white;
   border: 1px solid #d5e5f6;
   border-radius: 0.75rem;
@@ -153,9 +160,13 @@ main:not(.start-content), .calendar-start, .site-quote-card {
   padding: var(--content-padding);
 }
 
-.site-quote-card {
-  margin-block-start: 1rem;
-  padding-block: 0.5rem;
+.site-quote-card::before {
+  /* Match the four white modules below the QR pattern. */
+  content: "";
+  display: block;
+  width: min(330px, 100%);
+  aspect-ratio: 33 / 4;
+  margin-inline: auto;
 }
 
 main img {
@@ -565,20 +576,11 @@ aside.callout {
 .site-section-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 .site-quote {
-  margin: 0.5rem auto 0;
+  margin: 0 auto;
   overflow-wrap: anywhere;
   max-width: 48rem;
   text-align: center;
   color: #102f51;
-}
-
-.site-quote::after {
-  /* Match the four-module white margin above the QR pattern. */
-  content: "";
-  display: block;
-  width: min(330px, 100%);
-  aspect-ratio: 33 / 4;
-  margin-inline: auto;
 }
 
 .site-quote blockquote {
