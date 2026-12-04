@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="856" viewBox="0 0 800 640" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="448" viewBox="0 0 800 640" role="img" aria-labelledby="title description">
   <title id="title">Вывод результата отбора объектов экскурсии</title>
   <desc id="description">Получите маршрут и предел, отберите объекты в список selected и проверьте selected.isEmpty(). Если список пуст, выведите сообщение об отсутствии подходящих объектов. Иначе выведите объекты и общее время их посещения.</desc>
   <defs>

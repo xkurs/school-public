@@ -31,13 +31,27 @@
 <p>В <a href="041-kotlin-route-list-operations.html">практике со списком объектов экскурсии</a> мы меняли записи маршрута. Теперь представим экран приложения, на котором можно указать, сколько времени есть на посещение одного объекта. Например, при пределе в 10 минут экран должен показать все подходящие объекты экскурсии. Разберём этот отбор сначала в цикле, затем с помощью <code>filter</code>, и проверим, что произойдёт при смене предела.</p>
 <nav aria-label="Содержание" class="article-contents">
 <p class="callout-title">Содержание</p><ul>
+<li><a href="042-kotlin-lambdas-and-filtering.html#%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BD%D0%B0-%D0%BF%D0%B5%D1%80%D0%B2%D1%83%D1%8E-%D0%BF%D0%B0%D1%80%D1%83">Задание на первую пару</a></li>
+<li><a href="042-kotlin-lambdas-and-filtering.html#%D1%87%D1%82%D0%BE-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%B5%D0%BF%D0%BE%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8E">Что показать преподавателю</a></li>
 <li><a href="042-kotlin-lambdas-and-filtering.html#%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D0%B5-%D0%BE%D1%82%D0%B1%D0%BE%D1%80%D0%B0-%D0%B2-%D1%86%D0%B8%D0%BA%D0%BB%D0%B5">Условие отбора в цикле</a></li>
 <li><a href="042-kotlin-lambdas-and-filtering.html#%D0%BB%D1%8F%D0%BC%D0%B1%D0%B4%D0%B0-%D0%B8-filter">Лямбда и filter</a></li>
 <li><a href="042-kotlin-lambdas-and-filtering.html#%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82-%D0%B8-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D1%8B-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%BE%D0%B2">Исходный маршрут и результаты запросов</a></li>
 <li><a href="042-kotlin-lambdas-and-filtering.html#%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80">Демонстрационный пример</a></li>
-<li><a href="042-kotlin-lambdas-and-filtering.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B-%D0%B8-%D0%BF%D1%83%D1%81%D1%82%D0%BE%D0%B3%D0%BE-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%B0">Проверка границы и пустого результата</a></li>
 </ul>
 </nav>
+<h2 id="задание-на-первую-пару">Задание на первую пару</h2>
+<p>Соберите программу, которая для одного маршрута сравнивает два способа отбора объектов экскурсии. За один запуск она должна проверить три предела: <strong>10, 4 и 15 минут</strong>, в таком порядке. Предел относится к одному объекту экскурсии.</p>
+<ol>
+<li>Возьмите три объекта из таблицы ниже. Создайте <code>route</code> один раз. Для запуска используйте имеющийся проект Kotlin/JVM в OpenIDE или Kotlin Playground в режиме JVM.</li>
+<li>На основе разобранного примера напишите две функции: отбор через цикл и отбор через <code>filter</code>. Каждая получает список и предел и возвращает новый список подходящих объектов. Сохраните исходный порядок.</li>
+<li>В <code>main</code> переберите пределы <code>10</code>, <code>4</code>, <code>15</code>. Для каждого вызовите обе функции с исходным <code>route</code>. Выведите <strong>одну строку на предел</strong>: предел, названия объектов и их количество, совпали ли два списка. Если список пуст, напечатайте «нет объектов» и число <code>0</code>. После трёх строк выведите количество объектов в исходном маршруте.</li>
+<li>Перед сдачей сами сопоставьте вывод с исходной таблицей. Проверьте объект на границе 10 минут, случай без подходящих объектов и повторный отбор с увеличенным пределом.</li>
+</ol>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Если застряли</p><p>Посмотрите, какой список передаётся в функции при переходе от 4 к 15 минутам. Для сравнения двух результатов используйте сравнение списков из разобранного примера. Текст строки вывода соберите сами.</p>
+</aside>
+<h2 id="что-показать-преподавателю">Что показать преподавателю</h2>
+<p>К концу пары сохраните код и оставьте на экране <strong>готовый вывод одного запуска</strong>: три строки с пределами и строку о размере исходного маршрута. Держите исходный код открытым у двух функций отбора, чтобы при необходимости сразу показать цикл и <code>filter</code>.</p>
 <h2 id="условие-отбора-в-цикле">Условие отбора в цикле</h2>
 <p>Возьмём исходный маршрут из трёх записей. В этой модели учитываем только время посещения объектов экскурсии. Время переходов в данных отсутствует.</p>
 <table>
@@ -115,7 +129,7 @@
 </table>
 <p>Каждый запрос начинается с <code>route</code>. Вызов <code>filter</code> оставляет его состав прежним. Сохранённый результат для 10 минут тоже сохраняет свои две записи после запроса с пределом 5 минут. Чтобы показать результат нового запроса, программе нужно снова вызвать <code>filter</code> и вывести полученный список.</p>
 <h2 id="демонстрационный-пример">Демонстрационный пример</h2>
-<p>Скопируйте весь пример в один файл Kotlin и запустите <code>main</code> в проекте Kotlin/JVM в OpenIDE или в Kotlin Playground в режиме JVM. Данные и оба предела заданы в <code>main</code>.</p>
+<p>Разберите сравнение цикла и <code>filter</code> на другом маршруте. При желании запустите пример целиком. В задании выше нужно вынести оба способа в функции и сравнить их заново для каждого из трёх пределов.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ExcursionSite</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">showSites</span><span class="p">(</span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -127,12 +141,12 @@
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
-<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Школьный двор&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">),</span>
-<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Музей&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">),</span>
-<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Парк&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Сад&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">),</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Башня&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">12</span><span class="p">),</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Беседка&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">)</span>
 <span class="w">    </span><span class="p">)</span>
 
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">maxMinutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">maxMinutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">9</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">byLoop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">()</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">route</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maxMinutes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -144,7 +158,7 @@
 <span class="w">    </span><span class="n">showSites</span><span class="p">(</span><span class="s">&quot;Не больше </span><span class="si">$</span><span class="n">maxMinutes</span><span class="s"> мин&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">firstMatches</span><span class="p">)</span>
 <span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Результаты цикла и filter совпали: </span><span class="si">${</span><span class="n">byLoop</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">firstMatches</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
 
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">newMaxMinutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">newMaxMinutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nextMatches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">newMaxMinutes</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="n">showSites</span><span class="p">(</span><span class="s">&quot;Не больше </span><span class="si">$</span><span class="n">newMaxMinutes</span><span class="s"> мин&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">nextMatches</span><span class="p">)</span>
 
@@ -152,27 +166,17 @@
 <span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Объектов в первом результате: </span><span class="si">${</span><span class="n">firstMatches</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre></div>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">Не больше 10 мин (2)
-Школьный двор: 5 мин
-Парк: 10 мин
+<div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">Не больше 9 мин (2)
+Сад: 7 мин
+Беседка: 9 мин
 Результаты цикла и filter совпали: true
-Не больше 5 мин (1)
-Школьный двор: 5 мин
+Не больше 7 мин (1)
+Сад: 7 мин
 Объектов в исходном маршруте: 3
 Объектов в первом результате: 2
 </code></pre></div>
 <p>Функция <code>showSites</code> получает готовый список и показывает его размер и содержимое. Результаты цикла и <code>filter</code> сравниваются через <code>==</code>. Для списков это сравнение элементов по порядку.</p>
-<h2 id="проверка-границы-и-пустого-результата">Проверка границы и пустого результата</h2>
-<p>Точное совпадение длительности с пределом — <strong>граничный случай</strong>. Посещение парка длится ровно 10 минут и помогает заметить случайную замену <code>&lt;=</code> на <code>&lt;</code>. Если ни один объект не подходит или исходный список пуст, <code>filter</code> возвращает пустой список. У пустого списка <code>size</code> равен <code>0</code>, а <code>isEmpty()</code> даёт <code>true</code>. В <code>showSites</code> заголовок с количеством выводится и в этом случае, а цикл не печатает строк с объектами.</p>
-<p>Перед запуском каждого опыта запишите ожидаемые названия объектов экскурсии и размер результата. Начинайте с исходной версии примера.</p>
-<ol>
-<li>В первом вызове <code>filter</code> замените <code>&lt;=</code> на <code>&lt;</code>. Какая строка исчезнет из вывода? Что покажет сравнение с результатом цикла?</li>
-<li>Задайте второму запросу предел 4 минуты. Сравните количество объектов экскурсии в его результате, первом результате и исходном маршруте.</li>
-<li>Для нового опыта задайте <code>val route = emptyList&lt;ExcursionSite&gt;()</code> вместо списка из трёх записей. Сколько раз выполнится проверка условия? Будут ли равны результаты двух способов отбора?</li>
-<li>Верните исходные данные и задайте второму запросу предел 15 минут. Что изменится, если в этом запросе вызвать <code>filter</code> у <code>firstMatches</code>? Объясните, из какого списка нужно начинать отбор при смене предела.</li>
-</ol>
-<p>Для самопроверки покажите результат одного опыта и объясните, в какой строке программы вычисляется условие для очередного объекта.</p>
-<p>На <a href="043-kotlin-console-route-prototype.html">следующей практике</a> вы примените отбор в консольном прототипе маршрута.</p></main>
+<p>На <a href="043-kotlin-console-route-prototype.html">второй паре</a> вы примените отбор в консольном прототипе маршрута.</p></main>
     <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../index.html">Старт</a></li><li><a href="index.html">СПО</a></li><li aria-current="page">Лямбды, отбор данных и состояние программы</li></ol></nav>
   </div>
 </body>

@@ -32,9 +32,9 @@
 <nav aria-label="Содержание" class="article-contents">
 <p class="callout-title">Содержание</p><ul>
 <li><a href="043-kotlin-console-route-prototype.html#%D1%87%D1%82%D0%BE-%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%B0-%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0">Что должна делать программа</a></li>
+<li><a href="043-kotlin-console-route-prototype.html#%D1%87%D1%82%D0%BE-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%B5%D0%BF%D0%BE%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8E">Что показать преподавателю</a></li>
 <li><a href="043-kotlin-console-route-prototype.html#%D0%BA%D0%B0%D0%BA-%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D1%8C-%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82-%D0%B8-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4">Как разделить расчёт и вывод</a></li>
 <li><a href="043-kotlin-console-route-prototype.html#%D1%81%D0%BE%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5-%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF">Соберите прототип</a></li>
-<li><a href="043-kotlin-console-route-prototype.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82">Проверьте результат</a></li>
 <li><a href="043-kotlin-console-route-prototype.html#%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0-%D0%BE-%D1%81%D1%83%D0%BC%D0%BC%D0%B0%D1%80%D0%BD%D0%BE%D0%BC-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B8">Дополнительная задача о суммарном времени</a></li>
 </ul>
 </nav>
@@ -62,75 +62,28 @@
 </tr>
 </tbody>
 </table>
-<p>Пользователь задаёт, сколько минут можно потратить <strong>на посещение одного объекта</strong>. При пределе 10 минут программа показывает школьный двор и парк в исходном порядке. Парк подходит, потому что время его посещения равно пределу. На посещение обоих объектов уйдёт 15 минут.</p>
+<p>Программа за один запуск печатает три отчёта для пределов <strong>10, 4 и 15 минут</strong>, в таком порядке. Каждый отчёт начинается с заголовка с пределом. Если подходящие объекты есть, напечатайте каждый с новой строки: название и время посещения. Последняя строка отчёта — «Всего: … мин». Если список пуст, после заголовка выведите одну строку «Подходящих объектов экскурсии нет».</p>
 <aside class="callout" data-callout="important">
-<p class="callout-title">Предел и сумма отвечают на разные вопросы</p><p>Предел 10 минут применяется к каждой записи отдельно. Сумма 15 минут описывает весь получившийся список.</p>
+<p class="callout-title">Предел и сумма отвечают на разные вопросы</p><p>Предел применяется к каждой записи отдельно. В итоговой строке складывается время посещения всех объектов, попавших в отчёт.</p>
 </aside>
+<h2 id="что-показать-преподавателю">Что показать преподавателю</h2>
+<p>К концу пары сохраните рабочий код и оставьте на экране <strong>три готовых отчёта одного запуска</strong>. По ним преподаватель проверит, что программа включает объект на границе, обрабатывает пустой результат и считает время по отобранным объектам. Держите код открытым у функции, которая печатает отчёт, чтобы при необходимости сразу показать обе ветки. Во время проверки менять пределы и повторно запускать программу не потребуется.</p>
 <h2 id="как-разделить-расчёт-и-вывод">Как разделить расчёт и вывод</h2>
-<p>Функция <code>selectSites</code> получает исходный список и предел, а возвращает подходящие записи. Функция <code>totalMinutes</code> получает уже отобранные записи. Выводом занимается <code>main</code>. Благодаря этому отбор можно проверить, вызвав функцию с разными пределами.</p>
-<details>
-<summary>Разобранный пример для двух объектов экскурсии</summary>
-<p>Здесь предел равен 6 минутам. Из двух объектов под этот предел подходит только сад. Строки результата выводятся после отбора, а время считается только по списку <code>selected</code>.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ExcursionSite</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
-
-<span class="kd">fun</span><span class="w"> </span><span class="nf">selectSites</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">maxMinutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sites</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maxMinutes</span><span class="w"> </span><span class="p">}</span>
-<span class="p">}</span>
-
-<span class="kd">fun</span><span class="w"> </span><span class="nf">totalMinutes</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sites</span><span class="p">.</span><span class="na">sumOf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="p">}</span>
-<span class="p">}</span>
-
-<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Сад&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">),</span><span class="w"> </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Башня&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">))</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selectSites</span><span class="p">(</span><span class="n">route</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">)</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">selected</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Всего: </span><span class="si">${</span><span class="n">totalMinutes</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
-<span class="p">}</span>
-</code></pre></div>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">Сад: 6 мин
-Всего: 6 мин
-</code></pre></div>
-<p>В <code>sumOf</code> лямбда отвечает на вопрос, какое число взять у каждой записи. Сумму этих чисел Kotlin возвращает как результат вызова.</p>
-</details>
+<p><code>selectSites</code> получает исходный список и предел, а возвращает подходящие записи. <code>totalMinutes</code> получает список объектов и возвращает сумму. <code>showResult</code> готовит и печатает один отчёт. В <code>main</code> достаточно создать маршрут и вызвать <code>showResult</code> для каждого предела.</p>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Если застряли на сумме</p><p>Лямбда для <code>sumOf</code> должна вернуть одно число для каждого элемента списка. Например, <code>listOf("Сад", "Башня").sumOf { name -&gt; name.length }</code> вернёт <code>8</code>. Какое числовое поле нужно взять у объекта экскурсии и по какому списку пройти в отчёте?</p>
+</aside>
 <h2 id="соберите-прототип">Соберите прототип</h2>
 <ol>
-<li>Откройте проект Kotlin/JVM в OpenIDE или Kotlin Playground в режиме JVM. Создайте список из трёх объектов экскурсии в таблице. Если используете свой список с пары 41, восстановите исходные три записи для проверки ниже.</li>
-<li>Вынесите отбор и подсчёт суммы в функции. Сумму можно вычислить привычным циклом из <a href="040-kotlin-classes-and-collections.html">пары о списках</a> или через <code>sumOf</code>.</li>
-<li>В <code>main</code> задайте <code>val maxMinutes = 10</code>, вызовите функцию отбора и сохраните результат.</li>
-<li>Обработайте пустой результат. Если подходящих объектов экскурсии нет, выведите только «Подходящих объектов экскурсии нет». Иначе выведите название и длительность посещения каждого объекта, затем сумму.</li>
+<li>Откройте проект Kotlin/JVM в OpenIDE или Kotlin Playground в режиме JVM. Используйте три объекта из таблицы и перенесите функцию отбора через <code>filter</code> с первой пары. Если пишете её заново, опирайтесь на <a href="042-kotlin-lambdas-and-filtering.html#%D0%BB%D1%8F%D0%BC%D0%B1%D0%B4%D0%B0-%D0%B8-filter">пример с лямбдой</a>.</li>
+<li>Напишите <code>totalMinutes</code>. Сумму можно вычислить <a href="040-kotlin-classes-and-collections.html">циклом</a> или через <code>sumOf</code>.</li>
+<li>Напишите <code>showResult</code>: напечатайте заголовок с пределом, получите отобранный список и выведите одну из двух веток по блок-схеме. Для непустого списка выведите строки с объектами в исходном порядке и вызовите <code>totalMinutes</code>.</li>
+<li>В <code>main</code> вызовите <code>showResult</code> для 10, 4 и 15 минут. Перед показом сами запустите программу и проверьте, что в консоли сразу видны все три отчёта, а суммы соответствуют напечатанным объектам.</li>
 </ol>
 <p><img alt="После отбора проверьте условие selected.isEmpty(). Ветка «Да» ведёт к сообщению об отсутствии подходящих объектов, а ветка «Нет» — к выводу объектов и общего времени их посещения." src="assets/043-00-route-output-flow.svg"></p>
 <p>Проверка <code>selected.isEmpty()</code> даёт <code>true</code>, когда в списке нет ни одного объекта.</p>
-<h2 id="проверьте-результат">Проверьте результат</h2>
-<p>До запуска предскажите вывод для каждого случая. Меняйте только <code>maxMinutes</code>.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">Предел, мин</th>
-<th>Ожидаемый результат</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">10</td>
-<td>Школьный двор — 5, парк — 10. Всего 15 минут.</td>
-</tr>
-<tr>
-<td style="text-align: right;">4</td>
-<td>«Подходящих объектов экскурсии нет».</td>
-</tr>
-<tr>
-<td style="text-align: right;">15</td>
-<td>Все три объекта экскурсии в исходном порядке. Всего 30 минут.</td>
-</tr>
-</tbody>
-</table>
-<p>На показе выберите ещё один предел, предскажите вывод и объясните, как программа включает объект, время посещения которого равно пределу. Сохраните рабочий <code>.kt</code>-файл.</p>
 <h2 id="дополнительная-задача-о-суммарном-времени">Дополнительная задача о суммарном времени</h2>
-<p>Напишите отдельную функцию для другой задачи. Есть общий запас времени на посещение объектов экскурсии. Надо идти по маршруту по порядку и остановиться перед первым объектом, на посещение которого уже не хватает времени. Пропускать его нельзя.</p>
+<p>Если три отчёта готовы, попробуйте написать отдельную функцию для общего запаса времени. Идите по маршруту по порядку и завершите отбор перед первым объектом, на посещение которого уже не хватает времени. Для показа в конце пары достаточно трёх основных отчётов.</p>
 <p>Для запаса 15 минут исходный список даёт только школьный двор. После него остаётся 10 минут, а музей требует 15. Парк расположен дальше, поэтому в этом сценарии он уже недоступен.</p></main>
     <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../index.html">Старт</a></li><li><a href="index.html">СПО</a></li><li aria-current="page">Консольный прототип логики будущего приложения</li></ol></nav>
   </div>
