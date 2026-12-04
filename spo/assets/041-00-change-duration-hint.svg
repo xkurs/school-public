@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="468" height="718" viewBox="0 0 468 718" role="img" aria-labelledby="title description">
   <title id="title">Проверки перед изменением длительности</title>
-  <desc id="description">Вычислите индекс и допишите условие первой проверки. Если любая проверка не пройдена, верните false. Иначе создайте копию остановки с новым временем, запишите её на прежнее место и верните true.</desc>
+  <desc id="description">Вычислите индекс и допишите условие первой проверки. Если любая проверка не пройдена, верните false. Иначе создайте копию записи об объекте с новым временем, запишите её на прежнее место и верните true.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0L8 4L0 8Z" fill="#415a70"/>

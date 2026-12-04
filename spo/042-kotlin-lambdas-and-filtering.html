@@ -28,7 +28,7 @@
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="лямбды-отбор-данных-и-состояние-программы">Лямбды, отбор данных и состояние программы</h1>
-<p>В <a href="041-kotlin-route-list-operations.html">практике со списком остановок</a> мы меняли записи маршрута. Теперь представим экран приложения, на котором можно указать, сколько времени есть на одну остановку. Например, при пределе в 10 минут экран должен показать все подходящие остановки. Разберём этот отбор сначала в цикле, затем с помощью <code>filter</code>, и проверим, что произойдёт при смене предела.</p>
+<p>В <a href="041-kotlin-route-list-operations.html">практике со списком объектов экскурсии</a> мы меняли записи маршрута. Теперь представим экран приложения, на котором можно указать, сколько времени есть на посещение одного объекта. Например, при пределе в 10 минут экран должен показать все подходящие объекты экскурсии. Разберём этот отбор сначала в цикле, затем с помощью <code>filter</code>, и проверим, что произойдёт при смене предела.</p>
 <nav aria-label="Содержание" class="article-contents">
 <p class="callout-title">Содержание</p><ul>
 <li><a href="042-kotlin-lambdas-and-filtering.html#%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D0%B5-%D0%BE%D1%82%D0%B1%D0%BE%D1%80%D0%B0-%D0%B2-%D1%86%D0%B8%D0%BA%D0%BB%D0%B5">Условие отбора в цикле</a></li>
@@ -39,13 +39,13 @@
 </ul>
 </nav>
 <h2 id="условие-отбора-в-цикле">Условие отбора в цикле</h2>
-<p>Возьмём исходный маршрут из трёх записей. В этой модели учитываем только время на остановках. Время переходов в данных отсутствует.</p>
+<p>Возьмём исходный маршрут из трёх записей. В этой модели учитываем только время посещения объектов экскурсии. Время переходов в данных отсутствует.</p>
 <table>
 <thead>
 <tr>
-<th>Остановка</th>
+<th>Объект экскурсии</th>
 <th style="text-align: right;">Длительность</th>
-<th>Условие <code>stop.minutes &lt;= 10</code></th>
+<th>Условие <code>site.minutes &lt;= 10</code></th>
 </tr>
 </thead>
 <tbody>
@@ -66,27 +66,27 @@
 </tr>
 </tbody>
 </table>
-<p>«Не больше 10 минут» означает <code>&lt;= 10</code>, поэтому парк проходит проверку наравне со школьным двором. Сравнение выполняется отдельно для каждой остановки. После музея цикл продолжает обход и проверяет парк.</p>
+<p>«Не больше 10 минут» означает <code>&lt;= 10</code>, поэтому парк проходит проверку наравне со школьным двором. Сравнение выполняется отдельно для каждого объекта. После музея цикл продолжает обход и проверяет парк.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">maxMinutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span>
-<span class="kd">val</span><span class="w"> </span><span class="nv">byLoop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="o">&lt;</span><span class="n">Stop</span><span class="o">&gt;</span><span class="p">()</span>
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">route</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maxMinutes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">byLoop</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">stop</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">byLoop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">route</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maxMinutes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">byLoop</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Цикл перебирает <code>route</code> по порядку. Когда условие истинно, <code>add</code> добавляет текущую остановку в <code>byLoop</code>. Например, после проверки музея в <code>byLoop</code> всё ещё одна запись. После проверки парка записей становится две.</p>
+<p>Цикл перебирает <code>route</code> по порядку. Когда условие истинно, <code>add</code> добавляет текущий объект в <code>byLoop</code>. Например, после проверки музея в <code>byLoop</code> всё ещё одна запись. После проверки парка записей становится две.</p>
 <aside class="callout" data-callout="important">
-<p class="callout-title">Предел для одной остановки</p><p>Школьный двор и парк вместе занимают 15 минут. Оба входят в результат при пределе 10 минут, потому что <code>stop.minutes</code> — длительность текущей остановки. У <code>filter</code> в этом примере нет накопленной суммы.</p>
+<p class="callout-title">Предел для одного объекта экскурсии</p><p>Посещение школьного двора и парка занимает в сумме 15 минут. Оба входят в результат при пределе 10 минут, потому что <code>site.minutes</code> — длительность посещения текущего объекта. У <code>filter</code> в этом примере нет накопленной суммы.</p>
 </aside>
 <h2 id="лямбда-и-filter">Лямбда и filter</h2>
 <p><code>filter</code> обходит список и возвращает список элементов, для которых переданное условие даёт <code>true</code>. Условие можно записать как <strong>лямбду</strong> — выражение, задающее функцию без имени.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">firstMatches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">stop</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">stop</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maxMinutes</span><span class="w"> </span><span class="p">}</span>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">firstMatches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maxMinutes</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
-<p>Читаем лямбду по частям. <code>stop</code> перед стрелкой <code>-&gt;</code> — параметр. Для каждой записи <code>filter</code> вызывает лямбду и передаёт ей текущую остановку. Kotlin выводит тип <code>Stop</code> из <code>List&lt;Stop&gt;</code>. Справа от стрелки выражение <code>stop.minutes &lt;= maxMinutes</code> даёт значение <code>Boolean</code>. Лямбда берёт <code>maxMinutes</code> из окружающего кода. При <code>true</code> остановка попадает в результат, при <code>false</code> обход продолжается со следующей записью.</p>
-<p>Сравните с циклом. В обоих случаях условие одинаковое, и подходящие остановки сохраняют исходный порядок. В цикле мы сами создаём список и вызываем <code>add</code>. При вызове <code>filter</code> эти действия выполняет функция коллекции.</p>
+<p>Читаем лямбду по частям. <code>site</code> перед стрелкой <code>-&gt;</code> — параметр. Для каждой записи <code>filter</code> вызывает лямбду и передаёт ей текущий объект. Kotlin выводит тип <code>ExcursionSite</code> из <code>List&lt;ExcursionSite&gt;</code>. Справа от стрелки выражение <code>site.minutes &lt;= maxMinutes</code> даёт значение <code>Boolean</code>. Лямбда берёт <code>maxMinutes</code> из окружающего кода. При <code>true</code> объект попадает в результат, при <code>false</code> обход продолжается со следующей записью.</p>
+<p>Сравните с циклом. В обоих случаях условие одинаковое, и подходящие объекты экскурсии сохраняют исходный порядок. В цикле мы сами создаём список и вызываем <code>add</code>. При вызове <code>filter</code> эти действия выполняет функция коллекции.</p>
 <h2 id="исходный-маршрут-и-результаты-запросов">Исходный маршрут и результаты запросов</h2>
-<p>В программе хранятся исходные данные, параметр запроса и результат отбора. В приложении маршрут мог бы быть исходными данными экрана, предел — значением, выбранным пользователем, а список подходящих остановок — тем, что выводится на экран.</p>
+<p>В программе хранятся исходные данные, параметр запроса и результат отбора. В приложении маршрут мог бы быть исходными данными экрана, предел — значением, выбранным пользователем, а список подходящих объектов экскурсии — тем, что выводится на экран.</p>
 <table>
 <thead>
 <tr>
@@ -116,40 +116,40 @@
 <p>Каждый запрос начинается с <code>route</code>. Вызов <code>filter</code> оставляет его состав прежним. Сохранённый результат для 10 минут тоже сохраняет свои две записи после запроса с пределом 5 минут. Чтобы показать результат нового запроса, программе нужно снова вызвать <code>filter</code> и вывести полученный список.</p>
 <h2 id="демонстрационный-пример">Демонстрационный пример</h2>
 <p>Скопируйте весь пример в один файл Kotlin и запустите <code>main</code> в проекте Kotlin/JVM в OpenIDE или в Kotlin Playground в режиме JVM. Данные и оба предела заданы в <code>main</code>.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Stop</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ExcursionSite</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
 
-<span class="kd">fun</span><span class="w"> </span><span class="nf">showStops</span><span class="p">(</span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">stops</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Stop</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;</span><span class="si">$</span><span class="n">title</span><span class="s"> (</span><span class="si">${</span><span class="n">stops</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s">)&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">stops</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">stop</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">stop</span><span class="p">.</span><span class="na">minutes</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">showSites</span><span class="p">(</span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;</span><span class="si">$</span><span class="n">title</span><span class="s"> (</span><span class="si">${</span><span class="n">sites</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s">)&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">sites</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
-<span class="w">        </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Школьный двор&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">),</span>
-<span class="w">        </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Музей&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">),</span>
-<span class="w">        </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Парк&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Школьный двор&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">),</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Музей&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">),</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Парк&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
 <span class="w">    </span><span class="p">)</span>
 
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">maxMinutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">byLoop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="o">&lt;</span><span class="n">Stop</span><span class="o">&gt;</span><span class="p">()</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">route</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maxMinutes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">byLoop</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">stop</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">byLoop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">route</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maxMinutes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">byLoop</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">firstMatches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">stop</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">stop</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maxMinutes</span><span class="w"> </span><span class="p">}</span>
-<span class="w">    </span><span class="n">showStops</span><span class="p">(</span><span class="s">&quot;Не больше </span><span class="si">$</span><span class="n">maxMinutes</span><span class="s"> мин&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">firstMatches</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">firstMatches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maxMinutes</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">showSites</span><span class="p">(</span><span class="s">&quot;Не больше </span><span class="si">$</span><span class="n">maxMinutes</span><span class="s"> мин&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">firstMatches</span><span class="p">)</span>
 <span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Результаты цикла и filter совпали: </span><span class="si">${</span><span class="n">byLoop</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">firstMatches</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
 
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">newMaxMinutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nextMatches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">stop</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">stop</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">newMaxMinutes</span><span class="w"> </span><span class="p">}</span>
-<span class="w">    </span><span class="n">showStops</span><span class="p">(</span><span class="s">&quot;Не больше </span><span class="si">$</span><span class="n">newMaxMinutes</span><span class="s"> мин&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">nextMatches</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nextMatches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">newMaxMinutes</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">showSites</span><span class="p">(</span><span class="s">&quot;Не больше </span><span class="si">$</span><span class="n">newMaxMinutes</span><span class="s"> мин&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">nextMatches</span><span class="p">)</span>
 
-<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Остановок в исходном маршруте: </span><span class="si">${</span><span class="n">route</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Остановок в первом результате: </span><span class="si">${</span><span class="n">firstMatches</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Объектов в исходном маршруте: </span><span class="si">${</span><span class="n">route</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Объектов в первом результате: </span><span class="si">${</span><span class="n">firstMatches</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre></div>
 <div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">Не больше 10 мин (2)
@@ -158,20 +158,20 @@
 Результаты цикла и filter совпали: true
 Не больше 5 мин (1)
 Школьный двор: 5 мин
-Остановок в исходном маршруте: 3
-Остановок в первом результате: 2
+Объектов в исходном маршруте: 3
+Объектов в первом результате: 2
 </code></pre></div>
-<p>Функция <code>showStops</code> получает готовый список и показывает его размер и содержимое. Результаты цикла и <code>filter</code> сравниваются через <code>==</code>. Для списков это сравнение элементов по порядку.</p>
+<p>Функция <code>showSites</code> получает готовый список и показывает его размер и содержимое. Результаты цикла и <code>filter</code> сравниваются через <code>==</code>. Для списков это сравнение элементов по порядку.</p>
 <h2 id="проверка-границы-и-пустого-результата">Проверка границы и пустого результата</h2>
-<p>Точное совпадение длительности с пределом — <strong>граничный случай</strong>. Парк длится ровно 10 минут и помогает заметить случайную замену <code>&lt;=</code> на <code>&lt;</code>. Если ни одна остановка не подходит или исходный список пуст, <code>filter</code> возвращает пустой список. У пустого списка <code>size</code> равен <code>0</code>, а <code>isEmpty()</code> даёт <code>true</code>. В <code>showStops</code> заголовок с количеством выводится и в этом случае, а цикл не печатает строк с остановками.</p>
-<p>Перед запуском каждого опыта запишите ожидаемые названия остановок и размер результата. Начинайте с исходной версии примера.</p>
+<p>Точное совпадение длительности с пределом — <strong>граничный случай</strong>. Посещение парка длится ровно 10 минут и помогает заметить случайную замену <code>&lt;=</code> на <code>&lt;</code>. Если ни один объект не подходит или исходный список пуст, <code>filter</code> возвращает пустой список. У пустого списка <code>size</code> равен <code>0</code>, а <code>isEmpty()</code> даёт <code>true</code>. В <code>showSites</code> заголовок с количеством выводится и в этом случае, а цикл не печатает строк с объектами.</p>
+<p>Перед запуском каждого опыта запишите ожидаемые названия объектов экскурсии и размер результата. Начинайте с исходной версии примера.</p>
 <ol>
 <li>В первом вызове <code>filter</code> замените <code>&lt;=</code> на <code>&lt;</code>. Какая строка исчезнет из вывода? Что покажет сравнение с результатом цикла?</li>
-<li>Задайте второму запросу предел 4 минуты. Сравните количество остановок в его результате, первом результате и исходном маршруте.</li>
-<li>Для нового опыта задайте <code>val route = emptyList&lt;Stop&gt;()</code> вместо списка из трёх записей. Сколько раз выполнится проверка условия? Будут ли равны результаты двух способов отбора?</li>
+<li>Задайте второму запросу предел 4 минуты. Сравните количество объектов экскурсии в его результате, первом результате и исходном маршруте.</li>
+<li>Для нового опыта задайте <code>val route = emptyList&lt;ExcursionSite&gt;()</code> вместо списка из трёх записей. Сколько раз выполнится проверка условия? Будут ли равны результаты двух способов отбора?</li>
 <li>Верните исходные данные и задайте второму запросу предел 15 минут. Что изменится, если в этом запросе вызвать <code>filter</code> у <code>firstMatches</code>? Объясните, из какого списка нужно начинать отбор при смене предела.</li>
 </ol>
-<p>Для самопроверки покажите результат одного опыта и объясните, в какой строке программы вычисляется условие для очередной остановки.</p>
+<p>Для самопроверки покажите результат одного опыта и объясните, в какой строке программы вычисляется условие для очередного объекта.</p>
 <p>На <a href="043-kotlin-console-route-prototype.html">следующей практике</a> вы примените отбор в консольном прототипе маршрута.</p></main>
     <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../index.html">Старт</a></li><li><a href="index.html">СПО</a></li><li aria-current="page">Лямбды, отбор данных и состояние программы</li></ol></nav>
   </div>

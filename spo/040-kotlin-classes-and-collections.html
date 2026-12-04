@@ -28,7 +28,7 @@
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="классы-data-class-списки-и-изменяемые-коллекции">Классы, data class, списки и изменяемые коллекции</h1>
-<p>У каждой остановки есть название и время в минутах. Соберём эти данные в объект <code>Stop</code> и посмотрим, как меняется список остановок. В конце пары вы измените в готовой программе одну строку и проверите, как изменилось время маршрута.</p>
+<p>У каждого объекта экскурсии есть название и длительность посещения в минутах. Представим эти данные в Kotlin с помощью класса <code>ExcursionSite</code> и посмотрим, как меняется список объектов экскурсии. В конце пары вы измените в готовой программе одну строку и проверите, как изменилось время маршрута.</p>
 <nav aria-label="Содержание" class="article-contents">
 <p class="callout-title">Содержание</p><ul>
 <li><a href="040-kotlin-classes-and-collections.html#%D0%BA%D0%BB%D0%B0%D1%81%D1%81-%D0%B8-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82">Класс и объект</a></li>
@@ -39,11 +39,11 @@
 </ul>
 </nav>
 <h2 id="класс-и-объект">Класс и объект</h2>
-<p>Можно хранить названия и длительности в двух отдельных списках. Но при удалении остановки придётся удалять её из обоих списков по одному индексу. Если забыть про второй список, название одной остановки окажется рядом с временем другой. Класс позволяет хранить связанные значения вместе.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">class</span><span class="w"> </span><span class="nc">Stop</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+<p>Можно хранить названия и длительности в двух отдельных списках. При удалении объекта экскурсии придётся убрать его название и длительность из обоих списков по одному индексу. Если забыть про второй список, название одного объекта окажется рядом со временем посещения другого. Класс позволяет хранить связанные значения вместе.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">class</span><span class="w"> </span><span class="nc">ExcursionSite</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
 
-<span class="kd">val</span><span class="w"> </span><span class="nv">entrance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Вход&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
-<span class="kd">val</span><span class="w"> </span><span class="nv">viewpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Смотровая площадка&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">oldGate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Старинные ворота&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">viewpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Смотровая площадка&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -54,41 +54,41 @@
 </thead>
 <tbody>
 <tr>
-<td><code>class Stop(...)</code></td>
-<td>Объявляет класс и новый тип <code>Stop</code>.</td>
+<td><code>class ExcursionSite(...)</code></td>
+<td>Объявляет класс и новый тип <code>ExcursionSite</code>.</td>
 </tr>
 <tr>
 <td><code>val name: String</code> и <code>val minutes: Int</code></td>
-<td>Объявляют свойства. Каждый объект <code>Stop</code> хранит свои название и длительность.</td>
+<td>Объявляют свойства. Каждый объект <code>ExcursionSite</code> хранит свои название и длительность.</td>
 </tr>
 <tr>
-<td><code>Stop("Вход", 5)</code></td>
+<td><code>ExcursionSite("Старинные ворота", 5)</code></td>
 <td>Вызывает конструктор. Аргументы задают значения свойств нового объекта.</td>
 </tr>
 <tr>
-<td><code>entrance.minutes</code></td>
-<td>Читает свойство <code>minutes</code> объекта <code>entrance</code>. Результат — <code>5</code>.</td>
+<td><code>oldGate.minutes</code></td>
+<td>Читает свойство <code>minutes</code> объекта <code>oldGate</code>. Результат — <code>5</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>Обе записи созданы по одному классу, но значения их свойств различаются. Свойство с <code>val</code> можно читать. Если свойство объявить с <code>var</code>, его значение можно также заменить. Например, запись <code>entrance.minutes = 7</code> допустима только при доступном для записи свойстве <code>minutes</code>.</p>
+<p>Обе записи созданы по одному классу, но значения их свойств различаются. Свойство с <code>val</code> можно читать. Если свойство объявить с <code>var</code>, его значение можно также заменить. Например, запись <code>oldGate.minutes = 7</code> допустима только при доступном для записи свойстве <code>minutes</code>.</p>
 <h2 id="класс-данных-и-копирование-записи">Класс данных и копирование записи</h2>
-<p>Остановка нужна прежде всего как набор данных. Заменим объявление обычного класса объявлением класса данных.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Stop</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+<p>В программе объект экскурсии представлен набором данных. Заменим объявление обычного класса объявлением класса данных.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ExcursionSite</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
 
-<span class="kd">val</span><span class="w"> </span><span class="nv">original</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Вход&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">original</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Старинные ворота&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
 <span class="kd">val</span><span class="w"> </span><span class="nv">revised</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">original</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">)</span>
 </code></pre></div>
 <ul>
-<li><code>println(original)</code> выведет <code>Stop(name=Вход, minutes=5)</code>. Класс данных формирует текстовое представление по свойствам, объявленным в основном конструкторе.</li>
-<li><code>original == Stop("Вход", 5)</code> даёт <code>true</code>. Для двух записей сравниваются значения этих свойств.</li>
-<li><code>copy(minutes = 7)</code> создаёт новую остановку с тем же названием и новым временем. Значение <code>original.minutes</code> остаётся равным <code>5</code>.</li>
+<li><code>println(original)</code> выведет <code>ExcursionSite(name=Старинные ворота, minutes=5)</code>. Класс данных формирует текстовое представление по свойствам, объявленным в основном конструкторе.</li>
+<li><code>original == ExcursionSite("Старинные ворота", 5)</code> даёт <code>true</code>. Для двух записей сравниваются значения этих свойств.</li>
+<li><code>copy(minutes = 7)</code> создаёт новую запись об объекте экскурсии с тем же названием и новым временем. Значение <code>original.minutes</code> остаётся равным <code>5</code>.</li>
 </ul>
 <aside class="callout" data-callout="important">
 <p class="callout-title">Копия сама не заменяет запись в списке</p><p>Вызов <code>copy</code> возвращает новый объект. Чтобы сохранить его вместо прежнего, присвойте результат ячейке изменяемого списка, например <code>route[0] = route[0].copy(minutes = 7)</code>.</p>
 </aside>
 <h2 id="список-для-чтения-и-изменяемый-список">Список для чтения и изменяемый список</h2>
-<p>Список хранит элементы по порядку и допускает повторы. В типе <code>List&lt;Stop&gt;</code> запись <code>Stop</code> в угловых скобках задаёт тип элементов: в таком списке находятся остановки. Индексация начинается с нуля.</p>
+<p>Список хранит элементы по порядку и допускает повторы. В типе <code>List&lt;ExcursionSite&gt;</code> запись <code>ExcursionSite</code> в угловых скобках задаёт тип элементов: в таком списке находятся объекты экскурсии. Индексация начинается с нуля.</p>
 <table>
 <thead>
 <tr>
@@ -100,8 +100,8 @@
 <tbody>
 <tr>
 <td>Создать список для чтения</td>
-<td><code>listOf(entrance, viewpoint)</code></td>
-<td>Список с двумя остановками в указанном порядке.</td>
+<td><code>listOf(oldGate, viewpoint)</code></td>
+<td>Список с двумя объектами экскурсии в указанном порядке.</td>
 </tr>
 <tr>
 <td>Создать изменяемый список по исходному</td>
@@ -116,79 +116,79 @@
 <tr>
 <td>Прочитать по индексу</td>
 <td><code>route[0]</code></td>
-<td>Первая остановка. Если список пуст, возникнет исключение.</td>
+<td>Первый объект экскурсии. Если список пуст, возникнет исключение.</td>
 </tr>
 <tr>
 <td>Прочитать с проверкой</td>
 <td><code>route.getOrNull(0)</code></td>
-<td>Первая остановка или <code>null</code>, если элемента с таким индексом нет.</td>
+<td>Первый объект экскурсии или <code>null</code>, если элемента с таким индексом нет.</td>
 </tr>
 <tr>
 <td>Добавить в конец</td>
-<td><code>route.add(Stop("Выход", 4))</code></td>
+<td><code>route.add(ExcursionSite("Памятник", 4))</code></td>
 <td>В списке на один элемент больше.</td>
 </tr>
 <tr>
 <td>Заменить элемент</td>
-<td><code>route[0] = Stop("Вход", 7)</code></td>
+<td><code>route[0] = ExcursionSite("Старинные ворота", 7)</code></td>
 <td>Первая запись изменится, размер списка останется прежним.</td>
 </tr>
 <tr>
 <td>Удалить по индексу</td>
 <td><code>route.removeAt(0)</code></td>
-<td>Удалённая остановка возвращается. Остальные сдвигаются на одну позицию влево.</td>
+<td>Метод возвращает удалённый объект. Остальные сдвигаются на одну позицию влево.</td>
 </tr>
 </tbody>
 </table>
-<p><code>List&lt;Stop&gt;</code> даёт доступ для чтения. <code>MutableList&lt;Stop&gt;</code> также позволяет менять состав списка. Объявление <code>val route = initial.toMutableList()</code> запрещает присвоить переменной <code>route</code> другой список, но разрешает вызвать <code>route.add(...)</code>: переменная по-прежнему указывает на тот же список.</p>
+<p><code>List&lt;ExcursionSite&gt;</code> даёт доступ для чтения. <code>MutableList&lt;ExcursionSite&gt;</code> также позволяет менять состав списка. Объявление <code>val route = initial.toMutableList()</code> запрещает присвоить переменной <code>route</code> другой список, но разрешает вызвать <code>route.add(...)</code>: переменная по-прежнему указывает на тот же список.</p>
 <details class="callout" data-callout="tip" open>
-<summary class="callout-title">Как безопасно прочитать остановку по номеру</summary><p>Если пользователь выбирает остановку под номером <code>1</code>, ей соответствует индекс <code>0</code>. Для любого целого номера шаги те же.</p>
-<p><img alt="Вычтите единицу из номера остановки и вызовите route.getOrNull(index). Если получили null, сообщите, что такой остановки нет. Иначе покажите её название и длительность." src="assets/040-00-read-stop-by-number.svg"></p>
+<summary class="callout-title">Как безопасно прочитать объект экскурсии по номеру</summary><p>Если пользователь выбирает объект экскурсии под номером <code>1</code>, этому номеру соответствует индекс <code>0</code>. Для любого целого номера шаги те же.</p>
+<p><img alt="Вычтите единицу из номера объекта и вызовите route.getOrNull(index). Если получили null, сообщите, что такого объекта нет. Иначе покажите его название и длительность посещения." src="assets/040-00-read-stop-by-number.svg"></p>
 </details>
 <h2 id="демонстрационный-пример-с-маршрутом">Демонстрационный пример с маршрутом</h2>
 <p>Скопируйте программу целиком в OpenIDE (проект Kotlin/JVM) или Kotlin Playground (режим JVM). Исходный маршрут называется <code>initial</code>, рабочий список — <code>route</code>. Перед запуском разберите таблицу под кодом вместе с преподавателем.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Stop</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ExcursionSite</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
 
-<span class="kd">fun</span><span class="w"> </span><span class="nf">totalMinutes</span><span class="p">(</span><span class="n">stops</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Stop</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">totalMinutes</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">stops</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">stop</span><span class="p">.</span><span class="na">minutes</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">sites</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">total</span>
 <span class="p">}</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">initial</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Stop</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
-<span class="w">        </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Вход&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">),</span>
-<span class="w">        </span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Смотровая площадка&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">initial</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Старинные ворота&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">),</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Смотровая площадка&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">)</span>
 <span class="w">    </span><span class="p">)</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">route</span><span class="p">:</span><span class="w"> </span><span class="n">MutableList</span><span class="o">&lt;</span><span class="n">Stop</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">initial</span><span class="p">.</span><span class="na">toMutableList</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">route</span><span class="p">:</span><span class="w"> </span><span class="n">MutableList</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">initial</span><span class="p">.</span><span class="na">toMutableList</span><span class="p">()</span>
 
-<span class="w">    </span><span class="n">route</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">Stop</span><span class="p">(</span><span class="s">&quot;Выход&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">))</span>
+<span class="w">    </span><span class="n">route</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Памятник&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">))</span>
 <span class="w">    </span><span class="n">route</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">)</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">removed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">removeAt</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
 
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">route</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">stop</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">stop</span><span class="p">.</span><span class="na">minutes</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">route</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Удалена остановка: </span><span class="si">${</span><span class="n">removed</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Удалён объект экскурсии: </span><span class="si">${</span><span class="n">removed</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
 <span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Исходное время: </span><span class="si">${</span><span class="n">totalMinutes</span><span class="p">(</span><span class="n">initial</span><span class="p">)</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
 <span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Новое время: </span><span class="si">${</span><span class="n">totalMinutes</span><span class="p">(</span><span class="n">route</span><span class="p">)</span><span class="si">}</span><span class="s"> мин&quot;</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Запишите остановки в порядке индексов, начиная с <code>0</code>, и укажите суммарное время после каждой операции.</p>
+<p>Запишите объекты экскурсии в порядке индексов, начиная с <code>0</code>, и укажите суммарное время после каждой операции.</p>
 <table>
 <thead>
 <tr>
 <th>Состояние <code>route</code></th>
-<th>Остановки по порядку и их длительность</th>
+<th>Объекты экскурсии по порядку и их длительность</th>
 <th style="text-align: right;">Сумма, мин</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Сразу после <code>initial.toMutableList()</code></td>
-<td>Вход (5), Смотровая площадка (15)</td>
+<td>Старинные ворота (5), Смотровая площадка (15)</td>
 <td style="text-align: right;">?</td>
 </tr>
 <tr>
@@ -208,20 +208,20 @@
 </tr>
 </tbody>
 </table>
-<p>Какая из трёх операций сохраняет число остановок? После запуска сверьте последнюю строку таблицы с выводом программы.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">Вход: 7 мин
-Выход: 4 мин
-Удалена остановка: Смотровая площадка
+<p>Какая из трёх операций сохраняет число объектов экскурсии? После запуска сверьте последнюю строку таблицы с выводом программы.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">Старинные ворота: 7 мин
+Памятник: 4 мин
+Удалён объект экскурсии: Смотровая площадка
 Исходное время: 20 мин
 Новое время: 11 мин
 </code></pre></div>
-<p>До удаления в рабочем списке три остановки. <code>removeAt(1)</code> удаляет вторую, а «Выход» сдвигается с индекса <code>2</code> на индекс <code>1</code>. Функция <code>totalMinutes</code> принимает <code>List&lt;Stop&gt;</code>, потому что ей достаточно прочитать элементы. Поэтому ей можно передать и исходный список, и изменяемый.</p>
+<p>До удаления в рабочем списке три объекта экскурсии. <code>removeAt(1)</code> удаляет смотровую площадку, а «Памятник» сдвигается с индекса <code>2</code> на индекс <code>1</code>. Функция <code>totalMinutes</code> принимает <code>List&lt;ExcursionSite&gt;</code>, потому что ей достаточно прочитать элементы. Поэтому ей можно передать и исходный список, и изменяемый.</p>
 <h2 id="самостоятельное-задание">Самостоятельное задание</h2>
-<p><strong>Цель:</strong> увеличить время у остановки «Вход» с 7 до 9 минут в рабочем маршруте.</p>
+<p><strong>Цель:</strong> увеличить время посещения объекта «Старинные ворота» с 7 до 9 минут в рабочем маршруте.</p>
 <ol>
 <li>Найдите в <code>main</code> строку <code>route[0] = route[0].copy(minutes = 7)</code>. Замените в ней <code>7</code> на <code>9</code>.</li>
-<li>Перед запуском сложите время двух оставшихся остановок: «Вход» и «Выход». Запишите, какую сумму ожидаете.</li>
-<li>Запустите программу. Найдите в выводе время у «Входа» и две итоговые суммы.</li>
+<li>Перед запуском сложите время двух оставшихся объектов экскурсии: «Старинные ворота» и «Памятник». Запишите, какую сумму ожидаете.</li>
+<li>Запустите программу. Найдите в выводе время у «Старинные воротаа» и две итоговые суммы.</li>
 </ol>
 <p><strong>Что показать:</strong> изменённую строку и вывод программы. Объясните, почему сумма исходного маршрута осталась прежней.</p>
 <aside class="callout" data-callout="question">

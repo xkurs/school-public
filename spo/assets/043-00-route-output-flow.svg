@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="856" viewBox="0 0 800 640" role="img" aria-labelledby="title description">
+  <title id="title">Вывод результата отбора объектов экскурсии</title>
+  <desc id="description">Получите маршрут и предел, отберите объекты в список selected и проверьте selected.isEmpty(). Если список пуст, выведите сообщение об отсутствии подходящих объектов. Иначе выведите объекты и общее время их посещения.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L12 6L0 12Z" fill="#415a70"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; font-size: 28px; font-weight: 400; fill: #163047; text-anchor: middle; }
+      .condition { font-family: Consolas, monospace; font-size: 27px; }
+      .branch { font-size: 26px; font-weight: 600; }
+      .action, .decision, .output { stroke-width: 2; }
+      .action { fill: #edf6ff; stroke: #53799e; }
+      .decision { fill: #fff2d4; stroke: #a67122; }
+      .output { fill: #e5f6ef; stroke: #42785f; }
+    </style>
+  </defs>
+  <rect width="800" height="640" fill="#fff"/>
+  <g fill="none" stroke="#415a70" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M400 88V124"/>
+    <path d="M400 202V239"/>
+    <path d="M209 315H181V430"/>
+    <path d="M591 315H619V430"/>
+    <path d="M619 522V560"/>
+  </g>
+
+  <path class="output" d="M213 20H615L587 88H185Z"/>
+  <text x="400" y="48"><tspan x="400">Получить маршрут</tspan><tspan x="400" dy="30">и предел</tspan></text>
+  <rect class="action" x="217" y="124" width="366" height="78" rx="8"/>
+  <text x="400" y="157"><tspan x="400">Отобрать объекты</tspan><tspan x="400" dy="31">в список selected</tspan></text>
+
+  <path class="decision" d="M400 239L591 315L400 391L209 315Z"/>
+  <text class="condition" x="400" y="324">selected.isEmpty()</text>
+  <text class="branch" x="179" y="302">Да</text>
+  <text class="branch" x="621" y="302">Нет</text>
+
+  <path class="output" d="M49 430H339L313 522H23Z"/>
+  <text x="181" y="470"><tspan x="181">«Подходящих</tspan><tspan x="181" dy="32">объектов нет»</tspan></text>
+  <path class="output" d="M487 430H777L751 522H461Z"/>
+  <text x="619" y="470"><tspan x="619">Названия и время</tspan><tspan x="619" dy="32">посещения</tspan></text>
+  <path class="output" d="M487 560H777L751 616H461Z"/>
+  <text x="619" y="598">Общее время</text>
+</svg>
