@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../assets/style.css">
   <script defer src="../assets/offline.js"></script>
-  
+  <script defer src="../assets/quotes.js"></script>
   
   
 </head>
@@ -20,11 +20,13 @@
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../assets/icons/header-tree.png" alt=".">site</span></p>
-    <nav class="site-section-links" aria-label="Разделы сайта">
-      <a href="../index.html">Старт</a>
-      <a href="index.html">СПО</a>
-      <a href="../topics/index.html">Школа</a>
-    </nav>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <cite><a data-quote-source></a></cite>
+      </div>
+    </details>
   </header>
   <div class="layout">
     <main id="main-content"><div class="lesson-code-style"><h1 id="json-и-localstorage-как-приложению-запомнить-поиск">JSON и localStorage: как приложению запомнить поиск</h1>
@@ -158,7 +160,14 @@
 <h2 id="перед-следующей-частью">Перед следующей частью</h2>
 <p>Завершите две фразы: <strong>«JSON нужен, чтобы…»</strong> и <strong>«localStorage нужен, чтобы…»</strong>.</p>
 <p>Мы определили, что сохранить. В <a href="027-interface-logic-and-diagnostics.html">следующей части</a> проверим, как восстановить весь экран: недостаточно вернуть текст только в поле ввода.</p></div></main>
-    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../index.html">Старт</a></li><li><a href="index.html">СПО</a></li><li aria-current="page">JSON и localStorage: как приложению запомнить поиск</li></ol></nav>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../index.html">Старт</a>
+        <a href="index.html">СПО</a>
+        <a href="../topics/index.html">Школа</a>
+        <a href="../qr.html">QR</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>

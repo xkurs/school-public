@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../../assets/style.css">
   <script defer src="../../assets/offline.js"></script>
-  
+  <script defer src="../../assets/quotes.js"></script>
   
   <script src="../../assets/math.js"></script>
 <script defer src="../../assets/mathjax/es5/tex-svg.js"></script>
@@ -21,11 +21,13 @@
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
-    <nav class="site-section-links" aria-label="Разделы сайта">
-      <a href="../../index.html">Старт</a>
-      <a href="../../spo/index.html">СПО</a>
-      <a href="../index.html">Школа</a>
-    </nav>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <cite><a data-quote-source></a></cite>
+      </div>
+    </details>
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="поступательное-и-вращательное-движение-абсолютно-твёрдого-тела-условия-равновесия">Поступательное и вращательное движение абсолютно твёрдого тела. Условия равновесия</h1>
@@ -166,7 +168,14 @@ R_A+R_B=600\ \text{Н},\qquad R_A=400\ \text{Н}.
 <li>На невесомый рычаг действуют вниз силы по разные стороны опоры. Сила <span class="arithmatex">\(150\ \text{Н}\)</span> имеет плечо <span class="arithmatex">\(0{,}16\ \text{м}\)</span>. Найдите уравновешивающую силу с плечом <span class="arithmatex">\(0{,}60\ \text{м}\)</span>.</li>
 <li>Однородная горизонтальная балка длиной <span class="arithmatex">\(6\ \text{м}\)</span> и массой <span class="arithmatex">\(30\ \text{кг}\)</span> опирается концами на опоры. Груз <span class="arithmatex">\(60\ \text{кг}\)</span> лежит в <span class="arithmatex">\(2\ \text{м}\)</span> от левого конца. Найдите реакции опор при <span class="arithmatex">\(g=10\ \text{м/с}^2\)</span>.</li>
 </ol></main>
-    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../../index.html">Старт</a></li><li><a href="../index.html">Школа</a></li><li><a href="index.html">Физика 10</a></li><li aria-current="page">Поступательное и вращательное движение абсолютно твёрдого тела. Условия равновесия</li></ol></nav>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../../spo/index.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>

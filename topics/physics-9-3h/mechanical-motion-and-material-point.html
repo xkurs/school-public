@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../../assets/style.css">
   <script defer src="../../assets/offline.js"></script>
-  
+  <script defer src="../../assets/quotes.js"></script>
   
   
 </head>
@@ -20,11 +20,13 @@
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
-    <nav class="site-section-links" aria-label="Разделы сайта">
-      <a href="../../index.html">Старт</a>
-      <a href="../../spo/index.html">СПО</a>
-      <a href="../index.html">Школа</a>
-    </nav>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <cite><a data-quote-source></a></cite>
+      </div>
+    </details>
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="механическое-движение-материальная-точка">Механическое движение. Материальная точка</h1>
@@ -166,7 +168,14 @@
 <p><strong>Задание 4:</strong> 1 — да; 2 — нет; 3 — обычно да; 4 — нет. В первом и третьем случаях размеры автомобиля несущественны, во втором и четвёртом важны размеры или устройство его частей.</p>
 <p><strong>Задание 5:</strong> путь равен 2 · 400 м = 800 м; модуль перемещения равен 0, потому что начальное и конечное положения совпадают.</p>
 </details></main>
-    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../../index.html">Старт</a></li><li><a href="../index.html">Школа</a></li><li><a href="index.html">Физика 9</a></li><li aria-current="page">Механическое движение. Материальная точка</li></ol></nav>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../../spo/index.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>

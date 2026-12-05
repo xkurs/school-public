@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../../assets/style.css">
   <script defer src="../../assets/offline.js"></script>
-  
+  <script defer src="../../assets/quotes.js"></script>
   
   <script src="../../assets/math.js"></script>
 <script defer src="../../assets/mathjax/es5/tex-svg.js"></script>
@@ -21,11 +21,13 @@
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
-    <nav class="site-section-links" aria-label="Разделы сайта">
-      <a href="../../index.html">Старт</a>
-      <a href="../../spo/index.html">СПО</a>
-      <a href="../index.html">Школа</a>
-    </nav>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <cite><a data-quote-source></a></cite>
+      </div>
+    </details>
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="физика-11-электромагнитная-индукция-магнитный-поток-закон-фарадея">Физика 11. Электромагнитная индукция. Магнитный поток. Закон Фарадея</h1>
@@ -136,7 +138,14 @@ I = \frac{|\mathcal{E}_{\text{инд}}|}{R}.
 <li>Ученик считает: «Если рамка движется в магнитном поле, индукционный ток возникает всегда». Приведите условия, при которых это утверждение неверно, и объясните их через магнитный поток.</li>
 </ol>
 <p>Домашнее задание: §8–11.</p></main>
-    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../../index.html">Старт</a></li><li><a href="../index.html">Школа</a></li><li><a href="index.html">Физика 11</a></li><li aria-current="page">Физика 11. Электромагнитная индукция. Магнитный поток. Закон Фарадея</li></ol></nav>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../../spo/index.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>

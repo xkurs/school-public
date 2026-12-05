@@ -65,23 +65,16 @@
 .calendar-weekdays { text-align: center; font-weight: 600; }
 ol.calendar-grid { list-style: none; margin: .5rem 0 0; padding: 0; }
 .calendar-day { display: flex; min-height: 2.75rem; border: 1px solid #d4e2f0; border-radius: .45rem; background: #fff; }
-.calendar-day > a { display: flex; align-items: center; flex: 1; padding: .5rem; border-radius: inherit; text-decoration: none; }
-.calendar-day > a:where(:not(.calendar-quote-link)) { font-weight: 600; }
-.calendar-day > a.calendar-quote-link { color: inherit; }
+.calendar-day > :is(a, time) { display: flex; align-items: center; flex: 1; padding: .5rem; }
+.calendar-day > a { border-radius: inherit; text-decoration: none; background: #e5f2ff; font-weight: 600; }
 .calendar-day > a:hover { background: #cfe7ff; }
-.calendar-day > .calendar-school-link { background: #e2f4e3; }
-.calendar-day > .calendar-school-link:hover { background: #ccebcf; }
-.calendar-day > .calendar-spo-link { background: #e5f2ff; }
-.calendar-day > .calendar-spo-link:hover { background: #cfe7ff; }
-.calendar-day > .calendar-other-link { background: #fff6d8; }
-.calendar-day > .calendar-other-link:hover { background: #f8e9ad; }
 .calendar-today { outline: 3px solid #075db8; outline-offset: 0; }
 .calendar-today time { font-weight: 800; }
 #calendar-empty, .calendar > noscript > p { margin-bottom: 0; }
 #calendar-empty:empty { display: none; }
 @media (max-width: 480px) {
   .calendar-controls, .calendar-weekdays, .calendar-grid { gap: .2rem; }
-  .calendar-day > a { padding: .3rem .15rem; justify-content: center; }
+  .calendar-day > :is(a, time) { padding: .3rem .15rem; justify-content: center; }
 }
 .calendar-start .calendar-controls button,
 .calendar-start .calendar-day { min-height: 4.125rem; }
@@ -160,15 +153,6 @@ main:not(.start-content), .calendar-start {
   padding: var(--content-padding);
 }
 
-.site-quote-card::before {
-  /* Match the four white modules below the QR pattern. */
-  content: "";
-  display: block;
-  width: min(330px, 100%);
-  aspect-ratio: 33 / 4;
-  margin-inline: auto;
-}
-
 main img {
   display: block;
   max-width: 100%;
@@ -196,31 +180,6 @@ main {
 main h1 { overflow-wrap: anywhere; }
 main > h1:first-child { margin-block-start: 0; }
 main > :last-child { margin-block-end: 0; }
-
-.breadcrumbs {
-  margin-top: 1.25rem;
-  padding-inline: var(--content-padding);
-  color: #526176;
-  font-size: 0.9rem;
-  overflow-wrap: anywhere;
-  text-align: center;
-}
-
-.breadcrumbs ol {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.breadcrumbs li + li::before {
-  content: "›";
-  margin-right: 0.35rem;
-  color: #8794a6;
-}
 
 .lead {
   max-width: 48rem;
@@ -564,6 +523,12 @@ aside.callout {
 .screen-preview:has(.choice-routes:checked) .panel-routes,
 .screen-preview:has(.choice-booking:checked) .panel-booking { display: block; }
 
+.site-footer { margin-top: 1.25rem; }
+
+.site-section-links, .site-quote {
+  font-size: .875rem;
+}
+
 .site-section-links {
   display: flex;
   flex-wrap: wrap;
@@ -571,47 +536,36 @@ aside.callout {
   align-items: center;
   gap: 1.5rem;
   max-width: 100%;
-  font-size: .875rem;
 }
 .site-section-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 .site-quote {
+  position: relative;
   margin: 0 auto;
+  padding: 0;
+  border: 0;
   overflow-wrap: anywhere;
-  max-width: 48rem;
+  max-width: min(48rem, 100%);
   text-align: center;
   color: #102f51;
 }
 
-.site-quote blockquote {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
+.site-quote > summary {
+  align-content: center;
+  min-height: 2.75rem;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-size: clamp(1rem, 2.8vw, 1.5rem);
   font-style: italic;
   line-height: 1.35;
-}
-
-.site-quote .quote-disclosure {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-
-.quote-disclosure > summary {
   cursor: pointer;
   list-style: none;
 }
 
-.quote-disclosure > summary::-webkit-details-marker {
+.site-quote > summary::-webkit-details-marker {
   display: none;
 }
 
-.quote-disclosure > summary:focus-visible {
+.site-quote > summary:focus-visible {
   outline: 2px solid #075db8;
   outline-offset: 5px;
 }
@@ -619,7 +573,7 @@ aside.callout {
 .site-quote .quote-translation {
   position: absolute;
   z-index: 2;
-  bottom: calc(100% + 0.5rem);
+  top: 100%;
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
@@ -628,12 +582,10 @@ aside.callout {
   border-radius: 0.5rem;
   background: #172c46;
   color: #fff;
-  font-family: system-ui, sans-serif;
-  font-style: normal;
-  text-shadow: none;
-  font-size: clamp(0.95rem, 2vw, 1.1rem);
   line-height: 1.45;
 }
+
+.quote-translation p { margin: 0; }
 
 .site-quote cite {
   display: block;
@@ -643,8 +595,7 @@ aside.callout {
 }
 
 .site-quote a {
-  color: #102f51;
-  text-decoration-color: rgb(16 47 81 / 55%);
+  color: inherit;
   text-underline-offset: 0.2em;
 }
 

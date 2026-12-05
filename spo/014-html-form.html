@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../assets/style.css">
   <script defer src="../assets/offline.js"></script>
-  
+  <script defer src="../assets/quotes.js"></script>
   
   
 </head>
@@ -20,11 +20,13 @@
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../assets/icons/header-tree.png" alt=".">site</span></p>
-    <nav class="site-section-links" aria-label="Разделы сайта">
-      <a href="../index.html">Старт</a>
-      <a href="index.html">СПО</a>
-      <a href="../topics/index.html">Школа</a>
-    </nav>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <cite><a data-quote-source></a></cite>
+      </div>
+    </details>
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="html-форма-поля-подписи-кнопки-и-встроенная-проверка-ввода">HTML-форма: поля, подписи, кнопки и встроенная проверка ввода</h1>
@@ -468,7 +470,14 @@
 <p><strong>Подсказка:</strong> к нужным полям можно применить знакомое по меню состояние <code>:focus-visible</code>; короткое пояснение размещается рядом с полем и при необходимости связывается с ним через <code>aria-describedby="идентификатор-пояснения"</code>.</p>
 <p><strong>Критерии и самопроверка:</strong> каждый элемент достижим с клавиатуры, фокус виден, шкала имеет понятные края, подписи не исчезают при вводе. Поясните, какую трудность исправили, и повторите успешную отправку GET. Если порядок фокуса неожиданен, сначала проверьте порядок блоков в HTML; не назначайте положительные <code>tabindex</code> для искусственной перестановки.</p>
 <hr></main>
-    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../index.html">Старт</a></li><li><a href="index.html">СПО</a></li><li aria-current="page">HTML-форма: поля, подписи, кнопки и встроенная проверка ввода</li></ol></nav>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../index.html">Старт</a>
+        <a href="index.html">СПО</a>
+        <a href="../topics/index.html">Школа</a>
+        <a href="../qr.html">QR</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>

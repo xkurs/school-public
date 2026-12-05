@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../../assets/style.css">
   <script defer src="../../assets/offline.js"></script>
-  
+  <script defer src="../../assets/quotes.js"></script>
   
   <script src="../../assets/math.js"></script>
 <script defer src="../../assets/mathjax/es5/tex-svg.js"></script>
@@ -21,11 +21,13 @@
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
-    <nav class="site-section-links" aria-label="Разделы сайта">
-      <a href="../../index.html">Старт</a>
-      <a href="../../spo/index.html">СПО</a>
-      <a href="../index.html">Школа</a>
-    </nav>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <cite><a data-quote-source></a></cite>
+      </div>
+    </details>
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="масса-и-размеры-атомов-и-молекул">Масса и размеры атомов и молекул</h1>
@@ -108,7 +110,14 @@
 <li>Малые размеры и массы удобно записывать в стандартном виде.</li>
 <li>Наблюдаемые явления позволяют делать выводы о движении и количестве невидимых частиц.</li>
 </ul></main>
-    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../../index.html">Старт</a></li><li><a href="../index.html">Школа</a></li><li><a href="index.html">Физика 8</a></li><li aria-current="page">Масса и размеры атомов и молекул</li></ol></nav>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../../spo/index.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>

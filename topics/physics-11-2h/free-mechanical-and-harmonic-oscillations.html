@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../../assets/style.css">
   <script defer src="../../assets/offline.js"></script>
-  
+  <script defer src="../../assets/quotes.js"></script>
   
   <script src="../../assets/math.js"></script>
 <script defer src="../../assets/mathjax/es5/tex-svg.js"></script>
@@ -21,11 +21,13 @@
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
-    <nav class="site-section-links" aria-label="Разделы сайта">
-      <a href="../../index.html">Старт</a>
-      <a href="../../spo/index.html">СПО</a>
-      <a href="../index.html">Школа</a>
-    </nav>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <cite><a data-quote-source></a></cite>
+      </div>
+    </details>
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="свободные-механические-и-гармонические-колебания-превращение-энергии">Свободные механические и гармонические колебания. Превращение энергии</h1>
@@ -232,7 +234,14 @@ E_{\text{к}}=0{,}10-0{,}036=0{,}064\ \text{Дж}.
 <li>При <span class="arithmatex">\(\varphi_0=0\)</span> и <span class="arithmatex">\(A&gt;0\)</span> определите координату и знаки скорости и ускорения в момент <span class="arithmatex">\(t=3T/8\)</span>. Объясните, приближается ли груз к равновесию.</li>
 <li>Горизонтальный груз на пружине жёсткостью <span class="arithmatex">\(100\ \text{Н/м}\)</span> колеблется без трения с амплитудой <span class="arithmatex">\(0{,}080\ \text{м}\)</span>. Найдите полную, потенциальную и кинетическую энергии при <span class="arithmatex">\(x=0{,}040\ \text{м}\)</span>. Нуль потенциальной энергии — в равновесии.</li>
 </ol></main>
-    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../../index.html">Старт</a></li><li><a href="../index.html">Школа</a></li><li><a href="index.html">Физика 11</a></li><li aria-current="page">Свободные механические и гармонические колебания. Превращение энергии</li></ol></nav>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../../spo/index.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>

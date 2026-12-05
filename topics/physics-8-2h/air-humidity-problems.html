@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../../assets/style.css">
   <script defer src="../../assets/offline.js"></script>
-  
+  <script defer src="../../assets/quotes.js"></script>
   
   <script src="../../assets/math.js"></script>
 <script defer src="../../assets/mathjax/es5/tex-svg.js"></script>
@@ -21,11 +21,13 @@
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
-    <nav class="site-section-links" aria-label="Разделы сайта">
-      <a href="../../index.html">Старт</a>
-      <a href="../../spo/index.html">СПО</a>
-      <a href="../index.html">Школа</a>
-    </nav>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <cite><a data-quote-source></a></cite>
+      </div>
+    </details>
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="решение-задач-на-определение-влажности-воздуха">Решение задач на определение влажности воздуха</h1>
@@ -104,7 +106,14 @@
 <li>Пар массой <span class="arithmatex">\(50\ \text{г}\)</span> при <span class="arithmatex">\(100\,{}^\circ\text{C}\)</span> полностью сконденсировался при той же температуре. Затем вода остыла до <span class="arithmatex">\(40\,{}^\circ\text{C}\)</span>. Сравни количества теплоты, выделившиеся на двух этапах. Прими <span class="arithmatex">\(L=2{,}3\cdot10^6\ \text{Дж/кг}\)</span> и <span class="arithmatex">\(c=4200\ \text{Дж}/(\text{кг}\cdot{}^\circ\text{C})\)</span>.</li>
 <li>Сколько теплоты выделится при полном сгорании <span class="arithmatex">\(40\ \text{г}\)</span> сухих дров? Какую массу воды можно было бы нагреть на <span class="arithmatex">\(50\,{}^\circ\text{C}\)</span>, если бы вся эта теплота передалась воде? Прими <span class="arithmatex">\(q=1{,}0\cdot10^7\ \text{Дж/кг}\)</span> и <span class="arithmatex">\(c=4200\ \text{Дж}/(\text{кг}\cdot{}^\circ\text{C})\)</span>.</li>
 </ol></main>
-    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../../index.html">Старт</a></li><li><a href="../index.html">Школа</a></li><li><a href="index.html">Физика 8</a></li><li aria-current="page">Решение задач на определение влажности воздуха</li></ol></nav>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../../spo/index.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>

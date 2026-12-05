@@ -51,16 +51,19 @@
         time.dateTime = date;
         time.textContent = day;
         const schedule = data.days[date];
-        const link = document.createElement('a');
-        link.href = schedule ? schedule.url : data.quoteUrl;
-        link.setAttribute('aria-label', schedule ? schedule.title : `${day} — цитата и QR-код`);
-        link.className = schedule ? schedule.linkClass : 'calendar-quote-link';
-        link.append(time);
         if (date === today) {
           cell.classList.add('calendar-today');
-          link.setAttribute('aria-current', 'date');
+          time.setAttribute('aria-current', 'date');
         }
-        cell.append(link);
+        if (schedule) {
+          const link = document.createElement('a');
+          link.href = schedule.url;
+          link.setAttribute('aria-label', schedule.title);
+          link.append(time);
+          cell.append(link);
+        } else {
+          cell.append(time);
+        }
       }
       grid.append(cell);
     }

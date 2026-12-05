@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../assets/style.css">
   <script defer src="../assets/offline.js"></script>
-  
+  <script defer src="../assets/quotes.js"></script>
   
   
 </head>
@@ -20,11 +20,13 @@
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../assets/icons/header-tree.png" alt=".">site</span></p>
-    <nav class="site-section-links" aria-label="Разделы сайта">
-      <a href="../index.html">Старт</a>
-      <a href="index.html">СПО</a>
-      <a href="../topics/index.html">Школа</a>
-    </nav>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <cite><a data-quote-source></a></cite>
+      </div>
+    </details>
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="консольный-прототип-логики-будущего-приложения">Консольный прототип логики будущего приложения</h1>
@@ -85,7 +87,14 @@
 <h2 id="дополнительная-задача-о-суммарном-времени">Дополнительная задача о суммарном времени</h2>
 <p>Если три отчёта готовы, попробуйте написать отдельную функцию для общего запаса времени. Идите по маршруту по порядку и завершите отбор перед первым объектом, на посещение которого уже не хватает времени. Для показа в конце пары достаточно трёх основных отчётов.</p>
 <p>Для запаса 15 минут исходный список даёт только школьный двор. После него остаётся 10 минут, а музей требует 15. Парк расположен дальше, поэтому в этом сценарии он уже недоступен.</p></main>
-    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../index.html">Старт</a></li><li><a href="index.html">СПО</a></li><li aria-current="page">Консольный прототип логики будущего приложения</li></ol></nav>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../index.html">Старт</a>
+        <a href="index.html">СПО</a>
+        <a href="../topics/index.html">Школа</a>
+        <a href="../qr.html">QR</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>

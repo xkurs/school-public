@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../assets/style.css">
   <script defer src="../assets/offline.js"></script>
-  
+  <script defer src="../assets/quotes.js"></script>
   
   <script src="../assets/math.js"></script>
 <script defer src="../assets/mathjax/es5/tex-svg.js"></script>
@@ -21,11 +21,13 @@
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../assets/icons/header-tree.png" alt=".">site</span></p>
-    <nav class="site-section-links" aria-label="Разделы сайта">
-      <a href="../index.html">Старт</a>
-      <a href="index.html">СПО</a>
-      <a href="../topics/index.html">Школа</a>
-    </nav>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <cite><a data-quote-source></a></cite>
+      </div>
+    </details>
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="разделение-задачи-на-функции-и-обработка-неверных-значений">Разделение задачи на функции и обработка неверных значений</h1>
@@ -233,7 +235,14 @@
 <h2 id="покажите-результат">Покажите результат</h2>
 <p>Для обязательного показа откройте <code>EchoDistance.kt</code>. Покажите два запуска: с допустимой задержкой и с ошибкой ввода. Объясните, когда вызывается <code>distanceCm</code> и почему расстояние до препятствия равно половине пути звука. Затем придумайте граничный случай и сравните вывод с прогнозом. Если успели решить задачу по выбору, покажите один характерный случай из неё.</p>
 <p>Если запуск недоступен в обеих средах, сохраните <code>.kt</code>, запишите ожидаемые строки для проверенных вручную наборов и отметьте «без запуска».</p></main>
-    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../index.html">Старт</a></li><li><a href="index.html">СПО</a></li><li aria-current="page">Разделение задачи на функции и обработка неверных значений</li></ol></nav>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../index.html">Старт</a>
+        <a href="index.html">СПО</a>
+        <a href="../topics/index.html">Школа</a>
+        <a href="../qr.html">QR</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>

@@ -1,23 +1,26 @@
 (() => {
   "use strict";
 
-  const figure = document.getElementById("site-quote");
-  if (!figure) return;
-  const disclosure = figure.querySelector("[data-quote-disclosure]");
-  if (disclosure) {
-    disclosure.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") disclosure.open = true;
-    });
-    disclosure.addEventListener("pointerleave", (event) => {
-      if (event.pointerType === "mouse") disclosure.open = false;
-    });
-    disclosure.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") disclosure.open = false;
-    });
-    document.addEventListener("pointerdown", (event) => {
-      if (!disclosure.contains(event.target)) disclosure.open = false;
-    });
-  }
+  const disclosure = document.getElementById("site-quote");
+  if (!disclosure) return;
+  const latin = disclosure.querySelector("[data-quote-latin]");
+  const translation = disclosure.querySelector("[data-quote-translation]");
+  const source = disclosure.querySelector("[data-quote-source]");
+  disclosure.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") disclosure.open = true;
+  });
+  disclosure.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") disclosure.open = false;
+  });
+  disclosure.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      disclosure.open = false;
+      latin.focus();
+    }
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!disclosure.contains(event.target)) disclosure.open = false;
+  });
 
   const quotes = [
     {
@@ -127,12 +130,27 @@
     }
   ];
 
-  const quote = quotes[Math.floor(Math.random() * quotes.length)];
-  figure.querySelector("[data-quote-latin]").textContent = quote.latin;
-  figure.querySelector("[data-quote-translation]").textContent = quote.translation;
-  const source = figure.querySelector("[data-quote-source]");
-  source.textContent = quote.author || quote.source;
-  source.href = quote.source_url;
-  source.title = quote.source;
-  figure.hidden = false;
+  const dayLength = 86400000;
+  const moscowOffset = 3 * 3600000;
+  let lastDay;
+  let timer;
+  function refresh() {
+    const moscowTime = Date.now() + moscowOffset;
+    const day = Math.floor(moscowTime / dayLength);
+    if (day !== lastDay) {
+      const quote = quotes[(day % quotes.length + quotes.length) % quotes.length];
+      latin.textContent = quote.latin;
+      translation.textContent = quote.translation;
+      source.textContent = quote.author || quote.source;
+      source.href = quote.source_url;
+      source.title = quote.source;
+      disclosure.hidden = false;
+      lastDay = day;
+    }
+    window.clearTimeout(timer);
+    timer = window.setTimeout(refresh, (day + 1) * dayLength - moscowTime);
+  }
+  window.addEventListener("pageshow", refresh);
+  document.addEventListener("visibilitychange", refresh);
+  refresh();
 })();

@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../../assets/style.css">
   <script defer src="../../assets/offline.js"></script>
-  
+  <script defer src="../../assets/quotes.js"></script>
   
   <script src="../../assets/math.js"></script>
 <script defer src="../../assets/mathjax/es5/tex-svg.js"></script>
@@ -21,11 +21,13 @@
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
-    <nav class="site-section-links" aria-label="Разделы сайта">
-      <a href="../../index.html">Старт</a>
-      <a href="../../spo/index.html">СПО</a>
-      <a href="../index.html">Школа</a>
-    </nav>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <cite><a data-quote-source></a></cite>
+      </div>
+    </details>
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="механическая-работа-и-мощность">Механическая работа и мощность</h1>
@@ -117,7 +119,14 @@
 <li>За 2 мин двигатель совершил механическую работу 36 кДж. Переведите время в секунды, работу — в джоули и найдите среднюю мощность двигателя. Используйте <span class="arithmatex">\(1\ \text{мин}=60\ \text{с}\)</span> и <span class="arithmatex">\(1\ \text{кДж}=1000\ \text{Дж}\)</span>.</li>
 <li>Тягач движется по прямой с постоянной скоростью 4 м/с. Постоянная сила тяги направлена по движению, её мощность равна 1,2 кВт. Используйте <span class="arithmatex">\(1\ \text{кВт}=1000\ \text{Вт}\)</span>. Найдите силу тяги и её работу за 15 с.</li>
 </ol></main>
-    <nav class="breadcrumbs" aria-label="Навигационная цепочка"><ol><li><a href="../../index.html">Старт</a></li><li><a href="../index.html">Школа</a></li><li><a href="index.html">Физика 9</a></li><li aria-current="page">Механическая работа и мощность</li></ol></nav>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../../spo/index.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>
