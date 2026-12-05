@@ -142,7 +142,6 @@
       latin.textContent = quote.latin;
       translation.textContent = quote.translation;
       source.textContent = quote.author || quote.source;
-      source.href = quote.source_url;
       source.title = quote.source;
       disclosure.hidden = false;
       lastDay = day;

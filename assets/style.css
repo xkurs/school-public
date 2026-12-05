@@ -587,21 +587,9 @@ aside.callout {
 
 .quote-translation p { margin: 0; }
 
-.site-quote cite {
-  display: block;
+.quote-translation .quote-attribution {
   margin-top: 0.45rem;
   font-size: 0.8rem;
-  font-style: normal;
-}
-
-.site-quote a {
-  color: inherit;
-  text-underline-offset: 0.2em;
-}
-
-.site-quote a:focus-visible {
-  outline: 2px solid #075db8;
-  outline-offset: 4px;
 }
 
 @media (max-width: 48rem) {
