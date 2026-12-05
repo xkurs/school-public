@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Проверка границы, неверного ввода и пустого списка — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/spo/047-kotlin-route-edge-cases.html">
+  <link rel="icon" href="../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/offline.js"></script>
+  <script defer src="../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="проверка-границы-неверного-ввода-и-пустого-списка">Проверка границы, неверного ввода и пустого списка</h1>
+<p>В <a href="046-kotlin-route-report.html">готовом планировщике</a> строка проходит разбор, затем программа отбирает объекты, складывает их длительности и формирует отчёт. Подберите проверки так, чтобы каждая отвечала на конкретный вопрос о поведении программы.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><ul>
+<li><a href="047-kotlin-route-edge-cases.html#%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%8C%D1%82%D0%B5-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B8">Подготовьте контрольные случаи</a></li>
+<li><a href="047-kotlin-route-edge-cases.html#%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D0%B5-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8">Запустите проверки</a></li>
+<li><a href="047-kotlin-route-edge-cases.html#%D1%87%D1%82%D0%BE-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%B5%D0%BF%D0%BE%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8E">Что показать преподавателю</a></li>
+</ul>
+</nav>
+<h2 id="подготовьте-контрольные-случаи">Подготовьте контрольные случаи</h2>
+<p>Используйте исходный маршрут: школьный двор — 5 минут, музей — 15, парк — 10. До запуска запишите ожидаемые результаты для первых двух строк таблицы: названия, порядок и сумму, если есть подходящие объекты.</p>
+<table>
+<thead>
+<tr>
+<th>Список объектов</th>
+<th>Ввод</th>
+<th>Какое поведение нужно проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Исходный маршрут</td>
+<td><code>5</code></td>
+<td>Объект, длительность которого равна пределу, попадает в список.</td>
+</tr>
+<tr>
+<td>Исходный маршрут</td>
+<td><code>4</code></td>
+<td>При допустимом пределе результат пуст.</td>
+</tr>
+<tr>
+<td>Исходный маршрут</td>
+<td><code>десять</code></td>
+<td>Разбор возвращает <code>null</code>.</td>
+</tr>
+<tr>
+<td>Исходный маршрут</td>
+<td><code>0</code></td>
+<td>Разбор отклоняет число вне допустимых значений.</td>
+</tr>
+<tr>
+<td><code>emptyList&lt;ExcursionSite&gt;()</code></td>
+<td><code>10</code></td>
+<td>На входе нет записей. Отбор пуст, сумма равна нулю, в отчёте есть сообщение о пустом результате.</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout" data-callout="important">
+<p class="callout-title">Два способа получить пустой результат</p><p>При пределе 4 минуты исходные записи есть, но все отсеялись. Для <code>emptyList()</code> записей изначально нет. Оба случая дают сообщение об отсутствии подходящих объектов, а введённое число в них допустимо.</p>
+</aside>
+<h2 id="запустите-проверки">Запустите проверки</h2>
+<p><code>check</code> останавливает программу, если условие ложно, и выводит указанное сообщение. Если условие выполняется, программа идёт дальше, и можно напечатать название пройденной проверки. Пример для строки с пробелами:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="n">check</span><span class="p">(</span><span class="n">parseLimit</span><span class="p">(</span><span class="s">&quot; 15 &quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">15</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;Пробелы по краям: ожидалось 15&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="n">println</span><span class="p">(</span><span class="s">&quot;Пробелы по краям — проверка пройдена&quot;</span><span class="p">)</span>
+</code></pre></div>
+<ol>
+<li>Откройте проверочную копию и оставьте в ней один <code>main</code>. Сохраните функции рабочего планировщика.</li>
+<li>Добавьте проверку для каждой строки таблицы. Для границы сравните список названий и сумму с записанными ожиданиями. Для двух пустых результатов проверьте <code>isEmpty()</code>, сумму <code>0L</code>, наличие сообщения в строке отчёта и отсутствие строки <code>Всего:</code>. Для ошибочных строк проверьте результат <code>parseLimit</code>.</li>
+<li>В проверочной копии временно замените <code>&lt;=</code> на <code>&lt;</code> в отборе. Запустите проверки и найдите сообщение, которое укажет на ошибку. Верните <code>&lt;=</code> и убедитесь, что все пять случаев из таблицы снова проходят. Если разбор или вывод падает и при правильном сравнении, проверьте отдельно входные данные, результат отбора и текст отчёта.</li>
+</ol>
+<h2 id="что-показать-преподавателю">Что показать преподавателю</h2>
+<p>Оставьте на экране <strong>один успешный запуск с отметками по всем пяти случаям</strong>. Подготовьтесь объяснить, какая проверка обнаружила замену <code>&lt;=</code> на <code>&lt;</code>, и показать, как задали исходный пустой список.</p>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Если все проверки проходят и с <code>&lt;</code></p><p>Убедитесь, что хотя бы одна проверка сравнивает названия отобранных объектов с ожидаемым списком при пределе, равном длительности одного из объектов.</p>
+</aside></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../index.html">Старт</a>
+        <a href="index.html">СПО</a>
+        <a href="../topics/index.html">Школа</a>
+        <a href="../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

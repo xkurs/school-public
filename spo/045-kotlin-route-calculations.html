@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Отбор объектов и расчёт общего времени отдельными функциями — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/spo/045-kotlin-route-calculations.html">
+  <link rel="icon" href="../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/offline.js"></script>
+  <script defer src="../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="отбор-объектов-и-расчёт-общего-времени-отдельными-функциями">Отбор объектов и расчёт общего времени отдельными функциями</h1>
+<p>После <a href="044-kotlin-time-limit-input.html">проверки ввода</a> программа получает положительное целое число. Вынесите расчёт в две функции с возвращаемыми значениями. Их можно будет проверить отдельно от клавиатуры и консоли, а результаты использовать в отчёте.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><ul>
+<li><a href="045-kotlin-route-calculations.html#%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB-%D0%B4%D0%BB%D1%8F-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0-%D0%B8-%D1%81%D1%83%D0%BC%D0%BC%D0%B0-%D0%B4%D0%BB%D1%8F-%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0">Предел для объекта и сумма для списка</a></li>
+<li><a href="045-kotlin-route-calculations.html#%D1%81%D0%BE%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5-%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82">Соберите расчёт</a></li>
+<li><a href="045-kotlin-route-calculations.html#%D1%87%D1%82%D0%BE-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%B5%D0%BF%D0%BE%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8E">Что показать преподавателю</a></li>
+</ul>
+</nav>
+<h2 id="предел-для-объекта-и-сумма-для-списка">Предел для объекта и сумма для списка</h2>
+<p>В проекте используются <code>ExcursionSite(name: String, minutes: Int)</code> и три записи: школьный двор — 5 минут, музей — 15, парк — 10. Если в вашей версии поля называются иначе, используйте свои имена последовательно.</p>
+<ul>
+<li><code>selectSites(sites: List&lt;ExcursionSite&gt;, limit: Int): List&lt;ExcursionSite&gt;</code> возвращает записи, у которых <code>minutes &lt;= limit</code>. <code>filter</code> сохраняет исходный порядок и возвращает новый список.</li>
+<li><code>totalMinutes(sites: List&lt;ExcursionSite&gt;): Long</code> складывает длительности переданного списка. Пустой список даёт 0. Вызов передаёт сюда результат <code>selectSites</code>.</li>
+</ul>
+<aside class="callout" data-callout="important">
+<p class="callout-title">Сумма может оказаться больше введённого числа</p><p>При пределе 10 минут подходят объекты по 5 и 10 минут. Для посещения обоих понадобится 15 минут. Предел проверяется отдельно для каждого объекта.</p>
+</aside>
+<h2 id="соберите-расчёт">Соберите расчёт</h2>
+<ol>
+<li>Возьмите <code>selectSites</code> из пары 43. Сверьте условие: объект с длительностью ровно в пределах должен остаться в списке.</li>
+<li>В <code>totalMinutes</code> начните накопление с <code>0L</code> и прибавляйте <code>site.minutes</code> либо используйте <code>sumOf { site -&gt; site.minutes.toLong() }</code>. <code>Long</code> нужен для суммы, которая может выйти за пределы <code>Int</code>, даже если длительность каждой отдельной записи помещается в <code>Int</code>.</li>
+<li>В проверочном запуске обойдите <code>listOf(10, 4, 15)</code>. Для каждого числа вызовите отбор один раз. Напечатайте предел, названия из <code>selected.map { it.name }</code> и <code>totalMinutes(selected)</code> в одной строке. Печать находится в проверочном коде, а функции возвращают данные.</li>
+<li>Проверьте, что исходный список по-прежнему состоит из трёх записей. Подключите проверенные функции к рабочему отчёту вместо прежних вычислений.</li>
+</ol>
+<h2 id="что-показать-преподавателю">Что показать преподавателю</h2>
+<p>Оставьте на экране <strong>три строки одного запуска</strong> для пределов 10, 4 и 15. Покажите вызов <code>totalMinutes</code> и объясните, откуда в него попал отобранный список. Запишите результаты до запуска и сравните их с выводом.</p>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Если сумма расходится с ожидаемой</p><p>Сначала проверьте напечатанные названия. Если список верный, посмотрите, передаётся ли в <code>totalMinutes</code> именно <code>selected</code>. Если список отличается, проверьте условие отбора для каждого объекта отдельно.</p>
+</aside></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../index.html">Старт</a>
+        <a href="index.html">СПО</a>
+        <a href="../topics/index.html">Школа</a>
+        <a href="../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

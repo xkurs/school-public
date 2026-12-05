@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Ввод ограничения по времени и проверка данных в Kotlin — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/spo/044-kotlin-time-limit-input.html">
+  <link rel="icon" href="../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/offline.js"></script>
+  <script defer src="../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="ввод-ограничения-по-времени-и-проверка-данных-в-kotlin">Ввод ограничения по времени и проверка данных в Kotlin</h1>
+<p>В <a href="043-kotlin-console-route-prototype.html">первом прототипе</a> пределы были записаны в программе. Теперь пользователь сможет ввести число минут сам. Оставьте прежний список экскурсии: школьный двор — 5 минут, музей — 15, парк — 10. Сохраните копию проекта с тремя отчётами, чтобы сверять с ней дальнейшие изменения.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><ul>
+<li><a href="044-kotlin-time-limit-input.html#%D0%B2%D0%B2%D0%B5%D0%B4%D0%B8%D1%82%D0%B5-%D1%87%D0%B8%D1%81%D0%BB%D0%BE-%D0%B2%D0%BE-%D0%B2%D1%80%D0%B5%D0%BC%D1%8F-%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%D0%B0">Введите число во время запуска</a></li>
+<li><a href="044-kotlin-time-limit-input.html#%D0%BA%D0%B0%D0%BA-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C-%D1%81%D1%82%D1%80%D0%BE%D0%BA%D1%83">Как проверить строку</a></li>
+<li><a href="044-kotlin-time-limit-input.html#%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D0%B5-%D0%B2%D0%B2%D0%BE%D0%B4-%D0%BA-%D0%BF%D0%BB%D0%B0%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%D1%83">Подключите ввод к планировщику</a></li>
+<li><a href="044-kotlin-time-limit-input.html#%D1%87%D1%82%D0%BE-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%B5%D0%BF%D0%BE%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8E">Что показать преподавателю</a></li>
+</ul>
+</nav>
+<h2 id="введите-число-во-время-запуска">Введите число во время запуска</h2>
+<p>Сначала запустите эту короткую программу в отдельном файле. В OpenIDE откройте консоль запущенной программы, щёлкните под приглашением, наберите <code>10</code> и нажмите Enter.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Введите предел в минутах:&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readlnOrNull</span><span class="p">()</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Вы ввели: </span><span class="si">$</span><span class="n">raw</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Вот как выглядит один запуск. Среднюю строку вводите вы.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">Введите предел в минутах:
+10
+Вы ввели: 10
+</code></pre></div>
+<p>Первый <code>println</code> только показывает приглашение. На строке <code>val raw = readlnOrNull()</code> программа ждёт ввода. После Enter в <code>raw</code> оказывается строка <code>"10"</code>, и программа печатает её. Запустите пример ещё раз и введите <code>15</code>: вывод изменится при том же коде.</p>
+<h2 id="как-проверить-строку">Как проверить строку</h2>
+<p><code>readlnOrNull()</code> возвращает <code>null</code>, если ввод закончился. Функция разбора получает прочитанную строку и удаляет пробелы по краям через <code>trim()</code>, затем пытается получить <code>Int</code> через <code>toIntOrNull()</code>. Преобразование вернёт <code>null</code> для пустой строки, букв, дроби и числа вне диапазона <code>Int</code>. Последняя проверка отклоняет ноль и отрицательные числа.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">parseLimit</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">):</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">raw</span><span class="o">?.</span><span class="na">trim</span><span class="p">()</span><span class="o">?.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">minutes</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>В выражении <code>?: return null</code> функция завершается, если слева получилось <code>null</code>. Проследите выполнение для строки <code>" 10 "</code>, затем для строки <code>"0"</code>. У второй строки преобразование успешно, а проверка значения отклоняет ноль.</p>
+<h2 id="подключите-ввод-к-планировщику">Подключите ввод к планировщику</h2>
+<ol>
+<li>Добавьте <code>parseLimit</code> рядом с функциями из пары 43. Создайте <code>runScenario(sites: List&lt;ExcursionSite&gt;, raw: String?)</code> и передайте в ней <code>raw</code> в <code>parseLimit</code>. Используйте имя класса из своего проекта.</li>
+<li>Если результат равен <code>null</code>, напечатайте <code>Введите положительное целое число минут.</code> и завершите <code>runScenario</code> через <code>return</code>. После проверки передайте полученное число и список в <code>showResult</code>. Порядок параметров сверьте со своей функцией.</li>
+<li>В <code>main</code> планировщика сохраните создание списка. Замените три вызова <code>showResult</code> фрагментом ниже. Здесь <code>sites</code> — имя вашего списка объектов. Запустите планировщик и введите <code>10</code> в консоли: теперь введённое число используется для отбора объектов.</li>
+</ol>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="n">println</span><span class="p">(</span><span class="s">&quot;Введите предел в минутах:&quot;</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readlnOrNull</span><span class="p">()</span>
+<span class="n">runScenario</span><span class="p">(</span><span class="n">sites</span><span class="p">,</span><span class="w"> </span><span class="n">raw</span><span class="p">)</span>
+</code></pre></div>
+<p>Для показа сделайте проверочную копию <code>main</code>. В этой копии используйте готовые строки <code>listOf(" 10 ", "0", "десять")</code>. В цикле напечатайте очередную строку в кавычках и передайте её вместе со списком объектов в <code>runScenario</code>. Так можно проверить три случая за один запуск.</p>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Если среда не принимает ввод с клавиатуры</p><p>Запускайте проверочную копию с заданными строками. Она проверяет разбор значения и поведение программы. Когда доступна интерактивная консоль, отдельно проверьте чтение через <code>readlnOrNull()</code> и оставьте его в рабочей версии.</p>
+</aside>
+<h2 id="что-показать-преподавателю">Что показать преподавателю</h2>
+<p>Оставьте открытым вывод <strong>одного проверочного запуска</strong> для трёх строк. По нему должно быть видно, что строка с пробелами даёт отчёт с пределом 10 минут, а две ошибочные строки дают сообщение о вводе. Подготовьтесь показать, какая строка <code>parseLimit</code> отклоняет ноль.</p>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Если при ошибке появляется заголовок отчёта</p><p>Проверьте, завершается ли <code>runScenario</code> сразу после сообщения об ошибке. Можно испытать ещё четыре строки: <code>""</code>, <code>"-5"</code>, <code>"1.5"</code> и <code>"2147483648"</code>. Для каждой должно появиться только сообщение о вводе.</p>
+</aside></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../index.html">Старт</a>
+        <a href="index.html">СПО</a>
+        <a href="../topics/index.html">Школа</a>
+        <a href="../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
