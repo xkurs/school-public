@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="296" viewBox="0 0 400 296" role="img" aria-labelledby="title desc">
+  <title id="title">Равнодействующая двух сил вдоль одной прямой</title>
+  <desc id="desc">Сложение сил 6 Н и 4 Н вправо и вычитание сил 8 Н влево и 5 Н вправо. Длины стрелок пропорциональны модулям сил.</desc>
+  <defs>
+    <marker id="blue-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#21588c"/>
+    </marker>
+    <marker id="green-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#16634c"/>
+    </marker>
+  </defs>
+  <rect width="400" height="296" rx="12" fill="#f3f7fb"/>
+  <path d="M18 148H382" stroke="#bdcbdb"/>
+  <g font-family="Arial, sans-serif" font-size="17" fill="#1d3349">
+    <text x="18" y="27" font-weight="bold">Силы в одну сторону</text>
+    <text x="18" y="175" font-weight="bold">Силы в разные стороны</text>
+    <g text-anchor="end">
+      <text x="132" y="60">Первая сила</text>
+      <text x="132" y="93">Вторая сила</text>
+      <text x="132" y="126">Результат</text>
+      <text x="132" y="208">Первая сила</text>
+      <text x="132" y="241">Вторая сила</text>
+      <text x="132" y="274">Результат</text>
+    </g>
+    <text x="278" y="60">6 Н</text>
+    <text x="254" y="93">4 Н</text>
+    <text x="326" y="126">10 Н</text>
+    <text x="169" y="192">8 Н</text>
+    <text x="341" y="241">5 Н</text>
+    <text x="231" y="258">3 Н</text>
+  </g>
+  <path d="M196 42V134M272 190V282" stroke="#8398ac" stroke-dasharray="3 4"/>
+  <g fill="none" stroke="#21588c" stroke-width="3" marker-end="url(#blue-arrow)">
+    <path d="M196 54H268"/>
+    <path d="M196 87H244"/>
+    <path d="M272 202H176"/>
+    <path d="M272 235H332"/>
+  </g>
+  <g fill="none" stroke="#16634c" stroke-width="3" marker-end="url(#green-arrow)">
+    <path d="M196 120H316"/>
+    <path d="M272 268H236"/>
+  </g>
+</svg>
