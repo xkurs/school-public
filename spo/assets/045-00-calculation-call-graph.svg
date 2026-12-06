@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="325" viewBox="0 0 500 325" role="img" aria-labelledby="title description">
+  <title id="title">Вызовы функций при расчёте</title>
+  <desc id="description">main один раз вызывает sampleSites. Для каждого предела main вызывает selectSites со списком sites и пределом limit, затем передаёт отобранный список selected в totalMinutes.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#415a70"/>
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #163047; font: 22px Arial, sans-serif; }
+      .name { font: 24px Consolas, monospace; }
+      .node { fill: #edf6ff; stroke: #53799e; stroke-width: 1.5; }
+      .helper { fill: #f2f6f8; stroke: #657b8c; }
+      .edge, .stem { fill: none; stroke: #415a70; stroke-width: 2; }
+      .edge { marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="500" height="325" fill="#fff"/>
+
+  <path class="edge" d="M190 62V85H129V106"/>
+  <path class="edge" d="M303 62V85H440V211H368V238"/>
+  <path class="edge" d="M245 62V211H132V238"/>
+
+  <rect class="node" x="159" y="12" width="182" height="50" rx="5"/>
+  <text class="name" x="250" y="45">main</text>
+
+  <rect class="node helper" x="32" y="106" width="194" height="58" rx="5"/>
+  <text class="name" x="129" y="143">sampleSites</text>
+
+  <rect class="node helper" x="26" y="238" width="212" height="72" rx="5"/>
+  <text class="name" x="132" y="267">selectSites</text>
+  <text x="132" y="293">sites и limit</text>
+
+  <rect class="node helper" x="262" y="238" width="212" height="72" rx="5"/>
+  <text class="name" x="368" y="267">totalMinutes</text>
+  <text x="368" y="293">selected</text>
+
+  <text x="343" y="170"><tspan x="343">Для каждого</tspan><tspan x="343" dy="25">предела</tspan></text>
+</svg>

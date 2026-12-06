@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="418" viewBox="0 0 500 418" role="img" aria-labelledby="title description">
+  <title id="title">Вызовы функций при проверке планировщика</title>
+  <desc id="description">main вызывает sampleSites. checkBoundary проверяет предел 5. checkEmptyResult проверяет предел 4 и пустой исходный список. checkInvalidInput проверяет строки «десять» и «0».</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#415a70"/>
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #163047; font: 22px Arial, sans-serif; }
+      .name { font: 24px Consolas, monospace; }
+      .node { fill: #edf6ff; stroke: #53799e; stroke-width: 1.5; }
+      .helper { fill: #f2f6f8; stroke: #657b8c; }
+      .edge, .stem { fill: none; stroke: #415a70; stroke-width: 2; }
+      .edge { marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="500" height="418" fill="#fff"/>
+
+  <path class="stem" d="M124 37H65V359"/>
+  <path class="edge" d="M65 109H124"/>
+  <path class="edge" d="M65 187H124"/>
+  <path class="edge" d="M65 273H124"/>
+  <path class="edge" d="M65 359H124"/>
+
+  <rect class="node" x="124" y="12" width="254" height="50" rx="5"/>
+  <text class="name" x="251" y="45">main</text>
+
+  <rect class="node helper" x="124" y="83" width="340" height="51" rx="5"/>
+  <text class="name" x="294" y="116.5">sampleSites</text>
+
+  <rect class="node helper" x="124" y="153" width="340" height="71" rx="5"/>
+  <text class="name" x="294" y="182">checkBoundary</text>
+  <text x="294" y="208">предел 5</text>
+
+  <rect class="node helper" x="124" y="239" width="340" height="71" rx="5"/>
+  <text class="name" x="294" y="268">checkEmptyResult</text>
+  <text x="294" y="294">предел 4 и пустой список</text>
+
+  <rect class="node helper" x="124" y="325" width="340" height="71" rx="5"/>
+  <text class="name" x="294" y="354">checkInvalidInput</text>
+  <text x="294" y="380">«десять» и «0»</text>
+
+</svg>

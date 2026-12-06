@@ -30,70 +30,166 @@
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="проверка-границы-неверного-ввода-и-пустого-списка">Проверка границы, неверного ввода и пустого списка</h1>
-<p>В <a href="046-kotlin-route-report.html">готовом планировщике</a> строка проходит разбор, затем программа отбирает объекты, складывает их длительности и формирует отчёт. Подберите проверки так, чтобы каждая отвечала на конкретный вопрос о поведении программы.</p>
+<p>Готовая программа ниже проверяет функции из <a href="046-kotlin-route-report.html">планировщика пары 46</a>. Разберите, какие данные получает каждая проверка, с чем она сравнивает результат и какое сообщение укажет на ошибку. На защите нужно объяснить ход проверки по коду.</p>
 <nav aria-label="Содержание" class="article-contents">
 <p class="callout-title">Содержание</p><ul>
-<li><a href="047-kotlin-route-edge-cases.html#%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%8C%D1%82%D0%B5-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B8">Подготовьте контрольные случаи</a></li>
-<li><a href="047-kotlin-route-edge-cases.html#%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D0%B5-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8">Запустите проверки</a></li>
-<li><a href="047-kotlin-route-edge-cases.html#%D1%87%D1%82%D0%BE-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%B5%D0%BF%D0%BE%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8E">Что показать преподавателю</a></li>
+<li><a href="047-kotlin-route-edge-cases.html#%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D0%B5-%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%8B%D0%B5-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8">Запустите готовые проверки</a></li>
+<li><a href="047-kotlin-route-edge-cases.html#%D0%BA%D0%B0%D0%BA-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D1%8B-%D0%BF%D1%8F%D1%82%D1%8C-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BE%D0%BA">Как устроены пять проверок</a></li>
+<li><a href="047-kotlin-route-edge-cases.html#%D1%83%D1%81%D1%82%D0%BD%D0%B0%D1%8F-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0">Устная защита</a></li>
 </ul>
 </nav>
-<h2 id="подготовьте-контрольные-случаи">Подготовьте контрольные случаи</h2>
-<p>Используйте исходный маршрут: школьный двор — 5 минут, музей — 15, парк — 10. До запуска запишите ожидаемые результаты для первых двух строк таблицы: названия, порядок и сумму, если есть подходящие объекты.</p>
+<h2 id="запустите-готовые-проверки">Запустите готовые проверки</h2>
+<p>Скопируйте пример целиком в отдельный <code>Main.kt</code> проекта Kotlin/JVM и запустите <code>main</code>. При успешном запуске в консоли появятся пять строк с отметками о прохождении.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ExcursionSite</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">sampleSites</span><span class="p">():</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Школьный двор&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">),</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Музей&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">),</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Парк&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">sites</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sampleSites</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">checkBoundary</span><span class="p">(</span><span class="n">sites</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Граница 5 минут — проверка пройдена&quot;</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">checkEmptyResult</span><span class="p">(</span><span class="n">sites</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Исходный маршрут и предел 4 — проверка пройдена&quot;</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">checkInvalidInput</span><span class="p">(</span><span class="s">&quot;десять&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Ввод «десять» — проверка пройдена&quot;</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">checkInvalidInput</span><span class="p">(</span><span class="s">&quot;0&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Ввод «0» — проверка пройдена&quot;</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">checkEmptyResult</span><span class="p">(</span><span class="n">emptyList</span><span class="p">(),</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Пустой исходный список — проверка пройдена&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">checkBoundary</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selectSites</span><span class="p">(</span><span class="n">sites</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selected</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">names</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">&quot;Школьный двор&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s">&quot;Граница 5 минут: ожидался только школьный двор, получено </span><span class="si">$</span><span class="n">names</span><span class="s">&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">totalMinutes</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">total</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">5L</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s">&quot;Граница 5 минут: ожидалась сумма 5, получено </span><span class="si">$</span><span class="n">total</span><span class="s">&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">checkEmptyResult</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selectSites</span><span class="p">(</span><span class="n">sites</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="p">)</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">selected</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s">&quot;Предел </span><span class="si">$</span><span class="n">limit</span><span class="s">: ожидался пустой результат отбора&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">totalMinutes</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">total</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0L</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s">&quot;Предел </span><span class="si">$</span><span class="n">limit</span><span class="s">: ожидалась нулевая сумма, получено </span><span class="si">$</span><span class="n">total</span><span class="s">&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">formatReport</span><span class="p">(</span><span class="n">limit</span><span class="p">,</span><span class="w"> </span><span class="n">selected</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">expected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="s">&quot;Предел на один объект: </span><span class="si">$</span><span class="n">limit</span><span class="s"> мин.&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s">&quot;Подходящих объектов экскурсии нет.&quot;</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">report</span><span class="p">.</span><span class="na">lines</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">expected</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s">&quot;Предел </span><span class="si">$</span><span class="n">limit</span><span class="s">: получен неожиданный отчёт:\n</span><span class="si">$</span><span class="n">report</span><span class="s">&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">checkInvalidInput</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">parsed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parseLimit</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">parsed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s">&quot;Ввод «</span><span class="si">$</span><span class="n">raw</span><span class="s">»: ожидался null, получено </span><span class="si">$</span><span class="n">parsed</span><span class="s">&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">parseLimit</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">):</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">raw</span><span class="o">?.</span><span class="na">trim</span><span class="p">()</span><span class="o">?.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">minutes</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">selectSites</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sites</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">totalMinutes</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sites</span><span class="p">.</span><span class="na">sumOf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="p">.</span><span class="na">toLong</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">formatReport</span><span class="p">(</span><span class="n">limit</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">selected</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">buildString</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">&quot;Предел на один объект: </span><span class="si">$</span><span class="n">limit</span><span class="s"> мин.&quot;</span><span class="p">)</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">selected</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">append</span><span class="p">(</span><span class="s">&quot;Подходящих объектов экскурсии нет.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">selected</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">appendLine</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="si">}</span><span class="s"> мин.&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">append</span><span class="p">(</span><span class="s">&quot;Всего: </span><span class="si">$</span><span class="n">total</span><span class="s"> мин.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="как-устроены-пять-проверок">Как устроены пять проверок</h2>
+<p><img alt="main вызывает checkBoundary для предела 5, checkEmptyResult для предела 4 и для пустого исходного списка, а также checkInvalidInput для строки «десять» и для строки «0»." src="assets/047-00-checks-call-graph.svg"></p>
+<p><code>sampleSites</code> возвращает исходный маршрут. <code>main</code> передаёт данные готовым функциям проверки. В каждой из них <code>check(условие) { сообщение }</code> пропускает выполнение дальше при истинном условии. При ложном условии программа останавливается с указанным сообщением. Отметка в <code>main</code> выводится после возврата из проверочной функции.</p>
 <table>
 <thead>
 <tr>
-<th>Список объектов</th>
-<th>Ввод</th>
-<th>Какое поведение нужно проверить</th>
+<th>Случай</th>
+<th>Функция</th>
+<th>Какой результат она сравнивает с ожидаемым</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Исходный маршрут</td>
-<td><code>5</code></td>
-<td>Объект, длительность которого равна пределу, попадает в список.</td>
+<td>Маршрут и предел <code>5</code></td>
+<td><code>checkBoundary</code></td>
+<td>После отбора остался только школьный двор, сумма равна <code>5L</code>.</td>
 </tr>
 <tr>
-<td>Исходный маршрут</td>
-<td><code>4</code></td>
-<td>При допустимом пределе результат пуст.</td>
+<td>Маршрут и предел <code>4</code></td>
+<td><code>checkEmptyResult</code></td>
+<td>Отбор пуст, сумма <code>0L</code>, отчёт содержит заголовок и сообщение без строки с суммой.</td>
 </tr>
 <tr>
-<td>Исходный маршрут</td>
-<td><code>десять</code></td>
-<td>Разбор возвращает <code>null</code>.</td>
+<td>Ввод <code>"десять"</code></td>
+<td><code>checkInvalidInput</code></td>
+<td><code>parseLimit</code> вернула <code>null</code> после преобразования текста.</td>
 </tr>
 <tr>
-<td>Исходный маршрут</td>
-<td><code>0</code></td>
-<td>Разбор отклоняет число вне допустимых значений.</td>
+<td>Ввод <code>"0"</code></td>
+<td><code>checkInvalidInput</code></td>
+<td><code>parseLimit</code> вернула <code>null</code> после проверки числа.</td>
 </tr>
 <tr>
-<td><code>emptyList&lt;ExcursionSite&gt;()</code></td>
-<td><code>10</code></td>
-<td>На входе нет записей. Отбор пуст, сумма равна нулю, в отчёте есть сообщение о пустом результате.</td>
+<td><code>emptyList()</code> и предел <code>10</code></td>
+<td><code>checkEmptyResult</code></td>
+<td>Исходный список уже пуст. Отбор, сумма и отчёт проверяются той же функцией, что при пределе <code>4</code>.</td>
 </tr>
 </tbody>
 </table>
-<aside class="callout" data-callout="important">
-<p class="callout-title">Два способа получить пустой результат</p><p>При пределе 4 минуты исходные записи есть, но все отсеялись. Для <code>emptyList()</code> записей изначально нет. Оба случая дают сообщение об отсутствии подходящих объектов, а введённое число в них допустимо.</p>
-</aside>
-<h2 id="запустите-проверки">Запустите проверки</h2>
-<p><code>check</code> останавливает программу, если условие ложно, и выводит указанное сообщение. Если условие выполняется, программа идёт дальше, и можно напечатать название пройденной проверки. Пример для строки с пробелами:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="n">check</span><span class="p">(</span><span class="n">parseLimit</span><span class="p">(</span><span class="s">&quot; 15 &quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">15</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;Пробелы по краям: ожидалось 15&quot;</span><span class="w"> </span><span class="p">}</span>
-<span class="n">println</span><span class="p">(</span><span class="s">&quot;Пробелы по краям — проверка пройдена&quot;</span><span class="p">)</span>
-</code></pre></div>
-<ol>
-<li>Откройте проверочную копию и оставьте в ней один <code>main</code>. Сохраните функции рабочего планировщика.</li>
-<li>Добавьте проверку для каждой строки таблицы. Для границы сравните список названий и сумму с записанными ожиданиями. Для двух пустых результатов проверьте <code>isEmpty()</code>, сумму <code>0L</code>, наличие сообщения в строке отчёта и отсутствие строки <code>Всего:</code>. Для ошибочных строк проверьте результат <code>parseLimit</code>.</li>
-<li>В проверочной копии временно замените <code>&lt;=</code> на <code>&lt;</code> в отборе. Запустите проверки и найдите сообщение, которое укажет на ошибку. Верните <code>&lt;=</code> и убедитесь, что все пять случаев из таблицы снова проходят. Если разбор или вывод падает и при правильном сравнении, проверьте отдельно входные данные, результат отбора и текст отчёта.</li>
-</ol>
-<h2 id="что-показать-преподавателю">Что показать преподавателю</h2>
-<p>Оставьте на экране <strong>один успешный запуск с отметками по всем пяти случаям</strong>. Подготовьтесь объяснить, какая проверка обнаружила замену <code>&lt;=</code> на <code>&lt;</code>, и показать, как задали исходный пустой список.</p>
+<p>Сравнение <code>report.lines() == expected</code> проверяет весь отчёт по строкам. Лишняя строка <code>Всего:</code> приведёт к ошибке сравнения. Проверка границы сравнивает список названий целиком, поэтому она обнаружит, если в результате появится лишний объект или исчезнет ожидаемый.</p>
 <aside class="callout" data-callout="tip">
-<p class="callout-title">Если все проверки проходят и с <code>&lt;</code></p><p>Убедитесь, что хотя бы одна проверка сравнивает названия отобранных объектов с ожидаемым списком при пределе, равном длительности одного из объектов.</p>
-</aside></main>
+<p class="callout-title">Разберите намеренную ошибку</p><p>Перед повторным запуском предскажите, какой <code>check</code> сработает первым, если условие <code>site.minutes &lt;= limit</code> станет <code>site.minutes &lt; limit</code>. При желании проверьте прогноз в копии программы и верните исходное сравнение.</p>
+</aside>
+<h2 id="устная-защита">Устная защита</h2>
+<p>Оставьте на экране успешный запуск. Преподаватель выберет один случай. Покажите его исходные данные в <code>main</code>, найдите проверяемую функцию и объясните, что именно сравнивает <code>check</code> и где появится сообщение при ошибке.</p>
+<ol>
+<li>Почему строгое сравнение <code>&lt;</code> даст сбой в <code>checkBoundary</code>? До какой проверки внутри этой функции программа успеет дойти?</li>
+<li>Как один и тот же <code>checkEmptyResult</code> проверяет два разных исходных списка? Какие функции планировщика он вызывает?</li>
+<li>Почему строки <code>"десять"</code> и <code>"0"</code> дают одинаковый результат проверки, хотя <code>parseLimit</code> обрабатывает их по-разному?</li>
+<li>Как <code>checkEmptyResult</code> проверяет сумму и текст по отдельности? Что покажет консоль, если первый из этих двух <code>check</code> завершится ошибкой?</li>
+</ol></main>
     <footer class="site-footer">
       <nav class="site-section-links" aria-label="Разделы сайта">
         <a href="../index.html">Старт</a>

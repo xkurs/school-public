@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="612" viewBox="0 0 440 612" role="img" aria-labelledby="title description">
+  <title id="title">Как ввод попадает в планировщик</title>
+  <desc id="description">Функция main читает строку через readlnOrNull() и передаёт её вместе со списком sites в runScenario. Функция runScenario записывает результат parseLimit(raw) в limit. Если limit равен null, программа печатает сообщение об ошибке и завершает runScenario. Иначе runScenario передаёт список и число минут в showResult.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 4.5L0 9Z" fill="#415a70"/>
+    </marker>
+    <style>
+      text { font: 20px Arial, sans-serif; text-anchor: middle; fill: #163047; }
+      .code { font-family: Consolas, monospace; }
+      .branch { font-weight: bold; }
+      .action { fill: #edf6ff; stroke: #53799e; }
+      .decision { fill: #fff2d4; stroke: #a67122; }
+      .data { fill: #e5f6ef; stroke: #42785f; }
+      .terminal { fill: #f0eefc; stroke: #6b5b95; }
+      .action, .decision, .data, .terminal, .subroutine-lines { stroke-width: 1.5; }
+      .subroutine-lines { fill: none; stroke: #53799e; }
+    </style>
+  </defs>
+  <rect width="440" height="612" fill="#fff"/>
+
+  <g fill="none" stroke="#415a70" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M220 54V78"/>
+    <path d="M220 138V164"/>
+    <path d="M220 224V250"/>
+    <path d="M220 310V336"/>
+    <path d="M90 374H44V426H106V457"/>
+    <path d="M350 374H396V426H334V457"/>
+    <path d="M220 542V566"/>
+  </g>
+  <path d="M106 517V542H334V517" fill="none" stroke="#415a70" stroke-width="2"/>
+
+  <rect class="terminal" x="146" y="12" width="148" height="42" rx="21"/>
+  <text x="220" y="40">Начало</text>
+
+  <path class="data" d="M84 78H383L356 138H57Z"/>
+  <text x="220" y="102"><tspan x="220">Прочитать строку в <tspan class="code">main</tspan></tspan><tspan x="220" dy="24" class="code">raw = readlnOrNull()</tspan></text>
+
+  <rect class="action" x="70" y="164" width="300" height="60"/>
+  <text x="220" y="188"><tspan x="220">Передать список и ввод</tspan><tspan x="220" dy="24">в <tspan class="code">runScenario</tspan></tspan></text>
+
+  <rect class="action" x="54" y="250" width="332" height="60"/>
+  <path class="subroutine-lines" d="M67 250V310M373 250V310"/>
+  <text x="220" y="274"><tspan x="220">Разобрать ввод</tspan><tspan x="220" dy="24" class="code">limit = parseLimit(raw)</tspan></text>
+
+  <path class="decision" d="M220 336L350 374L220 412L90 374Z"/>
+  <text class="code" x="220" y="381">limit == null</text>
+  <text class="branch" x="63" y="363">Да</text>
+  <text class="branch" x="375" y="363">Нет</text>
+
+  <path class="data" d="M35 457H207L177 517H5Z"/>
+  <text x="106" y="481"><tspan x="106">Сообщить</tspan><tspan x="106" dy="24">об ошибке</tspan></text>
+
+  <rect class="action" x="233" y="457" width="202" height="60"/>
+  <path class="subroutine-lines" d="M244 457V517M424 457V517"/>
+  <text x="334" y="481"><tspan x="334" class="code">showResult</tspan><tspan x="334" dy="24">список и минуты</tspan></text>
+
+  <rect class="terminal" x="146" y="566" width="148" height="38" rx="19"/>
+  <text x="220" y="592">Конец</text>
+</svg>

@@ -30,57 +30,152 @@
   </header>
   <div class="layout">
     <main id="main-content"><h1 id="ввод-ограничения-по-времени-и-проверка-данных-в-kotlin">Ввод ограничения по времени и проверка данных в Kotlin</h1>
-<p>В <a href="043-kotlin-console-route-prototype.html">первом прототипе</a> пределы были записаны в программе. Теперь пользователь сможет ввести число минут сам. Оставьте прежний список экскурсии: школьный двор — 5 минут, музей — 15, парк — 10. Сохраните копию проекта с тремя отчётами, чтобы сверять с ней дальнейшие изменения.</p>
+<p>В <a href="043-kotlin-console-route-prototype.html">первом прототипе</a> предел был записан в коде. В готовой программе ниже пользователь вводит его с клавиатуры. Запустите программу, проследите, как данные проходят от ввода до отчёта, и подготовьтесь устно объяснить её работу, показывая нужные строки кода.</p>
 <nav aria-label="Содержание" class="article-contents">
 <p class="callout-title">Содержание</p><ul>
-<li><a href="044-kotlin-time-limit-input.html#%D0%B2%D0%B2%D0%B5%D0%B4%D0%B8%D1%82%D0%B5-%D1%87%D0%B8%D1%81%D0%BB%D0%BE-%D0%B2%D0%BE-%D0%B2%D1%80%D0%B5%D0%BC%D1%8F-%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%D0%B0">Введите число во время запуска</a></li>
-<li><a href="044-kotlin-time-limit-input.html#%D0%BA%D0%B0%D0%BA-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C-%D1%81%D1%82%D1%80%D0%BE%D0%BA%D1%83">Как проверить строку</a></li>
-<li><a href="044-kotlin-time-limit-input.html#%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D0%B5-%D0%B2%D0%B2%D0%BE%D0%B4-%D0%BA-%D0%BF%D0%BB%D0%B0%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%D1%83">Подключите ввод к планировщику</a></li>
-<li><a href="044-kotlin-time-limit-input.html#%D1%87%D1%82%D0%BE-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%B5%D0%BF%D0%BE%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8E">Что показать преподавателю</a></li>
+<li><a href="044-kotlin-time-limit-input.html#%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D0%B5-%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%83%D1%8E-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83">Запустите готовую программу</a></li>
+<li><a href="044-kotlin-time-limit-input.html#%D0%BA%D1%82%D0%BE-%D0%BA%D0%BE%D0%B3%D0%BE-%D0%B2%D1%8B%D0%B7%D1%8B%D0%B2%D0%B0%D0%B5%D1%82">Кто кого вызывает</a></li>
+<li><a href="044-kotlin-time-limit-input.html#%D0%BA%D0%B0%D0%BA-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8F%D0%B5%D1%82-%D0%B2%D0%B2%D0%BE%D0%B4">Как программа проверяет ввод</a></li>
+<li><a href="044-kotlin-time-limit-input.html#%D0%BA%D0%B0%D0%BA-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82-%D0%BE%D1%82%D1%87%D1%91%D1%82">Как программа строит отчёт</a></li>
+<li><a href="044-kotlin-time-limit-input.html#%D1%83%D1%81%D1%82%D0%BD%D0%B0%D1%8F-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0">Устная защита</a></li>
 </ul>
 </nav>
-<h2 id="введите-число-во-время-запуска">Введите число во время запуска</h2>
-<p>Сначала запустите эту короткую программу в отдельном файле. В OpenIDE откройте консоль запущенной программы, щёлкните под приглашением, наберите <code>10</code> и нажмите Enter.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<h2 id="запустите-готовую-программу">Запустите готовую программу</h2>
+<p>Скопируйте весь пример в один файл <code>Main.kt</code> консольного проекта Kotlin/JVM. Запустите <code>main</code> в OpenIDE, щёлкните в консоли, введите <code>10</code> и нажмите Enter. Для каждого следующего примера запускайте программу заново.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ExcursionSite</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">sites</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Школьный двор&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">),</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Музей&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">),</span>
+<span class="w">        </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Парк&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+
 <span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Введите предел в минутах:&quot;</span><span class="p">)</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readlnOrNull</span><span class="p">()</span>
-<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Вы ввели: </span><span class="si">$</span><span class="n">raw</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">runScenario</span><span class="p">(</span><span class="n">sites</span><span class="p">,</span><span class="w"> </span><span class="n">raw</span><span class="p">)</span>
 <span class="p">}</span>
-</code></pre></div>
-<p>Вот как выглядит один запуск. Среднюю строку вводите вы.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">Введите предел в минутах:
-10
-Вы ввели: 10
-</code></pre></div>
-<p>Первый <code>println</code> только показывает приглашение. На строке <code>val raw = readlnOrNull()</code> программа ждёт ввода. После Enter в <code>raw</code> оказывается строка <code>"10"</code>, и программа печатает её. Запустите пример ещё раз и введите <code>15</code>: вывод изменится при том же коде.</p>
-<h2 id="как-проверить-строку">Как проверить строку</h2>
-<p><code>readlnOrNull()</code> возвращает <code>null</code>, если ввод закончился. Функция разбора получает прочитанную строку и удаляет пробелы по краям через <code>trim()</code>, затем пытается получить <code>Int</code> через <code>toIntOrNull()</code>. Преобразование вернёт <code>null</code> для пустой строки, букв, дроби и числа вне диапазона <code>Int</code>. Последняя проверка отклоняет ноль и отрицательные числа.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">parseLimit</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">):</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="p">{</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">runScenario</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">raw</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parseLimit</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">limit</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Введите положительное целое число минут.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">showResult</span><span class="p">(</span><span class="n">sites</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">parseLimit</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">):</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">raw</span><span class="o">?.</span><span class="na">trim</span><span class="p">()</span><span class="o">?.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">minutes</span>
 <span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">showResult</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selectSites</span><span class="p">(</span><span class="n">sites</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Предел на один объект: </span><span class="si">$</span><span class="n">limit</span><span class="s"> мин.&quot;</span><span class="p">)</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">selected</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Подходящих объектов экскурсии нет.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">selected</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="si">}</span><span class="s"> мин.&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Всего: </span><span class="si">${</span><span class="n">totalMinutes</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span><span class="si">}</span><span class="s"> мин.&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">selectSites</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sites</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">totalMinutes</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sites</span><span class="p">.</span><span class="na">sumOf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="p">.</span><span class="na">toLong</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
 </code></pre></div>
-<p>В выражении <code>?: return null</code> функция завершается, если слева получилось <code>null</code>. Проследите выполнение для строки <code>" 10 "</code>, затем для строки <code>"0"</code>. У второй строки преобразование успешно, а проверка значения отклоняет ноль.</p>
-<h2 id="подключите-ввод-к-планировщику">Подключите ввод к планировщику</h2>
-<ol>
-<li>Добавьте <code>parseLimit</code> рядом с функциями из пары 43. Создайте <code>runScenario(sites: List&lt;ExcursionSite&gt;, raw: String?)</code> и передайте в ней <code>raw</code> в <code>parseLimit</code>. Используйте имя класса из своего проекта.</li>
-<li>Если результат равен <code>null</code>, напечатайте <code>Введите положительное целое число минут.</code> и завершите <code>runScenario</code> через <code>return</code>. После проверки передайте полученное число и список в <code>showResult</code>. Порядок параметров сверьте со своей функцией.</li>
-<li>В <code>main</code> планировщика сохраните создание списка. Замените три вызова <code>showResult</code> фрагментом ниже. Здесь <code>sites</code> — имя вашего списка объектов. Запустите планировщик и введите <code>10</code> в консоли: теперь введённое число используется для отбора объектов.</li>
-</ol>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="n">println</span><span class="p">(</span><span class="s">&quot;Введите предел в минутах:&quot;</span><span class="p">)</span>
-<span class="kd">val</span><span class="w"> </span><span class="nv">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readlnOrNull</span><span class="p">()</span>
-<span class="n">runScenario</span><span class="p">(</span><span class="n">sites</span><span class="p">,</span><span class="w"> </span><span class="n">raw</span><span class="p">)</span>
-</code></pre></div>
-<p>Для показа сделайте проверочную копию <code>main</code>. В этой копии используйте готовые строки <code>listOf(" 10 ", "0", "десять")</code>. В цикле напечатайте очередную строку в кавычках и передайте её вместе со списком объектов в <code>runScenario</code>. Так можно проверить три случая за один запуск.</p>
 <aside class="callout" data-callout="tip">
-<p class="callout-title">Если среда не принимает ввод с клавиатуры</p><p>Запускайте проверочную копию с заданными строками. Она проверяет разбор значения и поведение программы. Когда доступна интерактивная консоль, отдельно проверьте чтение через <code>readlnOrNull()</code> и оставьте его в рабочей версии.</p>
+<p class="callout-title">Если в среде нельзя вводить с клавиатуры</p><p>В копии программы можно заменить строку <code>val raw = readlnOrNull()</code> на готовую строку <code>val raw = " 10 "</code>. Так вы проверите разбор значения и отчёт. Для других запусков подставьте <code>"4"</code> или <code>"0"</code>.</p>
 </aside>
-<h2 id="что-показать-преподавателю">Что показать преподавателю</h2>
-<p>Оставьте открытым вывод <strong>одного проверочного запуска</strong> для трёх строк. По нему должно быть видно, что строка с пробелами даёт отчёт с пределом 10 минут, а две ошибочные строки дают сообщение о вводе. Подготовьтесь показать, какая строка <code>parseLimit</code> отклоняет ноль.</p>
-<aside class="callout" data-callout="tip">
-<p class="callout-title">Если при ошибке появляется заголовок отчёта</p><p>Проверьте, завершается ли <code>runScenario</code> сразу после сообщения об ошибке. Можно испытать ещё четыре строки: <code>""</code>, <code>"-5"</code>, <code>"1.5"</code> и <code>"2147483648"</code>. Для каждой должно появиться только сообщение о вводе.</p>
-</aside></main>
+<h2 id="кто-кого-вызывает">Кто кого вызывает</h2>
+<p>В графе стрелка идёт от вызывающей функции к вызываемой. Подписи на стрелках показывают, что передаётся при вызове или при каком условии он происходит. Операции внутри функций разбираются ниже по коду.</p>
+<p><img alt="main вызывает readlnOrNull и runScenario. runScenario вызывает parseLimit и, если получено число, вызывает showResult. showResult вызывает selectSites. Если отобранный список непуст, showResult передаёт его в totalMinutes." src="assets/044-00-planner-call-graph.svg"></p>
+<p><code>ExcursionSite</code> описывает одну запись с названием <code>name</code> и длительностью <code>minutes</code>. В <code>main</code> создаются три такие записи и собираются в список <code>sites</code>. После приглашения <code>readlnOrNull()</code> читает одну строку. При вводе <code>10</code> переменная <code>raw</code> содержит текст <code>"10"</code>. <code>main</code> передаёт список и этот текст в <code>runScenario</code>.</p>
+<h2 id="как-программа-проверяет-ввод">Как программа проверяет ввод</h2>
+<p><code>runScenario</code> просит <code>parseLimit</code> получить число из <code>raw</code>. Если результат равен <code>null</code>, <code>runScenario</code> печатает сообщение об ошибке и выходит через <code>return</code>. Поэтому строка <code>showResult(sites, limit)</code> в этом случае не выполняется. После проверки Kotlin позволяет передать <code>limit</code> в параметр типа <code>Int</code>.</p>
+<p><img alt="Блок-схема готовой программы. После readlnOrNull функция runScenario вызывает parseLimit. Проверка на null ведёт либо к сообщению об ошибке, либо к вызову showResult." src="assets/044-00-planner-input-flow.svg"></p>
+<p>Значение вопросительного знака зависит от того, где он стоит.</p>
+<ul>
+<li><strong><code>?</code> после типа</strong> показывает, что тип допускает <code>null</code>. Параметр <code>raw: String?</code> принимает строку или <code>null</code>. Запись <code>: Int?</code> после скобок означает, что функция возвращает целое число или <code>null</code>.</li>
+<li><strong><code>?.</code> перед вызовом</strong> выполняет его, только когда слева есть значение. В <code>raw?.trim()</code> вызов <code>trim()</code> пропускается, если <code>raw</code> равен <code>null</code>, и всё выражение даёт <code>null</code>. Следующий знак <code>?.</code> применяется уже к результату <code>trim()</code>. Если результат равен <code>null</code>, вызов <code>toIntOrNull()</code> тоже пропускается.</li>
+<li><strong><code>?:</code> после цепочки</strong> проверяет получившееся значение. Если слева число, оно записывается в <code>minutes</code>. Если слева <code>null</code>, выполняется <code>return null</code> и функция сразу заканчивается. Поэтому при проверке <code>minutes &lt;= 0</code> в <code>minutes</code> уже точно есть число.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Что передали в <code>parseLimit</code></th>
+<th>Что происходит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>null</code></td>
+<td>Оба вызова пропускаются, срабатывает <code>?: return null</code>.</td>
+</tr>
+<tr>
+<td><code>"десять"</code></td>
+<td>Оба вызова выполняются. Преобразование даёт <code>null</code>, срабатывает <code>?: return null</code>.</td>
+</tr>
+<tr>
+<td><code>" 10 "</code></td>
+<td><code>trim()</code> даёт <code>"10"</code>, преобразование даёт число <code>10</code>, и функция возвращает его.</td>
+</tr>
+<tr>
+<td><code>"0"</code></td>
+<td>Преобразование даёт число <code>0</code>. Функция доходит до проверки <code>minutes &lt;= 0</code> и возвращает <code>null</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Пустая строка, дробное число и число вне диапазона <code>Int</code> дают <code>null</code> при преобразовании. Отрицательное число успешно преобразуется в <code>Int</code>, а затем отклоняется проверкой <code>minutes &lt;= 0</code>. Если ввод закончился до чтения строки, <code>readlnOrNull()</code> сразу возвращает <code>null</code>.</p>
+<h2 id="как-программа-строит-отчёт">Как программа строит отчёт</h2>
+<ul>
+<li><code>selectSites</code> проверяет каждый объект по условию <code>site.minutes &lt;= limit</code>. <code>filter</code> возвращает новый список подходящих объектов в исходном порядке. При пределе <code>10</code> в него попадают школьный двор и парк.</li>
+<li><code>showResult</code> печатает заголовок отчёта и проверяет <code>selected.isEmpty()</code>. При пустом списке он выводит сообщение и завершает работу. Иначе цикл <code>for</code> печатает название и длительность каждого отобранного объекта.</li>
+<li><code>totalMinutes</code> складывает длительности переданного списка через <code>sumOf</code>. <code>showResult</code> передаёт ему <code>selected</code>, поэтому сумма учитывает только объекты из отчёта. Вызов <code>toLong()</code> переводит длительности в <code>Long</code>, чтобы сумма могла выходить за диапазон <code>Int</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Ввод</th>
+<th>Что будет в консоли после приглашения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10</code></td>
+<td>Отчёт со школьным двором и парком. Строка <code>Всего: 15 мин.</code></td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>Заголовок отчёта и сообщение <code>Подходящих объектов экскурсии нет.</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>Сообщение <code>Введите положительное целое число минут.</code></td>
+</tr>
+</tbody>
+</table>
+<p>Предел применяется к каждому объекту отдельно. Именно поэтому при пределе <code>10</code> сумма длительностей двух подходящих объектов равна <code>15</code>.</p>
+<h2 id="устная-защита">Устная защита</h2>
+<p>Откройте готовый код и граф вызовов. На защите преподаватель назовёт входное значение. Сначала предскажите вывод, затем покажите в коде, в какие функции попадут данные и где программа примет решение. После объяснения сверьте прогноз с запуском.</p>
+<p>Подготовьтесь ответить на вопросы по каждой части программы.</p>
+<ol>
+<li>Какие данные хранит <code>ExcursionSite</code>? Где создаётся список <code>sites</code> и в каком виде <code>main</code> получает ввод пользователя?</li>
+<li>Что означают <code>String?</code>, <code>Int?</code>, <code>?.</code> и <code>?: return null</code>? В каком месте <code>parseLimit</code> завершится для <code>"десять"</code>, а в каком для <code>"0"</code>?</li>
+<li>Почему при неверном вводе <code>runScenario</code> пропускает вызов <code>showResult</code>? Чем этот случай отличается от ввода <code>4</code>?</li>
+<li>Как <code>selectSites</code> обрабатывает объект, длительность которого ровно равна пределу? Где <code>showResult</code> печатает объекты и где завершает работу при пустом списке?</li>
+<li>Какой список получает <code>totalMinutes</code> при вводе <code>10</code>? Что изменится в сумме, если по ошибке передать исходный список <code>sites</code>?</li>
+</ol></main>
     <footer class="site-footer">
       <nav class="site-section-links" aria-label="Разделы сайта">
         <a href="../index.html">Старт</a>
