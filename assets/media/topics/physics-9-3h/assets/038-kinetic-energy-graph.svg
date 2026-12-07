@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="314" viewBox="0 0 450 314" role="img" aria-labelledby="title desc">
+  <title id="title">Кинетическая энергия тела массой 2 кг</title>
+  <desc id="desc">При скоростях 2, 4 и 6 метров в секунду энергия равна 4, 16 и 36 джоулям соответственно. График проходит через начало координат.</desc>
+  <rect width="450" height="314" rx="12" fill="#f3f7fb"/>
+  <path d="M64 236H352M64 176H352M64 76H352M160 256V236M256 256V176M352 256V76" fill="none" stroke="#8399ac" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <path d="M64 60V256H390M59 69l5-9 5 9m312 182 9 5-9 5M59 236h5m-5-60h5M59 76h5m96 180v5m96-5v5m96-5v5" fill="none" stroke="#243e56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 256Q208 256 352 76" fill="none" stroke="#21588c" stroke-width="3.5"/>
+  <g fill="#21588c">
+    <circle cx="160" cy="236" r="5"/>
+    <circle cx="256" cy="176" r="5"/>
+    <circle cx="352" cy="76" r="5"/>
+  </g>
+  <g fill="#243e56" font-family="Arial, sans-serif" font-size="19">
+    <text x="23" y="38">Энергия, Дж</text>
+    <text x="425" y="38" text-anchor="end">Масса 2 кг</text>
+    <text x="50" y="260" text-anchor="end">0</text>
+    <text x="50" y="242" text-anchor="end">4</text>
+    <text x="50" y="182" text-anchor="end">16</text>
+    <text x="50" y="82" text-anchor="end">36</text>
+    <text x="160" y="283" text-anchor="middle">2</text>
+    <text x="256" y="283" text-anchor="middle">4</text>
+    <text x="352" y="283" text-anchor="middle">6</text>
+    <text x="425" y="303" text-anchor="end">Скорость, м/с</text>
+  </g>
+</svg>

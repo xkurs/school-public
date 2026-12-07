@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="158" viewBox="0 0 450 158" role="img" aria-labelledby="title desc">
+  <title id="title">Вклады двух газов в давление смеси</title>
+  <desc id="desc">Из 100 килопаскалей общего давления 40 составляет парциальное давление гелия и 60 — парциальное давление азота. Отрезки показывают давление, а не объём.</desc>
+  <rect width="450" height="158" rx="12" fill="#f3f7fb"/>
+  <path d="M35 57V48H415V57" fill="none" stroke="#243e56" stroke-width="2"/>
+  <path d="M35 66H187V112H35Z" fill="#c8e2f4"/>
+  <path d="M187 66H415V112H187Z" fill="#c9e9db"/>
+  <path d="M35 66H415V112H35ZM187 66V112M35 112V120M187 112V120M415 112V120" fill="none" stroke="#243e56" stroke-width="2"/>
+  <g fill="#243e56" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">
+    <text x="225" y="33">Давление смеси 100 кПа</text>
+    <text x="111" y="96">Гелий</text>
+    <text x="301" y="96">Азот</text>
+    <text x="35" y="143">0</text>
+    <text x="187" y="143">40</text>
+    <text x="415" y="143" text-anchor="end">100 кПа</text>
+  </g>
+</svg>
