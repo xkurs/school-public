@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="254" viewBox="0 0 420 254" role="img" aria-labelledby="title desc">
+  <title id="title">Преломление луча из воздуха в воду</title>
+  <desc id="desc">Падающий луч идёт сверху слева к границе под углом 45° к вертикальной нормали. Преломлённый луч идёт вниз вправо под углом около 32° к нормали.</desc>
+  <defs>
+    <marker id="ray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 4.5L0 9Z" fill="#9a3d09"/>
+    </marker>
+  </defs>
+  <rect width="420" height="254" rx="14" fill="#f5f9fc"/>
+  <path d="M0 128H420V240Q420 254 406 254H14Q0 254 0 240Z" fill="#dcf1fa"/>
+  <path d="M0 128H420" stroke="#285772" stroke-width="2"/>
+  <path d="M210 32V224" stroke="#5c7384" stroke-width="2" stroke-dasharray="6 5"/>
+  <g fill="none" stroke="#9a3d09" stroke-width="4" marker-mid="url(#ray)">
+    <path d="M135 53L170 88L210 128"/>
+    <path d="M210 128L244 182.4L262 211.2"/>
+  </g>
+  <g fill="none" stroke="#285772" stroke-width="2">
+    <path d="M210 91A37 37 0 0 0 183.8 101.8"/>
+    <path d="M210 169A41 41 0 0 0 231.7 162.8"/>
+  </g>
+  <circle cx="210" cy="128" r="3.5" fill="#285772"/>
+  <g font-family="Arial, sans-serif" font-size="23" fill="#17324a">
+    <text x="22" y="74">Воздух</text><text x="22" y="166">Вода</text>
+    <text x="222" y="38">нормаль</text>
+    <text x="178" y="76">45°</text><text x="170" y="195">32°</text>
+  </g>
+</svg>

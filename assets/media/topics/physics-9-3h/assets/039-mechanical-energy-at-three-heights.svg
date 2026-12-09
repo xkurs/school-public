@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="426" height="278" viewBox="0 0 426 278" role="img" aria-labelledby="title desc">
+  <title id="title">Механическая энергия на трёх высотах</title>
+  <desc id="desc">Столбцы одинаковой высоты. При 5 метрах весь столбец — потенциальная энергия 100 Дж. При 3,2 метра внизу 64 Дж потенциальной, вверху 36 Дж кинетической. При 0 метрах весь столбец — кинетическая энергия 100 Дж.</desc>
+  <rect width="426" height="278" rx="14" fill="#f5f9fc"/>
+  <g font-family="Arial, sans-serif" font-size="22" fill="#17324a">
+    <text x="213" y="30" text-anchor="middle" font-weight="bold">Всего 100 Дж на каждой высоте</text>
+    <path d="M33 57H393" fill="none" stroke="#91a5b7" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M33 191H393" stroke="#17324a" stroke-width="2"/>
+    <g fill="#1a5f9e">
+      <rect x="49" y="57" width="84" height="134"/>
+      <rect x="171" y="105.24" width="84" height="85.76"/>
+      <rect x="24" y="243" width="18" height="18" rx="3"/>
+    </g>
+    <g fill="#126e58">
+      <rect x="171" y="57" width="84" height="48.24"/>
+      <rect x="293" y="57" width="84" height="134"/>
+      <rect x="225" y="243" width="18" height="18" rx="3"/>
+    </g>
+    <g fill="#fff" text-anchor="middle" font-weight="bold">
+      <text x="91" y="131">П 100</text>
+      <text x="213" y="88">К 36</text>
+      <text x="213" y="155">П 64</text>
+      <text x="335" y="131">К 100</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="91" y="221">5 м</text>
+      <text x="213" y="221">3,2 м</text>
+      <text x="335" y="221">0 м</text>
+    </g>
+    <text x="50" y="260">Потенциальная</text>
+    <text x="251" y="260">Кинетическая</text>
+  </g>
+</svg>

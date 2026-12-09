@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Преломление света. Полное внутреннее отражение. Предельный угол полного внутреннего отражения — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/topics/physics-11-2h/refraction-and-total-internal-reflection.html">
+  <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/offline.js"></script>
+  <script defer src="../../assets/quotes.js"></script>
+  
+  <script src="../../assets/math.js"></script>
+<script defer src="../../assets/mathjax/es5/tex-svg.js"></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="преломление-света-полное-внутреннее-отражение-предельный-угол-полного-внутреннего-отражения">Преломление света. Полное внутреннее отражение. Предельный угол полного внутреннего отражения</h1>
+<p>Положите монету на дно непрозрачной чашки и отойдите так, чтобы её закрыл ближний край. Попросите кого-нибудь налить воду, не сдвигая монету. Монета снова станет видна. Чтобы объяснить опыт, проследим за лучами на границе воды и воздуха, а затем выясним, при каких углах луч вообще не выходит из воды.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><p><a href="refraction-and-total-internal-reflection.html#%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD-%D0%BF%D1%80%D0%B5%D0%BB%D0%BE%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-%D1%81%D0%B2%D0%B5%D1%82%D0%B0">Закон преломления света</a>
+<a href="refraction-and-total-internal-reflection.html#%D0%BF%D0%BE%D1%87%D0%B5%D0%BC%D1%83-%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%81%D1%8F-%D0%B2%D0%B8%D0%B4%D0%BD%D0%B0-%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D0%B0">Почему становится видна монета</a>
+<a href="refraction-and-total-internal-reflection.html#%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D1%83%D0%B3%D0%BE%D0%BB-%D0%B8-%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B5-%D0%B2%D0%BD%D1%83%D1%82%D1%80%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5-%D0%BE%D1%82%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5">Предельный угол и полное внутреннее отражение</a>
+<a href="refraction-and-total-internal-reflection.html#%D0%BA%D0%B0%D0%BA-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D0%B5%D1%82-%D0%BE%D0%BF%D1%82%D0%BE%D0%B2%D0%BE%D0%BB%D0%BE%D0%BA%D0%BD%D0%BE">Как работает оптоволокно</a>
+<a href="refraction-and-total-internal-reflection.html#%D1%80%D0%B0%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%8B">Разобранные примеры</a>
+<a href="refraction-and-total-internal-reflection.html#%D1%81%D0%B0%D0%BC%D0%BE%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%B8-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8">Самопроверка и задачи</a></p>
+</nav>
+<h2 id="закон-преломления-света">Закон преломления света</h2>
+<p>При переходе света через границу прозрачных сред меняется скорость его распространения. При наклонном падении луч, прошедший в другую среду, обычно меняет направление. Абсолютный показатель преломления <span class="arithmatex">\(n=c/v\)</span> показывает, во сколько раз скорость света в вакууме <span class="arithmatex">\(c\)</span> больше его скорости <span class="arithmatex">\(v\)</span> в данной среде. Среду с бо́льшим <span class="arithmatex">\(n\)</span> называют оптически более плотной.</p>
+<aside class="callout" data-callout="important">
+<p class="callout-title">Углы отсчитывают от нормали</p><p>Проведите через точку падения перпендикуляр к границе сред. Это <strong>нормаль</strong>. Угол падения <span class="arithmatex">\(\alpha\)</span> отсчитывают от нормали до падающего луча, угол преломления <span class="arithmatex">\(\beta\)</span> — от нормали до преломлённого луча. Падающий и преломлённый лучи лежат в одной плоскости с нормалью.</p>
+<div class="arithmatex">\[n_1\sin\alpha=n_2\sin\beta.\]</div>
+<p>Индекс <span class="arithmatex">\(1\)</span> относится к среде, из которой идёт свет, индекс <span class="arithmatex">\(2\)</span> — к среде, в которую он переходит.</p>
+</aside>
+<p><img alt="На границе воздуха и воды луч падает под углом 45° к нормали. В воде угол луча с нормалью составляет примерно 32°." src="../../assets/media/topics/physics-11-2h/assets/028-refraction-at-water.svg"></p>
+<ul>
+<li>Если <span class="arithmatex">\(n_2&gt;n_1\)</span>, преломлённый луч при наклонном падении идёт ближе к нормали и <span class="arithmatex">\(\beta&lt;\alpha\)</span>.</li>
+<li>Если <span class="arithmatex">\(n_2&lt;n_1\)</span> и луч выходит во вторую среду, то <span class="arithmatex">\(\beta&gt;\alpha\)</span> при наклонном падении.</li>
+<li>При падении вдоль нормали <span class="arithmatex">\(\alpha=\beta=0^\circ\)</span>. Скорость может измениться, хотя направление остаётся прежним.</li>
+</ul>
+<h2 id="почему-становится-видна-монета">Почему становится видна монета</h2>
+<p>В пустой чашке край перекрывает прямой путь света от монеты к глазу. После добавления воды часть лучей от монеты достигает поверхности и при выходе в воздух отклоняется от нормали. Некоторые из них проходят над краем чашки и попадают в глаз. Если продолжить узкий пучок этих лучей обратно по прямой, продолжения сойдутся примерно в одном месте выше монеты. Там наблюдатель и видит её мнимое изображение.</p>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Проверьте направление света на рисунке</p><p>В опыте с монетой луч идёт <strong>от монеты к глазу</strong>, поэтому первая среда — вода, вторая — воздух. Если тот же путь проходить в обратном направлении, нужно поменять местами показатели и углы в законе преломления. Это свойство называют обратимостью хода лучей.</p>
+</aside>
+<h2 id="предельный-угол-и-полное-внутреннее-отражение">Предельный угол и полное внутреннее отражение</h2>
+<p>Пусть свет идёт из среды с большим показателем преломления в среду с меньшим. При увеличении угла падения растёт и угол преломления. При некотором угле падения <span class="arithmatex">\(\alpha_{\text{пр}}\)</span> преломлённый луч становится касательным к границе: <span class="arithmatex">\(\beta=90^\circ\)</span>. Этот угол падения называют <strong>предельным углом полного внутреннего отражения</strong>.</p>
+<aside class="callout" data-callout="important">
+<p class="callout-title">Два условия полного внутреннего отражения</p><p>Первое условие: <span class="arithmatex">\(n_1&gt;n_2\)</span>. Второе условие: <span class="arithmatex">\(\alpha&gt;\alpha_{\text{пр}}\)</span>. При предельном угле <span class="arithmatex">\(\sin\beta=1\)</span>, поэтому</p>
+<div class="arithmatex">\[\sin\alpha_{\text{пр}}=\frac{n_2}{n_1}.\]</div>
+<p>При большем угле падения закон преломления потребовал бы <span class="arithmatex">\(\sin\beta&gt;1\)</span>. Такого угла нет, поэтому преломлённый луч во вторую среду не выходит. Свет отражается обратно в первую среду.</p>
+</aside>
+<p><img alt="Три случая для луча из воды в воздух. При 30° луч выходит в воздух, при предельном угле около 48,6° идёт вдоль границы, при 60° отражается обратно в воду." src="../../assets/media/topics/physics-11-2h/assets/028-critical-angle-cases.svg"></p>
+<p>Для схемы взяты <span class="arithmatex">\(n_{\text{воды}}=4/3\)</span> и <span class="arithmatex">\(n_{\text{воздуха}}=1\)</span>. При <span class="arithmatex">\(30^\circ\)</span> показаны преломлённый луч и отражённый луч. Значение <span class="arithmatex">\(48{,}6^\circ\)</span> — округлённый предельный угол, при котором луч идёт вдоль границы. При <span class="arithmatex">\(60^\circ\)</span> луч полностью отражается в воду. Угол отражения равен углу падения.</p>
+<h2 id="как-работает-оптоволокно">Как работает оптоволокно</h2>
+<p>В опыте со струёй воды луч может идти вдоль струи, даже если она изгибается. Когда он падает на границу воды с воздухом под углом больше предельного, происходит полное внутреннее отражение. Луч остаётся внутри воды и может встретить границу снова.</p>
+<p>В оптоволокне прозрачную сердцевину окружает оболочка с меньшим показателем преломления. Лучи, введённые под подходящими углами, последовательно отражаются на границе сердцевины и оболочки. Так свет проходит вдоль волокна. При слишком резком изгибе часть света может выйти из сердцевины, потому что угол падения на границу изменится.</p>
+<h2 id="разобранные-примеры">Разобранные примеры</h2>
+<h3 id="луч-переходит-из-воздуха-в-воду">Луч переходит из воздуха в воду</h3>
+<aside class="callout" data-callout="example">
+<p class="callout-title">Найдём угол преломления</p><p>Луч падает под углом <span class="arithmatex">\(45^\circ\)</span>. Для воздуха примем <span class="arithmatex">\(n_1\approx1\)</span>, для воды <span class="arithmatex">\(n_2\approx1{,}33\)</span>.</p>
+<div class="arithmatex">\[\sin\beta=\frac{\sin45^\circ}{1{,}33}\approx0{,}532.\]</div>
+<p>Калькулятор в режиме градусов даёт <span class="arithmatex">\(\beta\approx32^\circ\)</span>. Вода имеет больший показатель преломления, поэтому угол с нормалью уменьшился.</p>
+</aside>
+<h3 id="луч-идёт-из-стекла-в-воздух">Луч идёт из стекла в воздух</h3>
+<aside class="callout" data-callout="example">
+<p class="callout-title">Определим, выйдет ли луч из стекла</p><p>Для стекла возьмём <span class="arithmatex">\(n_1=1{,}50\)</span>, для воздуха <span class="arithmatex">\(n_2\approx1\)</span>. Угол падения равен <span class="arithmatex">\(50^\circ\)</span>. Сначала найдём <span class="arithmatex">\(\sin\alpha_{\text{пр}}=1/1{,}50\approx0{,}667\)</span>. Отсюда <span class="arithmatex">\(\alpha_{\text{пр}}\approx41{,}8^\circ\)</span>.</p>
+<p>Показатель первой среды больше, а <span class="arithmatex">\(50^\circ&gt;41{,}8^\circ\)</span>. Происходит полное внутреннее отражение. Луч остаётся в стекле и отражается под углом <span class="arithmatex">\(50^\circ\)</span> к нормали.</p>
+</aside>
+<h2 id="самопроверка-и-задачи">Самопроверка и задачи</h2>
+<aside class="callout" data-callout="question">
+<p class="callout-title">Объясните ход луча</p><ul>
+<li>Луч образует с поверхностью воды угол <span class="arithmatex">\(25^\circ\)</span>. Какой угол нужно подставить в закон преломления?</li>
+<li>Луч идёт из воды в воздух. Что изменится при переходе от малого угла падения к предельному и затем к углу больше предельного?</li>
+<li>Зачем оболочке оптоволокна меньший показатель преломления, чем у сердцевины? Объясните по ходу одного луча.</li>
+</ul>
+</aside>
+<p>В расчётах примите показатель преломления воздуха равным <span class="arithmatex">\(1\)</span>, используйте калькулятор в режиме градусов и округляйте углы до десятых.</p>
+<ol>
+<li>Луч идёт из воздуха в стекло с показателем преломления <span class="arithmatex">\(1{,}50\)</span> под углом <span class="arithmatex">\(60^\circ\)</span> к нормали. Найдите угол преломления и покажите оба угла на схеме.</li>
+<li>Для луча из воды в воздух угол падения равен <span class="arithmatex">\(35^\circ\)</span>. Возьмите <span class="arithmatex">\(n_{\text{воды}}=1{,}33\)</span>. Найдите угол преломления и поясните, почему он больше угла падения.</li>
+<li>Для прозрачной жидкости измерили предельный угол на границе с воздухом. Он равен <span class="arithmatex">\(40^\circ\)</span>. Определите показатель преломления жидкости.</li>
+<li>Показатель преломления сердцевины волокна равен <span class="arithmatex">\(1{,}48\)</span>, оболочки — <span class="arithmatex">\(1{,}46\)</span>. Найдите предельный угол. Определите, при каком из углов падения, <span class="arithmatex">\(78^\circ\)</span> или <span class="arithmatex">\(83^\circ\)</span>, луч полностью отразится на границе.</li>
+<li>Луч идёт из воды в воздух и падает под углом <span class="arithmatex">\(45^\circ\)</span>. Затем воздух над водой заменяют прозрачной жидкостью с показателем преломления <span class="arithmatex">\(1{,}20\)</span>. Сравните углы преломления в обоих случаях. Возьмите <span class="arithmatex">\(n_{\text{воды}}=1{,}33\)</span>.</li>
+</ol>
+<p>Опыты с монетой и струёй воды и вопросы для самопроверки адаптированы из разделов «Преломление света» и «Полное внутреннее отражение» подборки «Физика в опытах и экспериментах».</p></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../../spo/index.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

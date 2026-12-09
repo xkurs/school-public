@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="248" viewBox="0 0 420 248" role="img" aria-labelledby="title desc">
+  <title id="title">Преломление и отражение на границе воды и воздуха</title>
+  <desc id="desc">В первой панели при 30° луч выходит из воды и частично отражается. Во второй панели при 48,6° предельный преломлённый луч касается границы. В третьей панели при 60° луч остаётся в воде и полностью отражается.</desc>
+  <defs>
+    <marker id="incident" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#9a3d09"/>
+    </marker>
+    <marker id="refracted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#194e91"/>
+    </marker>
+    <marker id="reflected" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#076751"/>
+    </marker>
+  </defs>
+  <rect width="420" height="248" rx="14" fill="#f5f9fc"/>
+  <path d="M0 104H420V198H0Z" fill="#dcf1fa"/>
+  <path d="M0 104H420" stroke="#285772" stroke-width="2"/>
+  <path d="M140 41V194M280 41V194" stroke="#b5c6d2" stroke-width="1.2"/>
+  <path d="M70 45V179M210 45V179M350 45V179" stroke="#6d8290" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g fill="none" stroke="#9a3d09" stroke-width="3.5" marker-mid="url(#incident)">
+    <path d="M39 157.7L54 131.7L70 104"/>
+    <path d="M162 146.3L187 124.3L210 104"/>
+    <path d="M294 136.3L322 120.2L350 104"/>
+  </g>
+  <g fill="none" stroke="#194e91" stroke-width="3.5" marker-end="url(#refracted)">
+    <path d="M70 104L110 59.3"/>
+    <path d="M210 104H267"/>
+  </g>
+  <g fill="none" stroke="#076751" stroke-width="3.5" marker-end="url(#reflected)">
+    <path d="M70 104L98 152.5"/>
+    <path d="M210 104L255 143.7"/>
+    <path d="M350 104L406 136.3"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="21" fill="#17324a">
+    <text x="15" y="30">Воздух</text>
+    <text x="15" y="189">Вода</text>
+    <g text-anchor="middle" font-weight="bold">
+      <text x="70" y="229">α = 30°</text>
+      <text x="210" y="229">α ≈ 48,6°</text>
+      <text x="350" y="229">α = 60°</text>
+    </g>
+  </g>
+</svg>
