@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Самостоятельное изменение правила отбора объектов — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/spo/048-kotlin-route-selection-rule.html">
+  <link rel="icon" href="../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/offline.js"></script>
+  <script defer src="../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="самостоятельное-изменение-правила-отбора-объектов">Самостоятельное изменение правила отбора объектов</h1>
+<p>В <a href="046-kotlin-route-report.html">планировщике экскурсии</a> задавался верхний предел времени посещения объекта. Теперь пользователь хочет выбирать объекты <strong>от заданного минимума до заданного максимума</strong>. Найдите в программе функцию, которая решает, попадёт ли объект в маршрут, измените её и проверьте результат.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><p><a href="048-kotlin-route-selection-rule.html#%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D0%B5-%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%83%D1%8E-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83">Запустите исходную программу</a>
+<a href="048-kotlin-route-selection-rule.html#%D0%B7%D0%B0%D0%B4%D0%B0%D0%B9%D1%82%D0%B5-%D0%BD%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%BE">Задайте новое правило</a>
+<a href="048-kotlin-route-selection-rule.html#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83">Измените программу</a>
+<a href="048-kotlin-route-selection-rule.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82-%D0%B8-%D0%BE%D0%B1%D1%8A%D1%8F%D1%81%D0%BD%D0%B8%D1%82%D0%B5-%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5">Проверьте результат и объясните изменение</a></p>
+</nav>
+<h2 id="запустите-исходную-программу">Запустите исходную программу</h2>
+<p>Поместите пример в отдельный <code>Main.kt</code> проекта Kotlin/JVM и запустите <code>main</code>. Ввод уже задан в коде.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ExcursionSite</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">sampleSites</span><span class="p">():</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Школьный двор&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">),</span>
+<span class="w">    </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Музей&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">),</span>
+<span class="w">    </span><span class="n">ExcursionSite</span><span class="p">(</span><span class="s">&quot;Парк&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">runScenario</span><span class="p">(</span><span class="n">sampleSites</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;10&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">runScenario</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">rawLimit</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parseLimit</span><span class="p">(</span><span class="n">rawLimit</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">limit</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Введите положительное целое число минут.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selectSites</span><span class="p">(</span><span class="n">sites</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">totalMinutes</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">formatReport</span><span class="p">(</span><span class="n">limit</span><span class="p">,</span><span class="w"> </span><span class="n">selected</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">))</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">parseLimit</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">):</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">raw</span><span class="o">?.</span><span class="na">trim</span><span class="p">()</span><span class="o">?.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">minutes</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">selectSites</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">sites</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">totalMinutes</span><span class="p">(</span><span class="n">sites</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">sites</span><span class="p">.</span><span class="na">sumOf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="p">.</span><span class="na">toLong</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">formatReport</span><span class="p">(</span><span class="n">limit</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">selected</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ExcursionSite</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">buildString</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">&quot;Предел на один объект: </span><span class="si">$</span><span class="n">limit</span><span class="s"> мин.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">selected</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">append</span><span class="p">(</span><span class="s">&quot;Подходящих объектов экскурсии нет.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">site</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">selected</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">appendLine</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">site</span><span class="p">.</span><span class="na">minutes</span><span class="si">}</span><span class="s"> мин.&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">append</span><span class="p">(</span><span class="s">&quot;Всего: </span><span class="si">$</span><span class="n">total</span><span class="s"> мин.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre></div>
+<p>С пределом <code>10</code> в отчёт попадают школьный двор и парк. Сумма — 15 минут: предел применяется ко времени <strong>одного объекта</strong>, а сумма считается по отобранному списку.</p>
+<h2 id="задайте-новое-правило">Задайте новое правило</h2>
+<p>Объект подходит, если его время лежит между минимумом и максимумом <strong>включительно</strong>. Обе границы должны быть положительными целыми числами. Допустимы одинаковые границы.</p>
+<aside class="callout" data-callout="example">
+<p class="callout-title">Как читать диапазон Kotlin</p><p>В диапазоне <code>2..4</code> находятся числа 2, 3 и 4. Выражение <code>4 in 2..4</code> даёт <code>true</code>, а <code>5 in 2..4</code> даёт <code>false</code>. Так можно проверить принадлежность числа диапазону внутри лямбды.</p>
+<p>[!important] Ошибка ввода и пустой результат</p>
+<p>Если одна граница неверна или минимум больше максимума, выведите сообщение об ошибке ввода и завершите сценарий. Если границы допустимы, но подходящих объектов нет, выведите заголовок диапазона и сообщение о пустом результате.</p>
+</aside>
+<h2 id="измените-программу">Измените программу</h2>
+<ol>
+<li>В <code>main</code> передайте в <code>runScenario</code> две строки, например <code>"5"</code> и <code>"10"</code>. Добавьте в сигнатуру <code>runScenario</code> параметры для обеих границ.</li>
+<li>Примените <code>parseLimit</code> отдельно к каждой строке. Проверьте обе границы и порядок чисел. После проверки создайте диапазон типа <code>IntRange</code>.</li>
+<li>Передайте диапазон в <code>selectSites</code> вместо одного предела. Измените условие внутри <code>filter</code>, сохраняя исходный порядок объектов.</li>
+<li>Передайте тот же диапазон в <code>formatReport</code>. В заголовке укажите обе границы. Сумму по-прежнему считайте по результату отбора.</li>
+<li>Выполните проверки ниже. В каждом запуске меняйте две строки в <code>main</code> либо вызовите <code>runScenario</code> несколько раз с разными входными данными.</li>
+</ol>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Где искать место правки</p><p>Если программа принимает перевёрнутые границы, проверьте <code>runScenario</code> до создания диапазона. Если отчёт печатает старый заголовок с одним пределом, проверьте аргументы и первую строку <code>formatReport</code>.</p>
+</aside>
+<h2 id="проверьте-результат-и-объясните-изменение">Проверьте результат и объясните изменение</h2>
+<table>
+<thead>
+<tr>
+<th>Ввод минимума и максимума</th>
+<th>Ожидаемый результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"5"</code>, <code>"10"</code></td>
+<td>Включены обе границы: школьный двор и парк, всего 15 минут.</td>
+</tr>
+<tr>
+<td><code>"10"</code>, <code>"10"</code></td>
+<td>Остаётся парк, всего 10 минут.</td>
+</tr>
+<tr>
+<td><code>"6"</code>, <code>"9"</code></td>
+<td>Диапазон допустим, список пуст.</td>
+</tr>
+<tr>
+<td><code>"12"</code>, <code>"5"</code></td>
+<td>Сообщение о неверном порядке границ.</td>
+</tr>
+<tr>
+<td><code>"пять"</code>, <code>"10"</code></td>
+<td>Сообщение о неверном вводе.</td>
+</tr>
+</tbody>
+</table>
+<p>На показе запустите случай, где видны обе границы, и один случай с ошибкой ввода. Покажите условие отбора и объясните, как программа различает ошибку ввода и пустой результат. Сохраните свою версию для <a href="049-kotlin-peer-review-and-debugging.html">самостоятельной отладки на второй паре</a>.</p></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../index.html">Старт</a>
+        <a href="index.html">СПО</a>
+        <a href="../topics/index.html">Школа</a>
+        <a href="../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
