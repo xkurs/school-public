@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="230" viewBox="0 0 376 230" role="img" aria-labelledby="title desc">
+  <title id="title">Шприц с датчиком давления</title>
+  <desc id="desc">Поршень запирает воздух в шприце. Голубая область в цилиндре соответствует объёму по шкале. Оранжевая область отмечает входную полость датчика, соединение и наконечник, которые добавляют объём вне шкалы.</desc>
+  <rect width="376" height="230" rx="12" fill="#f3f7fb"/>
+  <path d="M113 80H239V140H113Z" fill="#a9d9f3"/>
+  <path d="M24 99V121M24 110H104M66 74V146M113 80H239V140H113" fill="none" stroke="#243e56" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="104" y="78" width="9" height="64" rx="2" fill="#526b80" stroke="#243e56" stroke-width="2"/>
+  <path d="M140 80V92M160 80V98M180 80V92M200 80V98M220 80V92" stroke="#243e56" stroke-width="2"/>
+  <path d="M239 98H248L257 105H299V115H257L248 122H239Z" fill="#ffd69a" stroke="#243e56" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="284" y="79" width="66" height="62" rx="7" fill="#dce5ec" stroke="#243e56" stroke-width="2"/>
+  <path d="M284 105H300V115H284" fill="#ffd69a" stroke="#243e56" stroke-width="2"/>
+  <rect x="312" y="94" width="26" height="30" rx="3" fill="#fff" stroke="#526b80" stroke-width="2"/>
+  <path d="M318 117L322 112L326 114L332 103" fill="none" stroke="#243e56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M67 42L103 70M180 42V73M317 42V72" fill="none" stroke="#526b80" stroke-width="1.5" stroke-linecap="round"/>
+  <g fill="#243e56" font-family="Arial, sans-serif" font-size="19">
+    <text x="57" y="32" text-anchor="middle">Поршень</text>
+    <text x="180" y="32" text-anchor="middle">Шприц</text>
+    <text x="317" y="32" text-anchor="middle">Датчик</text>
+    <rect x="46" y="165" width="23" height="16" rx="3" fill="#a9d9f3" stroke="#243e56" stroke-width="1.5"/>
+    <text x="80" y="179">Объём по шкале</text>
+    <rect x="46" y="195" width="23" height="16" rx="3" fill="#ffd69a" stroke="#243e56" stroke-width="1.5"/>
+    <text x="80" y="209">Дополнительный объём</text>
+  </g>
+</svg>
