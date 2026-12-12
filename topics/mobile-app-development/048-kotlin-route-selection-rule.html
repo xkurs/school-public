@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Фотогалерея в Kotlin — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/048-kotlin-route-selection-rule.html">
+  <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/offline.js"></script>
+  <script defer src="../../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="фотогалерея-в-kotlin">Фотогалерея в Kotlin</h1>
+<p>Заготовка фотогалереи на Kotlin/JVM открывает окно и показывает первый снимок с подписью. На учебном примере разберём, откуда программа берёт изображение и где меняются данные. На второй паре к этому же окну добавится переключение снимков.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><ul>
+<li><a href="048-kotlin-route-selection-rule.html#%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D1%8B%D0%B5-%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F">Учебные изображения</a></li>
+<li><a href="048-kotlin-route-selection-rule.html#%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D0%B5-%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BE%D0%BA%D0%BD%D0%BE">Запустите готовое окно</a></li>
+<li><a href="048-kotlin-route-selection-rule.html#%D0%BA%D0%B0%D0%BA-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B0-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0">Как устроена программа</a></li>
+<li><a href="048-kotlin-route-selection-rule.html#%D0%B3%D0%B4%D0%B5-%D0%BC%D0%B5%D0%BD%D1%8F%D1%8E%D1%82%D1%81%D1%8F-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B5%D0%B8">Где меняются данные галереи</a></li>
+</ul>
+</nav>
+<h2 id="учебные-изображения">Учебные изображения</h2>
+<p>Для запуска примера сохраните учебные PNG в <strong>корень проекта</strong> Kotlin/JVM, рядом с папкой <code>src</code>. В коде используются имена <code>048-00-river-day.png</code> и <code>048-00-river-evening.png</code>.</p>
+<p><img alt="Один и тот же вид реки днём" src="assets/048-00-river-day.png"></p>
+<p><img alt="Тот же вид реки вечером" src="assets/048-00-river-evening.png"></p>
+<h2 id="запустите-готовое-окно">Запустите готовое окно</h2>
+<p>В OpenIDE откройте проект Kotlin/JVM и вставьте пример в <code>Main.kt</code>. Если в файле есть строка <code>package</code>, оставьте её выше импортов. Запустите <code>main</code> зелёной стрелкой рядом с функцией. Программа открывает окно на рабочем столе с помощью Swing из JDK.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">java.awt.BorderLayout</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.awt.Dimension</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.awt.Image</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.io.File</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.io.IOException</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.imageio.ImageIO</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.JButton</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.JFrame</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.ImageIcon</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.JLabel</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.SwingConstants</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.SwingUtilities</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Photo</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">file</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">caption</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SwingUtilities</span><span class="p">.</span><span class="na">invokeLater</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">photos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Photo</span><span class="p">(</span><span class="s">&quot;048-00-river-day.png&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Река днём&quot;</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Photo</span><span class="p">(</span><span class="s">&quot;048-00-river-evening.png&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Река вечером&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">photoWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">520</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">photoHeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">300</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">picture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLabel</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">SwingConstants</span><span class="p">.</span><span class="na">CENTER</span><span class="p">)</span>
+<span class="w">    </span><span class="n">picture</span><span class="p">.</span><span class="na">preferredSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dimension</span><span class="p">(</span><span class="n">photoWidth</span><span class="p">,</span><span class="w"> </span><span class="n">photoHeight</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">caption</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLabel</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">SwingConstants</span><span class="p">.</span><span class="na">CENTER</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JButton</span><span class="p">(</span><span class="s">&quot;Следующее фото&quot;</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">showPhoto</span><span class="p">(</span><span class="n">photo</span><span class="p">:</span><span class="w"> </span><span class="n">Photo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="n">photo</span><span class="p">.</span><span class="na">file</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ImageIO</span><span class="p">.</span><span class="na">read</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kc">null</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">picture</span><span class="p">.</span><span class="na">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">image</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kc">null</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">minOf</span><span class="p">(</span>
+<span class="w">                </span><span class="n">photoWidth</span><span class="p">.</span><span class="na">toDouble</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">image</span><span class="p">.</span><span class="na">width</span><span class="p">,</span>
+<span class="w">                </span><span class="n">photoHeight</span><span class="p">.</span><span class="na">toDouble</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">image</span><span class="p">.</span><span class="na">height</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">image</span><span class="p">.</span><span class="na">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">scale</span><span class="p">).</span><span class="na">toInt</span><span class="p">().</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">image</span><span class="p">.</span><span class="na">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">scale</span><span class="p">).</span><span class="na">toInt</span><span class="p">().</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
+<span class="w">            </span><span class="n">ImageIcon</span><span class="p">(</span><span class="n">image</span><span class="p">.</span><span class="na">getScaledInstance</span><span class="p">(</span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="p">,</span><span class="w"> </span><span class="n">Image</span><span class="p">.</span><span class="na">SCALE_SMOOTH</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">picture</span><span class="p">.</span><span class="na">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">image</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="s">&quot;Проверьте файл: </span><span class="si">${</span><span class="n">file</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">&quot;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">image</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Не удалось открыть: </span><span class="si">${</span><span class="n">file</span><span class="p">.</span><span class="na">absolutePath</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">caption</span><span class="p">.</span><span class="na">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">photo</span><span class="p">.</span><span class="na">caption</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">showPhoto</span><span class="p">(</span><span class="n">photos</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">window</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JFrame</span><span class="p">(</span><span class="s">&quot;Мои фотографии&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">defaultCloseOperation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JFrame</span><span class="p">.</span><span class="na">EXIT_ON_CLOSE</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">caption</span><span class="p">,</span><span class="w"> </span><span class="n">BorderLayout</span><span class="p">.</span><span class="na">NORTH</span><span class="p">)</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">picture</span><span class="p">,</span><span class="w"> </span><span class="n">BorderLayout</span><span class="p">.</span><span class="na">CENTER</span><span class="p">)</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">next</span><span class="p">,</span><span class="w"> </span><span class="n">BorderLayout</span><span class="p">.</span><span class="na">SOUTH</span><span class="p">)</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">pack</span><span class="p">()</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">setLocationRelativeTo</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">isVisible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="как-устроена-программа">Как устроена программа</h2>
+<h3 id="данные-галереи">Данные галереи</h3>
+<p><code>data class Photo(val file: String, val caption: String)</code> описывает одну запись. Поле <code>file</code> хранит имя файла, а <code>caption</code> — текст, который читатель увидит в окне. В самом объекте <code>Photo</code> картинки ещё нет. <code>listOf(...)</code> собирает такие записи в список <code>photos</code> в порядке будущего показа.</p>
+<p>Первый элемент списка имеет индекс <code>0</code>. В строке <code>showPhoto(photos[0])</code> внутреннее выражение <code>photos[0]</code> берёт запись о первом снимке, а вызов <code>showPhoto(...)</code> передаёт эту запись функции показа.</p>
+<h3 id="окно-и-его-элементы">Окно и его элементы</h3>
+<p><code>JFrame</code> создаёт окно. В строках <code>window.add(...)</code> видно, куда ставятся его элементы. <code>caption</code> находится сверху (<code>NORTH</code>), <code>picture</code> в центре (<code>CENTER</code>), а кнопка <code>next</code> внизу (<code>SOUTH</code>). Метки <code>caption</code> и <code>picture</code> созданы классом <code>JLabel</code>. <code>caption.text</code> хранит подпись, а <code>picture.icon</code> — картинку. Если файл не прочитается, то в <code>picture.text</code> появится подсказка.</p>
+<p><code>window.pack()</code> подбирает размеры окна по содержимому, а <code>window.isVisible = true</code> показывает его. Блок <code>SwingUtilities.invokeLater { ... }</code> передаёт создание окна Swing, чтобы элементы интерфейса создавались и обновлялись в одном потоке.</p>
+<h3 id="от-имени-файла-до-картинки">От имени файла до картинки</h3>
+<ol>
+<li><code>File(photo.file)</code> указывает, какой файл открыть, а <code>ImageIO.read(file)</code> читает изображение из этого файла.</li>
+<li><code>minOf(...)</code> выбирает меньший из двух коэффициентов масштабирования. Один вычислен по ширине, другой — по высоте. Один и тот же коэффициент применяется к обеим сторонам, поэтому снимок помещается в область <code>520 × 300</code> пикселей и сохраняет пропорции.</li>
+<li><code>picture.icon</code> получает изображение, а <code>caption.text</code> — подпись из той же записи <code>Photo</code>. Например, у первой записи имя файла ведёт к дневному виду реки, а текст «Река днём» берётся из второго аргумента <code>Photo(...)</code>.</li>
+</ol>
+<p>На старте <code>showPhoto</code> вызывается один раз. Кнопка уже видна, а обработчик нажатия появится на второй паре.</p>
+<h2 id="где-меняются-данные-галереи">Где меняются данные галереи</h2>
+<table>
+<thead>
+<tr>
+<th>Что видно в окне</th>
+<th>Где это задано</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Название окна</td>
+<td>Строка в <code>JFrame("Мои фотографии")</code> в конце программы.</td>
+</tr>
+<tr>
+<td>Изображение и подпись к нему</td>
+<td>Одна запись <code>Photo("имя_файла.png", "Подпись")</code> в списке <code>photos</code>. Имя включает расширение файла.</td>
+</tr>
+<tr>
+<td>Порядок показа</td>
+<td>Порядок записей <code>Photo(...)</code> внутри <code>listOf(...)</code>. Соседние записи разделяются запятыми.</td>
+</tr>
+</tbody>
+</table>
+<p>Например, запись <code>Photo("library.jpg", "Библиотека колледжа")</code> связывает файл <code>library.jpg</code> с подписью «Библиотека колледжа». Функция <code>showPhoto</code> одинаково работает с PNG и JPEG.</p>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Если окно просит проверить файл</p><p>Сверьте имя и расширение со строкой <code>Photo(...)</code>. В консоли указан полный путь, по которому программа ищет файл. Поместите фотографию в эту папку или укажите её путь в коде.</p>
+</aside>
+<p>На <a href="049-kotlin-peer-review-and-debugging.html">второй паре</a> продолжим работу в этом проекте и зададим действие кнопки.</p></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../spo.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

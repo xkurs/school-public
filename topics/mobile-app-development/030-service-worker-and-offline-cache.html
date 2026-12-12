@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Service worker, кеширование, автономный режим и обновление приложения — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/030-service-worker-and-offline-cache.html">
+  <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/offline.js"></script>
+  <script defer src="../../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="service-worker-кеширование-автономный-режим-и-обновление-приложения">Service worker, кеширование, автономный режим и обновление приложения</h1>
+<p><strong>Сегодня вы сделаете свой сайт доступным без интернета.</strong> Откроете проект на GitHub Pages, добавите файл <code>sw.js</code> и опубликуете версию 1. Затем в браузере включите режим <strong>Offline</strong>, заново откроете каталог и проверите, что поиск и форма работают.</p>
+<h2 id="1-откройте-свой-сайт-на-github-pages">1. Откройте свой сайт на GitHub Pages</h2>
+<ol>
+<li>Запустите <strong>GitHub Desktop</strong>. Под <strong>Current repository</strong> выберите свой <code>VariantNN-web</code>. Если папки нет в списке, нажмите <strong>File → Add local repository → Choose</strong>, укажите свою существующую папку проекта и нажмите <strong>Add repository</strong>. Во вкладке <strong>History</strong> проверьте, что видите свои коммиты.</li>
+<li>В верхнем меню нажмите <strong>Repository → View on GitHub</strong>. В браузере откроется репозиторий. На вкладке <strong>Code</strong> найдите свои <code>index.html</code>, <code>catalog.html</code> и <code>form.html</code>.</li>
+<li>В репозитории нажмите <strong>Settings → Pages</strong>. Если размещение ещё не настроено, в разделе <strong>Build and deployment</strong> выберите <strong>Source → Deploy from a branch</strong>. В поле <strong>Branch</strong> выберите ветку, в которой лежит <code>index.html</code> (обычно <code>main</code>), рядом выберите <strong>/ (root)</strong> и нажмите <strong>Save</strong>.</li>
+<li>Откройте вкладку <strong>Actions</strong>. Когда запуск <strong>pages build and deployment</strong> получит зелёную галочку, вернитесь в <strong>Settings → Pages</strong> и нажмите <strong>Visit site</strong>. Сохраните этот HTTPS-адрес: по нему вы будете проверять приложение. На открывшемся сайте перейдите с главной в каталог и форму.</li>
+</ol>
+<p>Если на втором шаге сверху показана кнопка <strong>Publish repository</strong>, завершите первую отправку по <a href="029-https-manifest-and-installation.html">статье 29</a>, затем вернитесь сюда. Там же описано, что делать, если Pages недоступна для вашего репозитория.</p>
+<p><strong>Что должно получиться.</strong> В GitHub открывается история проекта, а по кнопке <strong>Visit site</strong> открывается ваше приложение с каталогом и формой.</p>
+<h2 id="2-поставьте-на-главной-отметку-учебная-версия-1">2. Поставьте на главной отметку «Учебная версия 1»</h2>
+<ol>
+<li>В редакторе откройте <code>index.html</code> в своей папке проекта. Найдите закрывающий тег первого заголовка <code>&lt;/h1&gt;</code>.</li>
+<li>Вставьте эту строку сразу после <code>&lt;/h1&gt;</code> и сохраните файл (<code>Ctrl + S</code>).</li>
+</ol>
+<div class="code-block"><div class="code-block-header"><span class="code-language">HTML</span></div><pre><code class="language-html"><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Учебная версия 1<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Эту надпись легко найти после публикации. На следующей паре вы замените её на «Учебная версия 2» и увидите, когда браузер переключится на обновление.</p>
+<h2 id="3-создайте-файл-swjs-и-укажите-что-сохранить">3. Создайте файл <code>sw.js</code> и укажите, что сохранить</h2>
+<p>В редакторе создайте рядом с <code>index.html</code> файл <strong><code>sw.js</code></strong> и вставьте код целиком. Этот файл называется <em>service worker</em>. Он заранее сохраняет перечисленные страницы, стили, скрипты и картинки. Когда сети нет, браузер получает сохранённые файлы.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="kd">const</span><span class="w"> </span><span class="nx">VERSION</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;v1&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">SCOPE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">self</span><span class="p">.</span><span class="nx">registration</span><span class="p">.</span><span class="nx">scope</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">CACHE_PREFIX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`variantnn-web:</span><span class="si">${</span><span class="nx">SCOPE</span><span class="si">}</span><span class="sb">:`</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">CACHE_NAME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">CACHE_PREFIX</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">VERSION</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">FILES</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">&quot;./index.html&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">&quot;./catalog.html&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">&quot;./form.html&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">&quot;./style.css&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">// Здесь допишите файлы своего приложения.</span>
+<span class="p">];</span>
+
+<span class="nx">self</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;install&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">requests</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">FILES</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">path</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">    </span><span class="ow">new</span><span class="w"> </span><span class="nx">Request</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">URL</span><span class="p">(</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">SCOPE</span><span class="p">),</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">cache</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;reload&quot;</span><span class="w"> </span><span class="p">})</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="w">  </span><span class="nx">event</span><span class="p">.</span><span class="nx">waitUntil</span><span class="p">(</span>
+<span class="w">    </span><span class="nx">caches</span><span class="p">.</span><span class="nx">open</span><span class="p">(</span><span class="nx">CACHE_NAME</span><span class="p">).</span><span class="nx">then</span><span class="p">((</span><span class="nx">cache</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">cache</span><span class="p">.</span><span class="nx">addAll</span><span class="p">(</span><span class="nx">requests</span><span class="p">))</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="nx">self</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;activate&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">event</span><span class="p">.</span><span class="nx">waitUntil</span><span class="p">(</span>
+<span class="w">    </span><span class="nx">caches</span><span class="p">.</span><span class="nx">keys</span><span class="p">().</span><span class="nx">then</span><span class="p">((</span><span class="nx">names</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">oldVersions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">names</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">        </span><span class="nx">name</span><span class="p">.</span><span class="nx">startsWith</span><span class="p">(</span><span class="nx">CACHE_PREFIX</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">CACHE_NAME</span>
+<span class="w">      </span><span class="p">);</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span><span class="nx">oldVersions</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">caches</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="nx">name</span><span class="p">)));</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="nx">self</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;fetch&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">request</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">request</span><span class="p">.</span><span class="nx">method</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">&quot;GET&quot;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="nx">request</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">startsWith</span><span class="p">(</span><span class="nx">SCOPE</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">  </span><span class="nx">event</span><span class="p">.</span><span class="nx">respondWith</span><span class="p">(</span>
+<span class="w">    </span><span class="nx">caches</span><span class="p">.</span><span class="nx">open</span><span class="p">(</span><span class="nx">CACHE_NAME</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">cache</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">savedResponse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">cache</span><span class="p">.</span><span class="nx">match</span><span class="p">(</span><span class="nx">request</span><span class="p">);</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="nx">savedResponse</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">request</span><span class="p">);</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div>
+<ol>
+<li>В своей папке проверьте имя файла стилей. Если он называется иначе, замените <code>"./style.css",</code> на реальный путь.</li>
+<li>Откройте <code>index.html</code>, <code>catalog.html</code> и <code>form.html</code>. Найдите имена файлов в строках, которые подключают скрипты и стили. Например, если в подключении скрипта написано <code>src="form.js"</code>, добавьте <code>"./form.js",</code> в список <code>FILES</code> перед строкой <code>];</code>. Так же добавьте скрипты главной и каталога. В вашем проекте могут быть <code>catalog.js</code>, <code>catalog-page.js</code> и <code>script.js</code>.</li>
+<li>Добавьте изображения, которые реально показывает ваше приложение. Например, для файла <code>images/logo.png</code> добавьте строку <code>"./images/logo.png",</code>. Если каталог подставляет картинки из JavaScript, откройте каталог по адресу Pages, нажмите <strong>F12 → Network / Сеть</strong>, затем <code>Ctrl + R</code>. Нажмите <strong>Img</strong>, щёлкните по нужному запросу и посмотрите <strong>Headers → Request URL</strong>. Часть адреса после имени папки проекта подставьте после <code>./</code>. Так же проверьте картинки, которые загружаются из CSS.</li>
+<li>Если манифест и значки уже готовы, добавьте <code>"./manifest.webmanifest",</code> и точные пути PNG из поля <code>icons</code>. Сохраните <code>sw.js</code> сочетанием <code>Ctrl + S</code>.</li>
+</ol>
+<aside class="callout" data-callout="important">
+<p class="callout-title">Сверьте имена перед отправкой</p><p>В списке каждое имя пишется в кавычках и с запятой. GitHub Pages различает <code>Logo.png</code> и <code>logo.png</code>. Если в списке есть хотя бы один отсутствующий файл, кеш этой версии не заполнится. <code>"./",</code> сохранит сам адрес сайта из <strong>Visit site</strong>, а <code>"./index.html",</code> — отдельный адрес главной страницы.</p>
+</aside>
+<h2 id="4-добавьте-подключение-в-три-страницы">4. Добавьте подключение в три страницы</h2>
+<p>В редакторе откройте <code>index.html</code>, найдите внизу строку <code>&lt;/body&gt;</code> и вставьте <strong>перед ней</strong> этот блок. Повторите в <code>catalog.html</code> и <code>form.html</code>. Сохраните все три файла.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">HTML</span></div><pre><code class="language-html"><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="s2">&quot;serviceWorker&quot;</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">navigator</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">serviceWorker</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s2">&quot;./sw.js&quot;</span><span class="p">).</span><span class="k">catch</span><span class="p">((</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s2">&quot;Не удалось зарегистрировать service worker:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Когда вы откроете любую из этих страниц по адресу GitHub Pages, браузер получит команду запустить <code>sw.js</code> из папки вашего проекта.</p>
+<h2 id="5-отправьте-версию-1-и-проверьте-размещение">5. Отправьте версию 1 и проверьте размещение</h2>
+<ol>
+<li>В <strong>GitHub Desktop</strong> откройте <strong>Changes</strong>. Убедитесь, что галочки стоят у <code>index.html</code>, <code>catalog.html</code>, <code>form.html</code>, нового <code>sw.js</code> и новых ресурсов, если вы их добавляли.</li>
+<li>Слева внизу в поле <strong>Summary</strong> напишите <code>Добавлена автономная версия 1</code>. Нажмите синюю кнопку <strong>Commit to main</strong>. Если у вас другое имя рабочей ветки, оно будет в тексте кнопки. Сверху нажмите <strong>Push origin</strong>.</li>
+<li>Нажмите <strong>Repository → View on GitHub</strong>. На вкладке <strong>Code</strong> проверьте, что в ветке размещения видны надпись коммита <strong>Добавлена автономная версия 1</strong> и файл <code>sw.js</code>.</li>
+<li>Откройте <strong>Actions</strong> и найдите запуск для этого коммита. Дождитесь зелёной галочки. Вернитесь в <strong>Settings → Pages → Visit site</strong>. Если на главной видна надпись <strong>Учебная версия 1</strong>, вы открыли опубликованный результат. Добавьте к адресу сайта <code>sw.js</code> и проверьте, что открывается код со строкой <code>const VERSION = "v1";</code>.</li>
+</ol>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Как понять, где вы остановились</p><p><strong>Commit</strong> сохраняет изменения в истории на компьютере. <strong>Push origin</strong> отправляет их на GitHub. Зелёная галочка в <strong>Actions</strong> означает, что GitHub Pages закончил размещение. Если зелёной галочки ещё нет, сначала проверьте статус запуска.</p>
+</aside>
+<h2 id="6-выключите-сеть-в-браузере-и-проверьте-сайт">6. Выключите сеть в браузере и проверьте сайт</h2>
+<ol>
+<li>На своём сайте откройте <strong>F12 → Application / Приложение</strong>. Если вкладка скрыта, нажмите <strong>»</strong> справа в верхней строке инструментов. Слева выберите <strong>Service Workers</strong>, найдите <code>sw.js</code> и дождитесь состояния <strong>activated</strong>. Нажмите <code>Ctrl + R</code>.</li>
+<li>В разделе <strong>Service Workers</strong> оставьте <strong>Update on reload</strong> и <strong>Bypass for network</strong> выключенными. Слева раскройте <strong>Cache Storage</strong> и выберите кеш с окончанием <code>:v1</code>. В списке должны быть <code>catalog.html</code>, <code>form.html</code> и ваши файлы стилей и скриптов.</li>
+<li>Вернитесь в <strong>Service Workers</strong> и поставьте галочку <strong>Offline</strong>. Оставьте инструменты открытыми. Нажмите <code>Ctrl + R</code> и проверьте, что главная страница снова открылась с надписью <strong>Учебная версия 1</strong>.</li>
+<li>Перейдите в каталог по ссылке на сайте. Введите запрос, по которому вы знаете, что должно остаться в выдаче. Проверьте карточки, картинки и счётчик. Затем откройте форму, введите свои учебные значения, нажмите кнопку расчёта и проверьте сообщение.</li>
+<li>Позовите преподавателя к своему компьютеру и выполните показ по инструкции ниже.</li>
+</ol>
+<p>Если <code>sw.js</code> виден, но кеш пуст, откройте вкладку <strong>Console / Консоль</strong> и покажите преподавателю сообщение ошибки. Если каталог без сети открывается без оформления или без картинок, в <strong>Network / Сеть</strong> найдите имя не загрузившегося файла и сверьте его со списком <code>FILES</code>. Для исправления уже опубликованной рабочей версии измените и список, и номер в строке <code>const VERSION</code>, затем повторите отправку. На второй паре будете увеличивать последний рабочий номер.</p>
+<aside class="callout" data-callout="check">
+<p class="callout-title">Что показать преподавателю</p><p>Показывайте результат прямо на своём компьютере, во вкладке браузера <strong>с вашим приложением на GitHub Pages</strong>. Это HTTPS-адрес, который открылся по кнопке <strong>Visit site</strong> на шаге 5. Оставьте рядом открытыми инструменты разработчика (<strong>F12</strong>).</p>
+<ol>
+<li>На главной странице покажите надпись <strong>Учебная версия 1</strong>. В <strong>Application → Cache Storage</strong> откройте кеш <code>:v1</code> и покажите, что в нём есть <code>catalog.html</code> и <code>form.html</code>.</li>
+<li>Перейдите в <strong>Application → Service Workers</strong>. Убедитесь, что стоит галочка <strong>Offline</strong>, и нажмите <code>Ctrl + R</code> при преподавателе.</li>
+<li>В той же вкладке перейдите в каталог и выполните поиск или откройте форму и покажите расчёт. Затем снимите галочку <strong>Offline</strong>.</li>
+</ol>
+<p>Если сайт пока не открылся, покажите последний успешный шаг в GitHub Desktop или на GitHub и сообщение, на котором остановились.</p>
+</aside>
+<p>Без сети работают действия, которые скрипты выполняют на устройстве, например фильтр по готовому списку и расчёт формы. На <a href="031-pwa-install-offline-and-update-checks.html">следующей паре</a> вы проверите запуск с телефона и повторите публикацию, чтобы увидеть, как первая версия сменяется второй.</p></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../spo.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

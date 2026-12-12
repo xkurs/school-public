@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Функции, параметры, nullable-типы и проверка данных — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/038-kotlin-functions-and-nullable-types.html">
+  <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/offline.js"></script>
+  <script defer src="../../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="функции-параметры-nullable-типы-и-проверка-данных">Функции, параметры, nullable-типы и проверка данных</h1>
+<p>В <a href="037-kotlin-actions-and-boundary-tests.html">предыдущих задачах</a> исходные числа уже были записаны в коде как числа. Пользователь приложения вводит данные в текстовое поле, и сначала программа получает строку. На примере таймера разберём, как превратить строку в целое число, проверить допустимый диапазон и передать подготовленное значение в функцию расчёта.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><ul>
+<li><a href="038-kotlin-functions-and-nullable-types.html#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B0%D1%80%D0%B3%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B-%D0%B8-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8">Параметры, аргументы и результат функции</a></li>
+<li><a href="038-kotlin-functions-and-nullable-types.html#%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B0-%D1%86%D0%B5%D0%BB%D0%BE%D0%B5-%D1%87%D0%B8%D1%81%D0%BB%D0%BE-%D0%B8-null">Строка, целое число и null</a></li>
+<li><a href="038-kotlin-functions-and-nullable-types.html#%D0%BF%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85">Порядок проверки данных</a></li>
+<li><a href="038-kotlin-functions-and-nullable-types.html#%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80-%D1%81-%D1%82%D0%B0%D0%B9%D0%BC%D0%B5%D1%80%D0%BE%D0%BC">Демонстрационный пример с таймером</a></li>
+<li><a href="038-kotlin-functions-and-nullable-types.html#%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4-%D0%B8-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D1%81%D0%B5%D0%B1%D1%8F">Предскажите вывод и проверьте себя</a></li>
+<li><a href="038-kotlin-functions-and-nullable-types.html#%D0%BD%D0%B0%D0%BF%D0%B8%D1%88%D0%B8%D1%82%D0%B5-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8E-parseminutes">Напишите функцию parseMinutes</a></li>
+</ul>
+</nav>
+<h2 id="параметры-аргументы-и-результат-функции">Параметры, аргументы и результат функции</h2>
+<p>Функция <code>minutesToSeconds</code> получает целое число минут и возвращает целое число секунд.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">minutesToSeconds</span><span class="p">(</span><span class="n">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">minutes</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">60</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Запись</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fun minutesToSeconds</code></td>
+<td>Ключевое слово <code>fun</code> начинает объявление функции. <code>minutesToSeconds</code> — её имя.</td>
+</tr>
+<tr>
+<td><code>minutes: Int</code></td>
+<td>Параметр <code>minutes</code> получает целое число при каждом вызове.</td>
+</tr>
+<tr>
+<td><code>: Int</code> после <code>)</code></td>
+<td>Тип результата функции.</td>
+</tr>
+<tr>
+<td><code>return minutes * 60</code></td>
+<td>Завершает текущий вызов и передаёт вычисленное значение в место вызова.</td>
+</tr>
+</tbody>
+</table>
+<p>В строке <code>val seconds = minutesToSeconds(3)</code> число <code>3</code> — аргумент вызова. Функция получает его в параметре <code>minutes</code>, возвращает <code>180</code>, и это значение сохраняется в <code>seconds</code>. Чтобы показать результат на экране, нужно явно вызвать <code>println(seconds)</code>.</p>
+<h2 id="строка-целое-число-и-null">Строка, целое число и null</h2>
+<table>
+<thead>
+<tr>
+<th>Запись</th>
+<th>Что хранит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>val raw: String = "15"</code></td>
+<td>Текст из двух символов.</td>
+</tr>
+<tr>
+<td><code>val minutes: Int = 15</code></td>
+<td>Целое число, с которым можно выполнять арифметические действия.</td>
+</tr>
+<tr>
+<td><code>val parsed: Int? = raw.toIntOrNull()</code></td>
+<td>Целое число при успешном преобразовании или <code>null</code>, если получить <code>Int</code> из строки не удалось.</td>
+</tr>
+</tbody>
+</table>
+<p><code>Int?</code> — тип, допускающий <code>null</code>. В примере <code>null</code> обозначает отсутствие результата преобразования. Строка <code>"0"</code> преобразуется в число <code>0</code>. Пустая строка <code>""</code>, текст <code>"десять"</code> и дробная запись <code>"2.5"</code> дают <code>null</code>. Слишком большое целое, например <code>"2147483648"</code>, тоже даёт <code>null</code>, поскольку оно не помещается в <code>Int</code>.</p>
+<p>Чтобы разрешить случайные пробелы по краям, сначала вызовите <code>trim()</code>, затем <code>toIntOrNull()</code>. Например, выражение <code>" 15 ".trim().toIntOrNull()</code> даёт <code>15</code>.</p>
+<h2 id="порядок-проверки-данных">Порядок проверки данных</h2>
+<p>Учебный таймер принимает целые значения от <code>0</code> до <code>120</code> минут включительно. Разбор строки отвечает на вопрос «Получилось ли целое число типа <code>Int</code>?». Проверка диапазона отвечает на вопрос «Разрешает ли таймер такое число?». Например, строка <code>"121"</code> успешно преобразуется в целое число, после чего таймер отклоняет его.</p>
+<aside class="callout" data-callout="important">
+<p class="callout-title">Сначала разберите строку, затем проверьте диапазон</p><p>Только после двух успешных проверок передавайте число в <code>minutesToSeconds</code>.</p>
+</aside>
+<p><img alt="После trim() и toIntOrNull() проверьте, получился ли null. Если получилось число, проверьте диапазон 0..120. При успехе переведите минуты в секунды и верните сообщение с результатом." src="assets/038-00-timer-input.svg"></p>
+<p>При ошибке функция сразу возвращает нужное сообщение. Поэтому до проверки диапазона доходят только значения, которые удалось преобразовать, а до расчёта доходят только допустимые числа.</p>
+<h2 id="демонстрационный-пример-с-таймером">Демонстрационный пример с таймером</h2>
+<p>Запустите программу целиком в OpenIDE в проекте Kotlin/JVM или в режиме JVM в Kotlin Playground. Строка <code>raw</code> в <code>main</code> играет роль текста из поля ввода. Для нового запуска меняйте её значение.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">minutesToSeconds</span><span class="p">(</span><span class="n">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">minutes</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">60</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">timerMessage</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">raw</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">toIntOrNull</span><span class="p">()</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">minutes</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;Введите целое число минут&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">minutes</span><span class="w"> </span><span class="k">!in</span><span class="w"> </span><span class="m">0.</span><span class="p">.</span><span class="m">120</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;Допустимо от 0 до 120 минут&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">seconds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">minutesToSeconds</span><span class="p">(</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;Секунд: </span><span class="si">$</span><span class="n">seconds</span><span class="s">&quot;</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot; 15 &quot;</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">timerMessage</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>После удаления крайних пробелов <code>"15"</code> преобразуется в <code>15</code>. При этой строке оба ранних <code>return</code> пропускаются, <code>minutesToSeconds(15)</code> возвращает <code>900</code>, и <code>println</code> выводит <code>Секунд: 900</code>.</p>
+<p>На строке <code>if (minutes !in 0..120)</code> Kotlin уже разрешает использовать <code>minutes</code> как <code>Int</code>. Компилятор видит, что при <code>null</code> предыдущая ветка завершает функцию, а значение локальной переменной <code>val</code> не меняется. Такое уточнение типа компилятором называется <em>smart cast</em>.</p>
+<h2 id="предскажите-вывод-и-проверьте-себя">Предскажите вывод и проверьте себя</h2>
+<p>Для каждой строки отдельно запишите результат преобразования, пройдёт ли число проверку диапазона и что программа выведет. Затем подставляйте строки в <code>main</code> по одной и сравнивайте вывод с прогнозом. Если среда недоступна, выполните трассировку вручную и отметьте «без запуска».</p>
+<table>
+<thead>
+<tr>
+<th>Строка <code>raw</code></th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"0"</code></td>
+<td>Нижняя граница диапазона.</td>
+</tr>
+<tr>
+<td><code>"120"</code></td>
+<td>Верхняя граница диапазона.</td>
+</tr>
+<tr>
+<td><code>"121"</code> и <code>"-1"</code></td>
+<td>Числа за пределами диапазона.</td>
+</tr>
+<tr>
+<td><code>"2.5"</code> и <code>" "</code></td>
+<td>Дробная запись и строка из пробела.</td>
+</tr>
+<tr>
+<td><code>"2147483648"</code></td>
+<td>Число за пределами типа <code>Int</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Найдите в примере параметр функции <code>minutesToSeconds</code> и аргумент при её вызове. Объясните, каким типом обладает результат <code>timerMessage</code> и в каких случаях вызов <code>minutesToSeconds</code> пропускается.</p>
+<h2 id="напишите-функцию-parseminutes">Напишите функцию parseMinutes</h2>
+<p>Таймеру иногда нужно получить само число минут. Напишите отдельную функцию <code>fun parseMinutes(text: String): Int?</code>. Перенесите в неё из <code>timerMessage</code> преобразование строки и проверку диапазона. Если число входит в <code>0..120</code>, верните его. При ошибке преобразования или выходе за границы верните <code>null</code>.</p>
+<p>Вызовите новую функцию из <code>main</code>, например <code>println(parseMinutes("0"))</code>. До запуска предскажите, что она вернёт для строк <code>"0"</code>, <code>"121"</code>, <code>"abc"</code> и <code>" 15 "</code>. Объясните, почему ноль подходит таймеру, а для <code>"121"</code> и <code>"abc"</code> две разные проверки приводят к одному результату.</p></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../spo.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

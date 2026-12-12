@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>JSON и localStorage: как приложению запомнить поиск — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/026-json-and-localstorage.html">
+  <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/offline.js"></script>
+  <script defer src="../../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><div class="lesson-code-style"><h1 id="json-и-localstorage-как-приложению-запомнить-поиск">JSON и localStorage: как приложению запомнить поиск</h1>
+<p>Вы нашли нужную карточку в своём каталоге. Обновили страницу — поиск сбросился, и снова видны все карточки. Сделаем так, чтобы приложение помнило ваш запрос.</p>
+<p>В <a href="025-catalog-rendering-and-filtering.html">предыдущей работе</a> поиск уже отбирал карточки. Теперь выясним, <strong>что сохранить между открытиями страницы и как это прочитать обратно</strong>.</p>
+<aside class="callout" data-callout="note">
+<p class="callout-title">Как работать</p><p>Откройте карточку задания на экране. В тетрадь перенесите её номер (например, <strong>26.3</strong>), буквы полей и простую сетку. Заголовки и условия дословно не переписывайте. Ответы ставьте в тех же местах: так удобно сверять строку и столбец. Рамки рисуйте обычными линиями; цвет и оформление повторять не нужно. Эту же статью можно открыть на телефоне.</p>
+</aside>
+<h2 id="1-что-именно-приложение-забывает">1. Что именно приложение забывает</h2>
+<p>В общем примере три карточки: <strong>«Набор Старт», «Набор Мини», «Набор Про»</strong>. Во всех письменных заданиях этой и следующей пары используем только эти три карточки: условия и ответы одинаковы для всей группы.</p>
+<p>При запросе <code>мини</code> видна одна карточка. После обычного запуска исходного скрипта запрос снова пустой и показаны три карточки.</p>
+<p><img alt="Поиск до обновления и после него: запрос исчезает, полный каталог остаётся" src="assets/026-00-search-reload.svg"></p>
+<p>Каталог записан в файле <code>catalog-page.js</code>, поэтому браузер создаёт его заново. А введённого пользователем запроса в файле нет. Если программа его не запомнит, при новом запуске ей неоткуда его взять.</p>
+<hr>
+<aside class="callout" data-callout="question">
+<p class="callout-title">Карточка 26.1. Что запоминать?</p><p>В поля А и Б распределите элементы: 1 — названия карточек, 2 — запрос <code>мини</code>, 3 — CSS-цвет карточки. Вписывайте номер вместе с названием. Подчеркните значение, которое нужно сохранить для восстановления поиска.</p>
+<p>В поля В и Г запишите прогноз: какой запрос и сколько карточек вы ожидаете увидеть после обновления страницы, когда сохранение заработает?</p>
+</aside>
+<p><img alt="Карточка 26.1: пустые поля для заполнения в тетради" src="assets/026-00-task-01.svg"></p>
+<p><a href="assets/026-00-task-01.svg">Открыть карточку 26.1 на весь экран</a></p>
+<h2 id="2-место-для-сохранённого-запроса">2. Место для сохранённого запроса</h2>
+<p><code class="code-inline language-javascript"><span class="nx">localStorage</span></code> — хранилище браузера. Данные лежат отдельно от переменных работающей страницы и могут пережить её закрытие.</p>
+<p>У каждой записи есть <strong>ключ</strong> — имя, по которому её находят, — и <strong>значение в виде строки</strong>. Наш ключ: <code class="code-inline language-javascript"><span class="nx">catalog</span><span class="o">-</span><span class="nx">search</span><span class="o">-</span><span class="nx">v1</span></code>. Он хранит настройки поиска, а не весь каталог.</p>
+<table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Запись JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Положить строку</td>
+<td><code class="code-inline language-javascript"><span class="nx">localStorage</span><span class="p">.</span><span class="nf">setItem</span><span class="p">(</span><span class="s2">&quot;catalog-search-v1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="p">)</span></code></td>
+</tr>
+<tr>
+<td>Прочитать строку</td>
+<td><code class="code-inline language-javascript"><span class="nx">localStorage</span><span class="p">.</span><span class="nf">getItem</span><span class="p">(</span><span class="s2">&quot;catalog-search-v1&quot;</span><span class="p">)</span></code></td>
+</tr>
+<tr>
+<td>Удалить только эту запись</td>
+<td><code class="code-inline language-javascript"><span class="nx">localStorage</span><span class="p">.</span><span class="nf">removeItem</span><span class="p">(</span><span class="s2">&quot;catalog-search-v1&quot;</span><span class="p">)</span></code></td>
+</tr>
+</tbody>
+</table>
+<p>Если записи нет, <code class="code-inline language-javascript"><span class="nx">getItem</span></code> возвращает <code class="code-inline language-javascript"><span class="kc">null</span></code>. Это нормальный случай первого открытия, а не поломка.</p>
+<p>Обычную строку <code>мини</code> можно сохранить прямо. Мы выберем объект настроек <code class="code-inline language-javascript"><span class="p">{</span><span class="w"> </span><span class="nx">query</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;мини&quot;</span><span class="w"> </span><span class="p">}</span></code>: так видно имя настройки, а позже к ней можно добавить другие. Для хранения этого объекта понадобится JSON.</p>
+<h2 id="3-json-текстовая-упаковка-данных">3. JSON — текстовая упаковка данных</h2>
+<p>В работающей программе настройки — объект:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="kd">const</span><span class="w"> </span><span class="nx">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">query</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;мини&quot;</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">(</span><span class="nx">settings</span><span class="p">);</span>
+</code></pre></div>
+<p><code class="code-inline language-javascript"><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span></code> превращает объект в строку. <strong>Содержимое строки</strong> будет таким:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JSON</span></div><pre><code class="language-json"><span class="p">{</span><span class="nt">&quot;query&quot;</span><span class="p">:</span><span class="s2">&quot;мини&quot;</span><span class="p">}</span>
+</code></pre></div>
+<p>Фигурные скобки обозначают объект, <code class="code-inline language-javascript"><span class="nx">query</span></code> — имя свойства, <code>мини</code> — его значение. В JSON имена свойств и строковые значения пишут в двойных кавычках.</p>
+<p>Запись в хранилище:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="nx">localStorage</span><span class="p">.</span><span class="nf">setItem</span><span class="p">(</span><span class="s2">&quot;catalog-search-v1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="p">);</span>
+</code></pre></div>
+<p>При открытии читаем строку и восстанавливаем объект:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="kd">const</span><span class="w"> </span><span class="nx">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">localStorage</span><span class="p">.</span><span class="nf">getItem</span><span class="p">(</span><span class="s2">&quot;catalog-search-v1&quot;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">restored</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nx">raw</span><span class="p">);</span>
+</code></pre></div>
+<p>Здесь предполагается, что запись есть и содержит правильный JSON. Ниже разберём, что делать иначе. После успешного разбора <code class="code-inline language-javascript"><span class="nx">restored</span><span class="p">.</span><span class="nx">query</span></code> — снова строка <code>мини</code>.</p>
+<p><img alt="Два пути: объект настроек превращается в строку и сохраняется; прочитанная строка превращается обратно в объект" src="assets/026-00-search-storage.svg"></p>
+<aside class="callout" data-callout="important">
+<p class="callout-title">Упаковать — не значит сохранить</p><p><code class="code-inline language-javascript"><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span></code> создаёт строку, но не записывает её в хранилище. <code class="code-inline language-javascript"><span class="nx">setItem</span></code> записывает. <code class="code-inline language-javascript"><span class="nx">getItem</span></code> читает строку. <code class="code-inline language-javascript"><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span></code> разбирает прочитанный текст. Это четыре разных действия.</p>
+</aside>
+<hr>
+<aside class="callout" data-callout="question">
+<p class="callout-title">Карточка 26.2. Соберите два маршрута</p><p>В карточке впишите действия <code class="code-inline language-javascript"><span class="nx">getItem</span></code>, <code class="code-inline language-javascript"><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span></code>, <code class="code-inline language-javascript"><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span></code>, <code class="code-inline language-javascript"><span class="nx">setItem</span></code> в поля А1, А2, Б1, Б2. В и Г — тип промежуточных данных (объект или строка). Начало и конец маршрутов уже указаны на экране. В поле Д объясните, достаточно ли одного <code class="code-inline language-javascript"><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span></code>, чтобы запрос пережил закрытие страницы.</p>
+</aside>
+<p><img alt="Карточка 26.2: пустые поля для заполнения в тетради" src="assets/026-00-task-02.svg"></p>
+<p><a href="assets/026-00-task-02.svg">Открыть карточку 26.2 на весь экран</a></p>
+<h2 id="4-пройдите-через-обновление-страницы">4. Пройдите через обновление страницы</h2>
+<p>Пусть сохранение вызывается <strong>после изменения запроса</strong>, а загрузка — <strong>при открытии страницы до вывода карточек</strong>. При загрузке приложение читает настройку, заполняет поле и показывает результат поиска.</p>
+<hr>
+<aside class="callout" data-callout="question">
+<p class="callout-title">Карточка 26.3. Вы — браузер</p><p>Начните без сохранённой записи. Перенесите сетку карточки: шесть строк и три столбца А–В. Условия шагов остаются на экране.</p>
+<ol>
+<li>Открыли приложение впервые.</li>
+<li>Ввели <code>мини</code>; приложение сохранило настройку.</li>
+<li>Обновили страницу; приложение восстановило настройку.</li>
+<li>Заменили запрос на <code>про</code>; приложение сохранило настройку.</li>
+<li>Очистили поле; приложение сохранило пустой запрос.</li>
+<li>Закрыли и снова открыли страницу в том же браузере.</li>
+</ol>
+<p>Для отсутствующей записи пишите «нет записи», для пустого запроса — <code class="code-inline language-javascript"><span class="s2">&quot;&quot;</span></code>. В столбце В вписывайте названия Старт, Мини, Про; в Б записывайте полную строку JSON. В поле Г сравните строки 1 и 5. Сам массив <code class="code-inline language-javascript"><span class="nx">catalog</span></code> ни на одном шаге не меняется.</p>
+</aside>
+<p><img alt="Карточка 26.3: пустые поля для заполнения в тетради" src="assets/026-00-task-03.svg"></p>
+<p><a href="assets/026-00-task-03.svg">Открыть карточку 26.3 на весь экран</a></p>
+<p>Сначала заполните самостоятельно. Затем сравните с соседом <strong>строку 5</strong>: пустой запрос и отсутствие записи — разные случаи, хотя оба могут давать полный каталог.</p>
+<h2 id="5-если-сохранённого-значения-нет-или-оно-испорчено">5. Если сохранённого значения нет или оно испорчено</h2>
+<p>При первом открытии возвращаем пустой запрос. Если вместо JSON лежит <code>не json</code>, разбор вызовет ошибку. Приложение должно сообщить о проблеме и показать полный каталог, чтобы поиск оставался доступен.</p>
+<p>Даже правильный JSON не гарантирует нужную настройку: <code class="code-inline language-javascript"><span class="p">{</span><span class="s2">&quot;query&quot;</span><span class="o">:</span><span class="mf">25</span><span class="p">}</span></code> содержит число, а поиску нужна строка. Поэтому после разбора проверяют структуру и тип значения.</p>
+<hr>
+<aside class="callout" data-callout="question">
+<p class="callout-title">Карточка 26.4. Что восстановить?</p><p>В каждой строке карточки в А запишите: «можно использовать» или «нужен пустой запрос», а в Б — короткую причину.</p>
+<ol>
+<li>
+<p>Ключа нет, <code class="code-inline language-javascript"><span class="nx">getItem</span></code> вернул <code class="code-inline language-javascript"><span class="kc">null</span></code>.</p>
+</li>
+<li>
+<p>Прочитана строка <code class="code-inline language-javascript"><span class="p">{</span><span class="s2">&quot;query&quot;</span><span class="o">:</span><span class="s2">&quot;мини&quot;</span><span class="p">}</span></code>.</p>
+</li>
+<li>
+<p>Прочитана строка <code>не json</code>.</p>
+</li>
+<li>
+<p>Прочитана строка <code class="code-inline language-javascript"><span class="p">{</span><span class="s2">&quot;query&quot;</span><span class="o">:</span><span class="mf">25</span><span class="p">}</span></code>.</p>
+</li>
+<li>
+<p>Прочитана строка <code class="code-inline language-javascript"><span class="p">{</span><span class="s2">&quot;query&quot;</span><span class="o">:</span><span class="s2">&quot;&quot;</span><span class="p">}</span></code>.</p>
+</li>
+</ol>
+<p>В поля В и Г впишите само содержимое неподходящей записи: текст не разбирается как JSON; JSON правильный, но тип значения не подходит поиску.</p>
+</aside>
+<p><img alt="Карточка 26.4: пустые поля для заполнения в тетради" src="assets/026-00-task-04.svg"></p>
+<p><a href="assets/026-00-task-04.svg">Открыть карточку 26.4 на весь экран</a></p>
+<h2 id="6-где-заканчивается-память-браузера">6. Где заканчивается память браузера</h2>
+<p>Сохранение относится к одному браузеру и источнику сайта: протоколу, имени хоста и порту. На другом телефоне или в другом браузере эта настройка сама не появится. В приватном режиме данные обычно удаляются после завершения приватного сеанса; пользователь также может очистить данные сайта.</p>
+<p>Для локальных файлов <code class="code-inline language-javascript"><span class="nx">file</span><span class="o">:</span><span class="c1">//</span></code> поведение хранения может различаться. Будущую компьютерную проверку проводите по одному HTTP-адресу; изменение порта создаёт другой источник.</p>
+<p>В нашем ключе хранятся учебные настройки поиска. Пароли и секретные ключи сюда не помещают. <code class="code-inline language-javascript"><span class="nx">localStorage</span></code> не заменяет сервер и не отправляет данные преподавателю.</p>
+<hr>
+<aside class="callout" data-callout="question">
+<p class="callout-title">Карточка 26.5. Проверьте общий каталог</p><p>Заполните поля А–Д карточки для общего каталога «Набор Старт», «Набор Мини», «Набор Про». У всех запрос <code>мини</code>. Запишите объект настройки в JSON, объясните, какие карточки должны остаться при таком поиске, и придумайте проверку после перезагрузки.</p>
+<p>Затем объясните одногруппнику, почему на его телефоне ваш запрос может не восстановиться, даже если вы открыли одну ссылку.</p>
+</aside>
+<p><img alt="Карточка 26.5: пустые поля для заполнения в тетради" src="assets/026-00-task-05.svg"></p>
+<p><a href="assets/026-00-task-05.svg">Открыть карточку 26.5 на весь экран</a></p>
+<h2 id="перед-следующей-частью">Перед следующей частью</h2>
+<p>Завершите две фразы: <strong>«JSON нужен, чтобы…»</strong> и <strong>«localStorage нужен, чтобы…»</strong>.</p>
+<p>Мы определили, что сохранить. В <a href="027-interface-logic-and-diagnostics.html">следующей части</a> проверим, как восстановить весь экран: недостаточно вернуть текст только в поле ввода.</p></div></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../spo.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

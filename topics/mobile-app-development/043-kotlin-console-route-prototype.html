@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Консольный прототип логики будущего приложения — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/043-kotlin-console-route-prototype.html">
+  <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/offline.js"></script>
+  <script defer src="../../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="консольный-прототип-логики-будущего-приложения">Консольный прототип логики будущего приложения</h1>
+<p>В <a href="042-kotlin-lambdas-and-filtering.html">паре об отборе данных</a> мы получили список объектов экскурсии через <code>filter</code>. Теперь соберём из этого небольшое приложение: оно получит ограничение по времени, покажет подходящие объекты и посчитает длительность их посещения. Сценарий запускается в консоли. Позже те же функции можно будет вызвать с экрана мобильного приложения.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><ul>
+<li><a href="043-kotlin-console-route-prototype.html#%D1%87%D1%82%D0%BE-%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%B0-%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0">Что должна делать программа</a></li>
+<li><a href="043-kotlin-console-route-prototype.html#%D1%87%D1%82%D0%BE-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%B5%D0%BF%D0%BE%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8E">Что показать преподавателю</a></li>
+<li><a href="043-kotlin-console-route-prototype.html#%D0%BA%D0%B0%D0%BA-%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D1%8C-%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82-%D0%B8-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4">Как разделить расчёт и вывод</a></li>
+<li><a href="043-kotlin-console-route-prototype.html#%D1%81%D0%BE%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5-%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF">Соберите прототип</a></li>
+<li><a href="043-kotlin-console-route-prototype.html#%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0-%D0%BE-%D1%81%D1%83%D0%BC%D0%BC%D0%B0%D1%80%D0%BD%D0%BE%D0%BC-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B8">Дополнительная задача о суммарном времени</a></li>
+</ul>
+</nav>
+<h2 id="что-должна-делать-программа">Что должна делать программа</h2>
+<p>Школьная группа выбирает объекты для экскурсии. Для каждого задано время посещения в минутах. Время перехода между ними не учитываем.</p>
+<table>
+<thead>
+<tr>
+<th>Объект экскурсии</th>
+<th style="text-align: right;">Время, мин</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Школьный двор</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Музей</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Парк</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+<p>Программа за один запуск печатает три отчёта для пределов <strong>10, 4 и 15 минут</strong>, в таком порядке. Каждый отчёт начинается с заголовка с пределом. Если подходящие объекты есть, напечатайте каждый с новой строки: название и время посещения. Последняя строка отчёта — «Всего: … мин». Если список пуст, после заголовка выведите одну строку «Подходящих объектов экскурсии нет».</p>
+<aside class="callout" data-callout="important">
+<p class="callout-title">Предел и сумма отвечают на разные вопросы</p><p>Предел применяется к каждой записи отдельно. В итоговой строке складывается время посещения всех объектов, попавших в отчёт.</p>
+</aside>
+<h2 id="что-показать-преподавателю">Что показать преподавателю</h2>
+<p>К концу пары сохраните рабочий код и оставьте на экране <strong>три готовых отчёта одного запуска</strong>. По ним преподаватель проверит, что программа включает объект на границе, обрабатывает пустой результат и считает время по отобранным объектам. Держите код открытым у функции, которая печатает отчёт, чтобы при необходимости сразу показать обе ветки. Во время проверки менять пределы и повторно запускать программу не потребуется.</p>
+<h2 id="как-разделить-расчёт-и-вывод">Как разделить расчёт и вывод</h2>
+<p><code>selectSites</code> получает исходный список и предел, а возвращает подходящие записи. <code>totalMinutes</code> получает список объектов и возвращает сумму. <code>showResult</code> готовит и печатает один отчёт. В <code>main</code> достаточно создать маршрут и вызвать <code>showResult</code> для каждого предела.</p>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Если застряли на сумме</p><p>Лямбда для <code>sumOf</code> должна вернуть одно число для каждого элемента списка. Например, <code>listOf("Сад", "Башня").sumOf { name -&gt; name.length }</code> вернёт <code>8</code>. Какое числовое поле нужно взять у объекта экскурсии и по какому списку пройти в отчёте?</p>
+</aside>
+<h2 id="соберите-прототип">Соберите прототип</h2>
+<ol>
+<li>Откройте проект Kotlin/JVM в OpenIDE или Kotlin Playground в режиме JVM. Используйте три объекта из таблицы и перенесите функцию отбора через <code>filter</code> с первой пары. Если пишете её заново, опирайтесь на <a href="042-kotlin-lambdas-and-filtering.html#%D0%BB%D1%8F%D0%BC%D0%B1%D0%B4%D0%B0-%D0%B8-filter">пример с лямбдой</a>.</li>
+<li>Напишите <code>totalMinutes</code>. Сумму можно вычислить <a href="040-kotlin-classes-and-collections.html">циклом</a> или через <code>sumOf</code>.</li>
+<li>Напишите <code>showResult</code>: напечатайте заголовок с пределом, получите отобранный список и выведите одну из двух веток по блок-схеме. Для непустого списка выведите строки с объектами в исходном порядке и вызовите <code>totalMinutes</code>.</li>
+<li>В <code>main</code> вызовите <code>showResult</code> для 10, 4 и 15 минут. Перед показом сами запустите программу и проверьте, что в консоли сразу видны все три отчёта, а суммы соответствуют напечатанным объектам.</li>
+</ol>
+<p><img alt="После отбора проверьте условие selected.isEmpty(). Ветка «Да» ведёт к сообщению об отсутствии подходящих объектов, а ветка «Нет» — к выводу объектов и общего времени их посещения." src="assets/043-00-route-output-flow.svg"></p>
+<p>Проверка <code>selected.isEmpty()</code> даёт <code>true</code>, когда в списке нет ни одного объекта.</p>
+<h2 id="дополнительная-задача-о-суммарном-времени">Дополнительная задача о суммарном времени</h2>
+<p>Если три отчёта готовы, попробуйте написать отдельную функцию для общего запаса времени. Идите по маршруту по порядку и завершите отбор перед первым объектом, на посещение которого уже не хватает времени. Для показа в конце пары достаточно трёх основных отчётов.</p>
+<p>Для запаса 15 минут исходный список даёт только школьный двор. После него остаётся 10 минут, а музей требует 15. Парк расположен дальше, поэтому в этом сценарии он уже недоступен.</p></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../spo.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

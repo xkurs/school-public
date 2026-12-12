@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>JavaScript — переменные, типы, операции и преобразование пользовательского ввода — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/019-javascript-values-and-input.html">
+  <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/offline.js"></script>
+  <script defer src="../../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="javascript-переменные-типы-операции-и-преобразование-пользовательского-ввода">JavaScript — переменные, типы, операции и преобразование пользовательского ввода</h1>
+<p>HTML задаёт содержимое страницы, CSS — оформление, JavaScript позволяет выполнять действия и вычисления. На этой практике разберём первый расчёт в <code>script.js</code>, затем самостоятельно напишем расчёт для своего проекта и проверим его в консоли браузера.</p>
+<p><strong>Результат:</strong> свой <code>script.js</code> с расчётом по теме вашего прежнего проекта. Вы сможете изменить исходное количество, сверить результат со своим заданием и объяснить преобразование строки в число. Ниже сначала разобран общий учебный пример.</p>
+<p>Продолжайте свой веб-проект после адаптации страниц или воспользуйтесь демонстрационным примером. В нём один набор стоит 150 условных рублей, доставка — 50. После разбора подставьте свои значения и проверьте вывод в консоли. Добавлять эти числа в HTML-каталог и переделывать форму не требуется.</p>
+<p>В разделе <a href="019-javascript-values-and-input.html#%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80">«Демонстрационный пример»</a> есть задание, HTML-страница и готовый код расчёта.</p>
+<hr>
+<h2 id="1-подключите-файл">1. Подключите файл</h2>
+<p>В своей папке рядом с <code>index.html</code> и <code>style.css</code> создайте обычный текстовый файл <strong><code>script.js</code></strong>. Проверьте расширение: <code>script.js.txt</code> браузер не найдёт по нашему пути.</p>
+<p>В <strong><code>index.html</code></strong>, между <code>&lt;head&gt;</code> и <code>&lt;/head&gt;</code>, сразу после подключения CSS добавьте одну строку:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">HTML</span></div><pre><code class="language-html"><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;script.js&quot;</span> <span class="na">defer</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><code>src</code> указывает путь к файлу. <code>defer</code> откладывает выполнение до завершения разбора HTML. Вставлять JavaScript внутрь этого тега не нужно: программа хранится в отдельном файле. На этой практике достаточно подключить её на главной странице.</p>
+<p>В пустом <code>script.js</code> напишите:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Расчёт запущен&quot;</span><span class="p">);</span>
+</code></pre></div>
+<p>Сохраните оба файла. Откройте главную в браузере, нажмите <code>F12</code> и выберите вкладку <strong>Console / Консоль</strong>. Если <code>F12</code> не открывает инструменты, используйте меню браузера → дополнительные инструменты → инструменты разработчика. Обновите страницу.</p>
+<p><strong>Самопроверка:</strong> в консоли есть строка «Расчёт запущен». На самой странице новый текст не появляется: <code>console.log(...)</code> выводит сообщение в консоль. В скобках — то, что нужно вывести; точка с запятой завершает команду.</p>
+<hr>
+<h2 id="2-дайте-значениям-имена">2. Дайте значениям имена</h2>
+<p>В <code>script.js</code> <strong>замените пробную строку</strong> следующим блоком:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="kd">const</span><span class="w"> </span><span class="nx">itemName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Учебный набор&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">unitPrice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">150</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">quantityText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;2&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">deliveryPrice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">50</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">isTraining</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">itemName</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">quantityText</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">isTraining</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Переменная</strong> — именованное место для значения. <code>=</code> записывает значение справа в имя слева. Команды выполняются сверху вниз.</p>
+<table>
+<thead>
+<tr>
+<th>Запись</th>
+<th>Что означает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const unitPrice = 150;</code></td>
+<td>Объявить имя <code>unitPrice</code> и записать число 150; повторное присваивание запрещено</td>
+</tr>
+<tr>
+<td><code>let quantityText = "2";</code></td>
+<td>Объявить имя <code>quantityText</code> и записать строку; позже можно присвоить другое значение</td>
+</tr>
+<tr>
+<td><code>console.log(unitPrice);</code></td>
+<td>Посмотреть значение по его имени</td>
+</tr>
+</tbody>
+</table>
+<p>Имена чувствительны к регистру: <code>unitPrice</code> и <code>UnitPrice</code> — разные имена. В числах не пишем единицу измерения: <code>150</code>, а не <code>150 рублей</code>. Текст записываем в кавычках.</p>
+<p>Сохраните файл и обновите страницу. В консоли должны появиться название, количество и <code>true</code>. Вид кавычек и цвет значений зависят от браузера.</p>
+<p><strong>Маленький опыт:</strong> сразу после строки <code>let quantityText = "2";</code> временно вставьте:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="nx">quantityText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;3&quot;</span><span class="p">;</span>
+</code></pre></div>
+<p>После сохранения и обновления выводится уже 3. При повторном присваивании <code>let</code> не пишут. Удалите временную строку и обновите страницу: снова выводится 2. <code>const</code> используем там, где повторного присваивания в программе не планируем. Редактировать исходный текст строки с <code>const</code> перед новым запуском можно.</p>
+<hr>
+<h2 id="3-различайте-три-типа">3. Различайте три типа</h2>
+<p>Значение имеет <strong>тип</strong>: он определяет, как с ним работает программа.</p>
+<table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Примеры</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Строка — <code>string</code></td>
+<td><code>"Учебный набор"</code>, <code>"2"</code>, <code>""</code></td>
+<td>Текст, включая цифры в кавычках; <code>""</code> — пустой текст</td>
+</tr>
+<tr>
+<td>Число — <code>number</code></td>
+<td><code>150</code>, <code>2</code>, <code>1.5</code></td>
+<td>Вычисления; дробная часть отделяется точкой</td>
+</tr>
+<tr>
+<td>Логическое значение — <code>boolean</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>«Да» или «нет», без кавычек</td>
+</tr>
+</tbody>
+</table>
+<p><code>isTraining = true</code> обозначает, что пример учебный. Пока мы только выводим этот признак: он не меняет формулу.</p>
+<p>В конец <code>script.js</code>, после трёх строк вывода, добавьте:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">quantityText</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">unitPrice</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">isTraining</span><span class="p">);</span>
+</code></pre></div>
+<p><code>typeof</code> показывает тип значения. Сохраните и обновите страницу. Последние три строки консоли — <code>string</code>, <code>number</code>, <code>boolean</code>. Поэтому одинаково выглядящие при выводе <code>"2"</code> и <code>2</code> ещё не означают одинаковые данные.</p>
+<hr>
+<h2 id="4-проверьте-сложение-и-преобразование">4. Проверьте сложение и преобразование</h2>
+<p>Следующие <strong>два выражения вводите по одному в строку консоли браузера</strong>, нажимая <code>Enter</code>. Перед запуском попробуйте предсказать результат:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="s2">&quot;2&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span>
+</code></pre></div>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="nb">Number</span><span class="p">(</span><span class="s2">&quot;2&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span>
+</code></pre></div>
+<p>В первом случае получится строка <code>"21"</code>: <code>+</code> присоединяет текст, если один из этих операндов — строка. Во втором — число <code>3</code>: <code>Number("2")</code> преобразует строку в число, и затем выполняется сложение.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">&quot;2&quot; — строка → Number(&quot;2&quot;) → 2 — число → 2 + 1 → 3
+</code></pre></div>
+<p>При чтении значения поля веб-страницы программа обычно получает строку, даже если это числовое поле. К чтению полей перейдём позже. Сейчас <code>quantityText = "2"</code> только изображает уже полученную строку ввода: настоящую форму программа ещё не читает.</p>
+<p>Основные арифметические операции можно проверить там же:</p>
+<table>
+<thead>
+<tr>
+<th>Выражение</th>
+<th style="text-align: right;">Результат</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>150 + 50</code></td>
+<td style="text-align: right;">200</td>
+<td>Сложение</td>
+</tr>
+<tr>
+<td><code>150 - 50</code></td>
+<td style="text-align: right;">100</td>
+<td>Вычитание</td>
+</tr>
+<tr>
+<td><code>150 * 2</code></td>
+<td style="text-align: right;">300</td>
+<td>Умножение</td>
+</tr>
+<tr>
+<td><code>150 / 2</code></td>
+<td style="text-align: right;">75</td>
+<td>Деление</td>
+</tr>
+</tbody>
+</table>
+<p>Умножение и деление выполняются раньше сложения и вычитания. Скобки задают нужный порядок: <code>(150 + 50) * 2</code> даст 400. Строки перед вычислениями преобразуем явно, даже если отдельная операция могла бы сделать это сама.</p>
+<hr>
+<h2 id="5-соберите-расчёт">5. Соберите расчёт</h2>
+<p>В <code>script.js</code> <strong>оставьте первые пять объявлений</strong> из шага 2. Все строки <code>console.log(...)</code> ниже них замените блоком:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="kd">const</span><span class="w"> </span><span class="nx">quantity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Number</span><span class="p">(</span><span class="nx">quantityText</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">totalPrice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">unitPrice</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">quantity</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">deliveryPrice</span><span class="p">;</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Название:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">itemName</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Учебные данные:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">isTraining</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Количество:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">quantity</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Итого:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">totalPrice</span><span class="p">);</span>
+</code></pre></div>
+<p>В <code>console.log</code> можно передать несколько значений через запятую: сначала подпись, затем значение. Подпись в кавычках — текст, имя без кавычек — обращение к переменной.</p>
+<p>Формула: цена одного набора × количество + одна доставка. Сначала строка превращается в число, затем вычисляется сумма.</p>
+<p>Сохраните файл и обновите главную. Ожидаемый вывод:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">Название: Учебный набор
+Учебные данные: true
+Количество: 2
+Итого: 350
+</code></pre></div>
+<p><strong>Самопроверка изменением:</strong> в исходной строке <code>let quantityText = "2";</code> замените <code>"2"</code> на <code>"3"</code>, сохраните файл и обновите страницу. Теперь количество — 3, итог — 500. Затем верните <code>"2"</code> и снова обновите: итог — 350.</p>
+<p>Программа вычисляет сумму при запуске. Редактирование файла без сохранения и обновления страницы не запускает расчёт заново.</p>
+<hr>
+<h2 id="6-пустой-текст-ещё-не-означает-корректное-число">6. Пустой текст ещё не означает корректное число</h2>
+<p>В строке <strong>консоли браузера</strong>, по одному, проверьте:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="nb">Number</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</code></pre></div>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="nb">Number</span><span class="p">(</span><span class="s2">&quot;два&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p>Первое выражение даёт <strong>0</strong>: JavaScript так преобразует пустую строку. Это не доказывает, что человек ввёл количество. Второе даёт <strong><code>NaN</code></strong> — специальное числовое значение, означающее неудачный числовой результат. Умножение такого значения на цену тоже даст <code>NaN</code>.</p>
+<p><code>Number</code> преобразует данные, но само по себе не проверяет допустимость количества. В разобранном примере используем известную строку <code>"2"</code>. В самостоятельной работе исходную строку возьмите из своего задания. Проверять пустой ввод и показывать сообщение пользователю научимся после знакомства с условиями и обработкой формы.</p>
+<hr>
+<h2 id="7-выполните-свой-вариант-и-покажите-результат">7. Выполните свой вариант и покажите результат</h2>
+<p>После разбора примера напишите в <code>script.js</code> расчёт для одной позиции вашего проекта. Выберите количество, значение на единицу и разовую добавку для всего заказа. Заранее вычислите ожидаемый итог, затем сравните его с выводом консоли. Если своего проекта нет, измените исходные числа в примере и повторите проверку. При необходимости возвращайтесь к объяснению переменных, типов и преобразования выше.</p>
+<p>Сохраните проект, обновите главную страницу и сверьте один запуск с текстовым образцом консоли в своём листе. Покажите преподавателю подключение <code>script.js</code> и полученный вывод. Сам итог числом в программу не вписывайте: он должен вычисляться из данных. Второй запуск для сдачи не требуется.</p>
+<p>Объясните, какое значение было строкой, где оно стало числом и почему добавочная величина учитывается один раз. Покажите типы исходной строки, полученного количества и результата. Текстовое название и логический признак учебных данных выведите отдельно; условные выражения пока не нужны.</p>
+<p>Отдельный письменный отчёт не требуется. После показа сохраните папку проекта с исходными данными своего варианта.</p>
+<table>
+<thead>
+<tr>
+<th>Если что-то не получилось</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>В консоли нет вывода</td>
+<td>Открыта ли главная, сохранены ли оба файла, совпадает ли путь <code>src</code> с именем JS-файла</td>
+</tr>
+<tr>
+<td>Красная ошибка и программа остановилась</td>
+<td>Номер строки справа от ошибки; кавычки, скобки, написание имени</td>
+</tr>
+<tr>
+<td><code>ReferenceError</code></td>
+<td>Имя написано одинаково и объявлено выше места использования</td>
+</tr>
+<tr>
+<td><code>NaN</code> вместо суммы</td>
+<td>В <code>quantityText</code> должны быть цифры без слов; для начала верните строковое количество из исходных данных</td>
+</tr>
+<tr>
+<td>Старый результат</td>
+<td>Сохраните <code>script.js</code> и обновите страницу; прежний вывод можно очистить кнопкой консоли</td>
+</tr>
+</tbody>
+</table>
+<h2 id="демонстрационный-пример">Демонстрационный пример</h2>
+<details>
+<summary>Открыть пример</summary>
+<p><strong>Это полный постоянный пример преподавателя.</strong> Он принадлежит паре 19 и не зависит от смены студенческого комплекта. Для него достаточно двух файлов; переносить прежний трёхстраничный сайт и изображения не нужно.</p>
+<p><strong>Задание:</strong> собрать учебный расчёт стоимости наборов с одной доставкой. Количество задано строкой, перед вычислением оно преобразуется в число. Итог выводится в консоли браузера. Форма ввода и обработка её элементов в это задание не входят.</p>
+<p>Этот расчёт разбирается как образец. Затем студенты самостоятельно пишут расчёт по данным примера или своего сохранённого проекта в <code>script.js</code>, подключённом к прежней главной странице; отдельный HTML ниже нужен для автономного преподавательского показа.</p>
+<hr>
+<h3 id="данные-и-ожидаемый-результат">Данные и ожидаемый результат</h3>
+<p>Все значения вымышлены и используются только для обучения.</p>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Имя</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Название</td>
+<td><code>itemName</code></td>
+<td>Строка <code>"Учебный набор"</code></td>
+</tr>
+<tr>
+<td>Цена одного набора</td>
+<td><code>unitPrice</code></td>
+<td>Число <code>150</code> условных рублей</td>
+</tr>
+<tr>
+<td>Количество до преобразования</td>
+<td><code>quantityText</code></td>
+<td>Строка <code>"2"</code></td>
+</tr>
+<tr>
+<td>Стоимость одной доставки</td>
+<td><code>deliveryPrice</code></td>
+<td>Число <code>50</code> условных рублей</td>
+</tr>
+<tr>
+<td>Признак учебных данных</td>
+<td><code>isTraining</code></td>
+<td>Логическое значение <code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p>Формула: 150 × 2 + 50 = 350. Признак <code>isTraining</code> только выводится, в расчёте не участвует. Доставка прибавляется один раз ко всему заказу.</p>
+<hr>
+<h3 id="файл-indexhtml">Файл <code>index.html</code></h3>
+<p>Создайте папку <code>Variant00-js</code>. В ней создайте <code>index.html</code> и вставьте <strong>весь</strong> текст:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">HTML</span></div><pre><code class="language-html"><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;ru&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;utf-8&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;viewport&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;width=device-width, initial-scale=1&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Учебный расчёт · V00<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;script.js&quot;</span> <span class="na">defer</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">main</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Учебный расчёт<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Откройте консоль браузера: результат программы выводится туда.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Изменяйте количество в файле script.js, сохраняйте и обновляйте страницу.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">main</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Отдельный CSS не требуется. Страница содержит пояснение, а не вычисляемую сумму.</p>
+<hr>
+<h3 id="файл-scriptjs">Файл <code>script.js</code></h3>
+<p>Рядом с <code>index.html</code> создайте <code>script.js</code> и вставьте <strong>весь</strong> код:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="kd">const</span><span class="w"> </span><span class="nx">itemName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Учебный набор&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">unitPrice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">150</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">quantityText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;2&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">deliveryPrice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">50</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">isTraining</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">quantity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Number</span><span class="p">(</span><span class="nx">quantityText</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">totalPrice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">unitPrice</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">quantity</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">deliveryPrice</span><span class="p">;</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Название:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">itemName</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Учебные данные:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">isTraining</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Количество:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">quantity</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Итого:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">totalPrice</span><span class="p">);</span>
+</code></pre></div>
+<p>Сохраните оба файла в кодировке UTF-8. Откройте <code>index.html</code> в браузере, затем <code>F12</code> → <strong>Console / Консоль</strong> и обновите страницу. Если клавиша не открывает инструменты, выберите их в меню браузера → дополнительные инструменты.</p>
+<p>Ожидаемый вывод:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Текст</span></div><pre><code class="language-text">Название: Учебный набор
+Учебные данные: true
+Количество: 2
+Итого: 350
+</code></pre></div>
+<hr>
+<h3 id="проверка-изменением">Проверка изменением</h3>
+<p>В <code>script.js</code> замените только <code>"2"</code> на <code>"3"</code> в строке объявления <code>quantityText</code>. Сохраните и обновите страницу: ожидаются количество 3 и итог 500. Верните <code>"2"</code>, сохраните и обновите: итог снова 350.</p>
+<p>В строке консоли браузера проверьте по одному два выражения:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="s2">&quot;2&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span>
+</code></pre></div>
+<div class="code-block"><div class="code-block-header"><span class="code-language">JavaScript</span></div><pre><code class="language-javascript"><span class="nb">Number</span><span class="p">(</span><span class="s2">&quot;2&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span>
+</code></pre></div>
+<p>Получится строка <code>"21"</code> и число <code>3</code>. У первого выражения <code>+</code> присоединяет текст, у второго складывает числа. В сохранённом расчёте преобразование выполняется отдельной строкой <code>const quantity = Number(quantityText);</code>.</p>
+<p><strong>Готово, когда</strong> оба файла сохранены, исходный расчёт даёт 350, после изменения количества получается 500 и вы можете объяснить различие двух выражений. Отдельный отчёт и дополнительные обязательные задания не нужны.</p>
+</details></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../spo.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

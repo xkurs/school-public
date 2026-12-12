@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Разделение задачи на функции и обработка неверных значений — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/039-kotlin-functions-and-invalid-input.html">
+  <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/offline.js"></script>
+  <script defer src="../../assets/quotes.js"></script>
+  
+  <script src="../../assets/math.js"></script>
+<script defer src="../../assets/mathjax/es5/tex-svg.js"></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="разделение-задачи-на-функции-и-обработка-неверных-значений">Разделение задачи на функции и обработка неверных значений</h1>
+<p>Общая для всех задача — измерить расстояние по эху. Подготовьте её к показу, затем выберите одну из двух задач для продолжения: плавание тела или собирающую линзу. В каждой программе сначала проверяйте входные строки, затем передавайте числа в функцию расчёта или выбора результата. Примените <a href="038-kotlin-functions-and-nullable-types.html">функции и тип <code>Int?</code></a>. Сохраняйте решения в отдельных файлах <code>.kt</code> и запускайте их по одному в OpenIDE или Kotlin Playground в режиме JVM. Перед каждым запуском предскажите результат и объясните его физический смысл.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><ul>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80">Демонстрационный пример</a></li>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0-1-%D1%80%D0%B0%D1%81%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D1%8D%D1%85%D1%83">Задача 1. Расстояние по эху</a></li>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0-2-%D0%B2%D1%81%D0%BF%D0%BB%D1%8B%D0%B2%D1%91%D1%82-%D0%BB%D0%B8-%D1%82%D0%B5%D0%BB%D0%BE">Задача 2. Всплывёт ли тело</a></li>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0-3-%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B2-%D1%81%D0%BE%D0%B1%D0%B8%D1%80%D0%B0%D1%8E%D1%89%D0%B5%D0%B9-%D0%BB%D0%B8%D0%BD%D0%B7%D0%B5">Задача 3. Изображение в собирающей линзе</a></li>
+<li><a href="039-kotlin-functions-and-invalid-input.html#%D0%BF%D0%BE%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82">Покажите результат</a></li>
+</ul>
+</nav>
+<h2 id="демонстрационный-пример">Демонстрационный пример</h2>
+<p>Найдём действительные корни уравнения <span class="arithmatex">\(ax^2+bx+c=0\)</span>. Функция <code>discriminant</code> вычисляет и возвращает дискриминант <span class="arithmatex">\(D=b^2-4ac\)</span>. В <code>main</code> проверяем коэффициент <code>a</code>, а затем по знаку <code>D</code> определяем, сколько корней нужно вывести.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">kotlin.math.sqrt</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">discriminant</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="p">):</span><span class="w"> </span><span class="kt">Double</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">5.0</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6.0</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;При a = 0 уравнение не квадратное&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">discriminant</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">denominator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span>
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0.0</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Действительных корней нет&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">d</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0.0</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Один действительный корень: </span><span class="si">${</span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">denominator</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">sqrtD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">x1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">sqrtD</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">denominator</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sqrtD</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">denominator</span>
+<span class="w">            </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Два действительных корня: </span><span class="si">$</span><span class="n">x1</span><span class="s"> и </span><span class="si">$</span><span class="n">x2</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Для <span class="arithmatex">\(x^2-5x+6=0\)</span> дискриминант равен <span class="arithmatex">\(1\)</span>, поэтому программа выводит два корня: <code>2.0</code> и <code>3.0</code>. Проверьте остальные ветки. Меняйте коэффициенты в <code>main</code> и предсказывайте результат перед запуском.</p>
+<table>
+<thead>
+<tr>
+<th><code>a</code></th>
+<th><code>b</code></th>
+<th><code>c</code></th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1.0</code></td>
+<td><code>-4.0</code></td>
+<td><code>4.0</code></td>
+<td>Дискриминант равен нулю.</td>
+</tr>
+<tr>
+<td><code>1.0</code></td>
+<td><code>0.0</code></td>
+<td><code>1.0</code></td>
+<td>Дискриминант отрицательный.</td>
+</tr>
+<tr>
+<td><code>0.0</code></td>
+<td><code>2.0</code></td>
+<td><code>-4.0</code></td>
+<td>Уравнение перестаёт быть квадратным.</td>
+</tr>
+</tbody>
+</table>
+<p>Объясните, почему <code>sqrt(d)</code> вызывается только при положительном дискриминанте. В следующих задачах тоже отделяйте проверку входных данных от решения о том, что вывести.</p>
+<h2 id="задача-1-расстояние-по-эху">Задача 1. Расстояние по эху</h2>
+<p>Измерили время между звуковым сигналом и его эхом. Примите скорость звука в воздухе равной 340 м/с. За измеренное время звук проходит путь до препятствия и обратно. Расстояние до препятствия равно половине этого пути.</p>
+<p>Сохраните программу как <code>EchoDistance.kt</code>. Напишите две функции.</p>
+<ol>
+<li><code>parseDelay(text: String): Int?</code> убирает крайние пробелы и принимает целое число миллисекунд от 1 до 500. При неверной строке или числе вне диапазона функция возвращает <code>null</code>.</li>
+<li><code>distanceCm(delayMs: Int): Int</code> определяет расстояние в сантиметрах. Выведите множитель для перевода из миллисекунд в сантиметры из формулы <span class="arithmatex">\(s=vt/2\)</span> и соотношений между единицами, затем используйте его в функции.</li>
+</ol>
+<p>В <code>main</code> выведите <code>Расстояние: 340 см</code> для строки <code>"20"</code>. При неверном вводе выведите <code>Введите целое число миллисекунд от 1 до 500</code>.</p>
+<details class="callout" data-callout="tip" open>
+<summary class="callout-title">Блок-схема-подсказка</summary><p><img alt="Прочитайте задержку и проверьте её. При успехе получите расстояние простым умножением. Множитель нужно вывести самостоятельно." src="assets/039-00-echo-distance-hint.svg"></p>
+</details>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>" 20 "</code></td>
+<td>Обычный результат с пробелами по краям.</td>
+</tr>
+<tr>
+<td><code>"1"</code></td>
+<td>Нижняя граница.</td>
+</tr>
+<tr>
+<td><code>"500"</code></td>
+<td>Верхняя граница.</td>
+</tr>
+<tr>
+<td><code>"0"</code></td>
+<td>Число вне диапазона.</td>
+</tr>
+<tr>
+<td><code>"2.5"</code></td>
+<td>Строка не содержит целого числа.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="задача-2-всплывёт-ли-тело">Задача 2. Всплывёт ли тело</h2>
+<p>Тело полностью погрузили в неподвижную воду и отпустили. Для этой модели примите плотность воды равной 1 г/см³. Тело тонет, если его средняя плотность больше плотности воды, всплывает, если меньше, и остаётся на той же глубине, если плотности равны.</p>
+<p>Сохраните программу как <code>FloatingBody.kt</code>. В <code>main</code> задайте строками массу в граммах и объём тела в кубических сантиметрах. Напишите <code>parseMeasurement(text: String): Int?</code>. Каждое значение должно быть целым числом от 1 до 10 000, пробелы по краям разрешены. Если хотя бы одно значение неверно, выведите <code>Масса и объём должны быть целыми числами от 1 до 10000</code>.</p>
+<p>Для допустимых данных напишите <code>density(massG: Int, volumeCm3: Int): Double</code> и <code>floatState(bodyDensity: Double): String</code>. Для плотности переведите массу в <code>Double</code> перед делением на объём, чтобы сохранить дробную часть. В <code>main</code> выведите результат <code>floatState</code>: <code>Всплывёт</code>, <code>Утонет</code> или <code>Останется на той же глубине</code>.</p>
+<details class="callout" data-callout="tip" open>
+<summary class="callout-title">Блок-схема-подсказка</summary><p><img alt="Сравните плотность тела с плотностью воды. Определите, что вернуть при равенстве и при каждом из двух неравенств." src="assets/039-00-floating-body-hint.svg"></p>
+</details>
+<table>
+<thead>
+<tr>
+<th>Масса, г</th>
+<th>Объём, см³</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"50"</code></td>
+<td><code>"100"</code></td>
+<td>Плотность меньше плотности воды.</td>
+</tr>
+<tr>
+<td><code>"150"</code></td>
+<td><code>"100"</code></td>
+<td>Плотность больше плотности воды.</td>
+</tr>
+<tr>
+<td><code>"100"</code></td>
+<td><code>"100"</code></td>
+<td>Плотности равны.</td>
+</tr>
+<tr>
+<td><code>"101"</code></td>
+<td><code>"100"</code></td>
+<td>Целочисленное деление дало бы неверную классификацию.</td>
+</tr>
+<tr>
+<td><code>"100"</code></td>
+<td><code>"0"</code></td>
+<td>Недопустимый объём, деления быть не должно.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="задача-3-изображение-в-собирающей-линзе">Задача 3. Изображение в собирающей линзе</h2>
+<p>В модели тонкой собирающей линзы предмет находится на расстоянии <span class="arithmatex">\(d\)</span>, а фокусное расстояние равно <span class="arithmatex">\(f\)</span>. Расстояния задаются в сантиметрах. При <span class="arithmatex">\(d&gt;f\)</span> линза даёт действительное изображение на расстоянии <span class="arithmatex">\(b\)</span>, которое можно найти по формуле <span class="arithmatex">\(1/f=1/d+1/b\)</span>. При <span class="arithmatex">\(d=f\)</span> лучи от каждой точки предмета после линзы идут параллельно. При <span class="arithmatex">\(d&lt;f\)</span> получается мнимое изображение.</p>
+<p>Сохраните программу как <code>LensImage.kt</code>. Напишите <code>parseDistance(text: String): Int?</code> для целого значения от 1 до 100 с разрешёнными пробелами по краям. Если ввод неверен, выведите <code>Введите целые расстояния от 1 до 100 см</code>.</p>
+<p>Выразите <span class="arithmatex">\(b\)</span> из формулы линзы и напишите <code>realImageDistance(objectDistance: Int, focalLength: Int): Double?</code>. Верните расстояние для действительного изображения и <code>null</code> при <span class="arithmatex">\(d\le f\)</span>. В <code>main</code> обработайте результат. Для <span class="arithmatex">\(d=30\)</span> см и <span class="arithmatex">\(f=10\)</span> см выведите <code>Действительное изображение: 15.0 см</code>. В двух остальных случаях выведите <code>На экране изображения нет: лучи параллельны</code> или <code>Изображение мнимое</code>.</p>
+<details class="callout" data-callout="tip" open>
+<summary class="callout-title">Блок-схема-подсказка</summary><p><img alt="Сравните расстояние до предмета с фокусным. Только в одной ветке можно вычислить расстояние до действительного изображения." src="assets/039-00-lens-image-hint.svg"></p>
+</details>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(d\)</span>, см</th>
+<th><span class="arithmatex">\(f\)</span>, см</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"30"</code></td>
+<td><code>"10"</code></td>
+<td>Действительное изображение.</td>
+</tr>
+<tr>
+<td><code>"25"</code></td>
+<td><code>"10"</code></td>
+<td>Дробное расстояние до изображения.</td>
+</tr>
+<tr>
+<td><code>"10"</code></td>
+<td><code>"10"</code></td>
+<td>Предмет в фокусе, формула дала бы деление на ноль.</td>
+</tr>
+<tr>
+<td><code>"5"</code></td>
+<td><code>"10"</code></td>
+<td>Предмет ближе фокуса.</td>
+</tr>
+<tr>
+<td><code>"30"</code></td>
+<td><code>"0"</code></td>
+<td>Недопустимое фокусное расстояние.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="покажите-результат">Покажите результат</h2>
+<p>Для обязательного показа откройте <code>EchoDistance.kt</code>. Покажите два запуска: с допустимой задержкой и с ошибкой ввода. Объясните, когда вызывается <code>distanceCm</code> и почему расстояние до препятствия равно половине пути звука. Затем придумайте граничный случай и сравните вывод с прогнозом. Если успели решить задачу по выбору, покажите один характерный случай из неё.</p>
+<p>Если запуск недоступен в обеих средах, сохраните <code>.kt</code>, запишите ожидаемые строки для проверенных вручную наборов и отметьте «без запуска».</p></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../spo.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
