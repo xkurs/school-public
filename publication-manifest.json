@@ -1257,7 +1257,7 @@
     "topics/physics-9-3h/assets/039-mechanical-energy-at-three-heights.svg"
   ],
   "stamp_version": 1,
-  "source_digest": "d6b806213b281f9ff2935442f3278c85169d90aadaaf51bef2de7f585b5f4af0",
+  "source_digest": "70e8bd6946768a95c6473c8b33c249277f3f7c04b77dfc9c153f1254ec107d16",
   "output_files": {
     ".gitattributes": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1727,5 +1727,5 @@
     "topics/physics-9-3h/work-of-gravity-elasticity-and-friction.html": "18ed72e8894e258f8bf2b42987f675544a5c6342f23e1f30982da4876ef57883",
     "topics/spo.html": "fb8a858e94e99ad6f916e896b20e5831e4540675d80e37841f21df32b494fbe0"
   },
-  "manifest_digest": "9a26e7829f32fd1ccce1a5e40bd8b22967d3669a12d9eada1fee0bb2f460bfef"
+  "manifest_digest": "9493bfb99ea05ca3340b8555e4c307e72efb7ac9feb4440dcef78cf5ac03d5bc"
 }
