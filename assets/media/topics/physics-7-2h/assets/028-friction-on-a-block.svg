@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="330" viewBox="0 0 420 330" role="img" aria-labelledby="title desc">
+  <title id="title">Горизонтальные силы при трении покоя и скольжения</title>
+  <desc id="desc">В обоих случаях стрелка трения направлена влево по линии контакта бруска со столом, а стрелка тяги той же длины направлена вправо от боковой грани. Вверху брусок стоит, внизу равномерно скользит вправо.</desc>
+  <defs>
+    <marker id="friction-arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 4 0 8Z" fill="#93451b"/>
+    </marker>
+    <marker id="pull-arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 4 0 8Z" fill="#1d628e"/>
+    </marker>
+  </defs>
+  <rect width="420" height="330" rx="14" fill="#f5f9fc"/>
+  <g fill="#17324a" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold">
+    <text x="210" y="34">Брусок стоит</text>
+    <text x="210" y="199">Скользит вправо равномерно</text>
+  </g>
+  <g stroke="#8ba2b5" stroke-width="2">
+    <path d="M32 123H388M32 288H388"/>
+    <path d="M30 165H390" stroke-dasharray="4 5"/>
+  </g>
+  <g fill="#d8e7f0" stroke="#57778e" stroke-width="2">
+    <rect x="179" y="76" width="62" height="47" rx="4"/>
+    <rect x="179" y="241" width="62" height="47" rx="4"/>
+  </g>
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M210 123H88" stroke="#93451b" marker-end="url(#friction-arrow)"/>
+    <path d="M241 99H363" stroke="#1d628e" marker-end="url(#pull-arrow)"/>
+    <path d="M210 288H88" stroke="#93451b" marker-end="url(#friction-arrow)"/>
+    <path d="M241 264H363" stroke="#1d628e" marker-end="url(#pull-arrow)"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, sans-serif" font-size="19">
+    <text x="101" y="111" fill="#93451b">Трение покоя</text>
+    <text x="307" y="85" fill="#1d628e">Тяга</text>
+    <text x="93" y="276" fill="#93451b" font-size="18">Трение скольжения</text>
+    <text x="307" y="250" fill="#1d628e">Тяга</text>
+    <g fill="#17324a">
+      <text x="210" y="148">Тяга и трение уравновешены</text>
+      <text x="210" y="313">Тяга и трение уравновешены</text>
+    </g>
+  </g>
+</svg>
