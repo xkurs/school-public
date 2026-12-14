@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Проверка фотогалереи: переходы в обе стороны и граничные случаи — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/051-kotlin-gallery-navigation-tests.html">
+  <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/offline.js"></script>
+  <script defer src="../../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="проверка-фотогалереи-переходы-в-обе-стороны-и-граничные-случаи">Проверка фотогалереи: переходы в обе стороны и граничные случаи</h1>
+<p>В <a href="050-kotlin-gallery-state-and-events.html">разборе галереи</a> кнопка меняла <code>current</code> и заново показывала запись. Для кнопки «Предыдущее фото» нужен такой же путь от нажатия до экрана. Сначала определим, какой индекс должна выбрать каждая кнопка, а затем проверим правило на краях списка.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><ul>
+<li><a href="051-kotlin-gallery-navigation-tests.html#%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%BF%D0%B5%D1%80%D0%B5%D1%85%D0%BE%D0%B4%D0%B0">Правила перехода</a></li>
+<li><a href="051-kotlin-gallery-navigation-tests.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82-%D0%B2-%D0%BE%D0%BA%D0%BD%D0%B5">Проверьте результат в окне</a></li>
+<li><a href="051-kotlin-gallery-navigation-tests.html#%D0%BA%D0%B0%D0%BA-%D0%BD%D0%B0%D0%B9%D1%82%D0%B8-%D0%BF%D1%80%D0%B8%D1%87%D0%B8%D0%BD%D1%83-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8">Как найти причину ошибки</a></li>
+<li><a href="051-kotlin-gallery-navigation-tests.html#%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%8C%D1%82%D0%B5-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D1%83-%D0%B4%D0%BB%D1%8F-%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B8">Подготовьте проверку для практики</a></li>
+</ul>
+</nav>
+<h2 id="правила-перехода">Правила перехода</h2>
+<p>Для этой работы в галерее есть хотя бы один снимок. Допустимые индексы идут от <code>0</code> до <code>photos.lastIndex</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Кнопка</th>
+<th>Обычный переход</th>
+<th>Переход на краю</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Следующее фото</td>
+<td>Увеличить индекс на один</td>
+<td>С последнего снимка перейти на первый</td>
+</tr>
+<tr>
+<td>Предыдущее фото</td>
+<td>Уменьшить индекс на один</td>
+<td>С первого снимка перейти на последний</td>
+</tr>
+</tbody>
+</table>
+<p>Для трёх снимков «Вход», «Библиотека», «Мастерская» обратный переход с первого выглядит так. До нажатия <code>current = 0</code> и <code>photos.lastIndex = 2</code>. Правило выбирает индекс <code>2</code>. После обновления окно показывает «Мастерскую», а порядковый номер для зрителя равен <code>3</code>.</p>
+<aside class="callout" data-callout="important">
+<p class="callout-title">Почему нужно проверять край</p><p>Прибавление единицы на последнем снимке даст индекс за пределами списка. Вычитание единицы на первом даст <code>-1</code>. Условие в обработчике выбирает допустимый индекс перед обращением к <code>photos[current]</code>.</p>
+</aside>
+<p>Если снимок один, <code>photos.lastIndex</code> равен <code>0</code>. Для обеих кнопок срабатывает переход на краю, и выбранный индекс остаётся равным <code>0</code>. В пустом списке допустимого индекса нет. Для практики оставьте хотя бы одну запись в <code>photos</code>.</p>
+<h2 id="проверьте-результат-в-окне">Проверьте результат в окне</h2>
+<p>Проверка начинается с конкретного снимка. Если нужный снимок открыт, нажмите выбранную кнопку ровно один раз и сравните экран с прогнозом. Счётчик в таблице — ожидаемый результат после доработки на практике.</p>
+<table>
+<thead>
+<tr>
+<th>Начальный снимок</th>
+<th>Действие</th>
+<th style="text-align: right;">Новый индекс</th>
+<th>Ожидаемый экран</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вход</td>
+<td>Вперёд</td>
+<td style="text-align: right;">1</td>
+<td>Библиотека, 2 из 3</td>
+</tr>
+<tr>
+<td>Библиотека</td>
+<td>Назад</td>
+<td style="text-align: right;">0</td>
+<td>Вход, 1 из 3</td>
+</tr>
+<tr>
+<td>Мастерская</td>
+<td>Вперёд</td>
+<td style="text-align: right;">0</td>
+<td>Вход, 1 из 3</td>
+</tr>
+<tr>
+<td>Вход</td>
+<td>Назад</td>
+<td style="text-align: right;">2</td>
+<td>Мастерская, 3 из 3</td>
+</tr>
+<tr>
+<td>Единственный снимок</td>
+<td>По очереди нажать обе кнопки</td>
+<td style="text-align: right;">0 после каждого нажатия</td>
+<td>Тот же снимок, 1 из 1</td>
+</tr>
+</tbody>
+</table>
+<p>В каждой строке проверьте и саму фотографию, и подпись. Если счётчик показывает <code>3 из 3</code>, а подпись относится ко второму снимку, проверка не пройдена.</p>
+<h2 id="как-найти-причину-ошибки">Как найти причину ошибки</h2>
+<table>
+<thead>
+<tr>
+<th>Что наблюдается</th>
+<th>Где посмотреть</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Программа падает при переходе через край</td>
+<td>Какой индекс получился перед <code>photos[current]</code>. Сверьте условие для первого или последнего индекса.</td>
+</tr>
+<tr>
+<td>Счётчик изменился, а фотография осталась прежней</td>
+<td>Вызывается ли функция показа после изменения <code>current</code>.</td>
+</tr>
+<tr>
+<td>Вместо снимка появилось сообщение «Проверьте файл»</td>
+<td>Какой файл указан у выбранной записи <code>Photo</code>. Сверьте имя, расширение и путь из консоли.</td>
+</tr>
+<tr>
+<td>На первом снимке написано «0 из 3»</td>
+<td>Преобразуется ли внутренний индекс в порядковый номер перед выводом.</td>
+</tr>
+</tbody>
+</table>
+<p>Если причина не видна, временно выведите <code>current</code> в консоль после присваивания. Сравните его с ожидаемым индексом, а потом проверьте, какая запись попадает в функцию показа.</p>
+<h2 id="подготовьте-проверку-для-практики">Подготовьте проверку для практики</h2>
+<p>Запишите для своей галереи четыре строки: обычный переход, переход вперёд с последнего снимка, переход назад с первого и проверка одного снимка. Для каждой строки укажите, с какого снимка начать, что нажать и какой снимок, подпись и счётчик должны появиться. Таблица пригодится в <a href="052-kotlin-gallery-final-practice.html">итоговой работе</a>.</p></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../spo.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

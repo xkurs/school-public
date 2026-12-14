@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Расписания, физика и информатика">
+  <title>Итоговая работа по Kotlin: доработка и демонстрация фотогалереи — shkolar.site</title>
+  <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/052-kotlin-gallery-final-practice.html">
+  <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#172554">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/offline.js"></script>
+  <script defer src="../../assets/quotes.js"></script>
+  
+  
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
+    <details class="site-quote" id="site-quote" hidden>
+      <summary lang="la" data-quote-latin></summary>
+      <div class="quote-translation" lang="ru">
+        <p data-quote-translation></p>
+        <p class="quote-attribution" data-quote-source></p>
+      </div>
+    </details>
+  </header>
+  <div class="layout">
+    <main id="main-content"><h1 id="итоговая-работа-по-kotlin-доработка-и-демонстрация-фотогалереи">Итоговая работа по Kotlin: доработка и демонстрация фотогалереи</h1>
+<p>Откройте свой проект Kotlin/JVM с <a href="049-kotlin-peer-review-and-debugging.html">фотогалереей</a>. Добавьте кнопку «Предыдущее фото» и счётчик вида «2 из 5». Используйте фотографии, которые уже лежат в проекте. В конце покажите работу обеих кнопок и объясните один переход по коду.</p>
+<nav aria-label="Содержание" class="article-contents">
+<p class="callout-title">Содержание</p><ul>
+<li><a href="052-kotlin-gallery-final-practice.html#%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D0%B5-%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%83%D1%8E-%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B5%D1%8E">Запустите исходную галерею</a></li>
+<li><a href="052-kotlin-gallery-final-practice.html#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D1%8C%D1%82%D0%B5-%D0%BA%D0%BD%D0%BE%D0%BF%D0%BA%D1%83-%D0%B8-%D1%81%D1%87%D1%91%D1%82%D1%87%D0%B8%D0%BA">Добавьте кнопку и счётчик</a></li>
+<li><a href="052-kotlin-gallery-final-practice.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D0%BD%D0%B0-%D1%81%D0%B2%D0%BE%D1%91%D0%BC-%D0%BD%D0%B0%D0%B1%D0%BE%D1%80%D0%B5">Проверьте на своём наборе</a></li>
+<li><a href="052-kotlin-gallery-final-practice.html#%D0%BF%D0%BE%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82">Покажите результат</a></li>
+</ul>
+</nav>
+<h2 id="запустите-исходную-галерею">Запустите исходную галерею</h2>
+<p>В OpenIDE откройте свой <code>Main.kt</code> и запустите <code>main</code>. Убедитесь, что видно первый снимок, подпись совпадает с изображением, а «Следующее фото» переключает снимки и возвращает первый после последнего.</p>
+<aside class="callout" data-callout="tip">
+<p class="callout-title">Если переход вперёд ещё не работает</p><p>Сначала восстановите один общий <code>current</code> и рабочий обработчик «Следующее фото». Используйте <a href="050-kotlin-gallery-state-and-events.html#%D1%87%D1%82%D0%BE-%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82-%D0%BF%D1%80%D0%B8-%D0%BD%D0%B0%D0%B6%D0%B0%D1%82%D0%B8%D0%B8">разобранный обработчик</a> и снова запустите галерею. Если своего рабочего проекта нет, начните с <a href="048-kotlin-route-selection-rule.html">исходной заготовки с двумя снимками</a>.</p>
+</aside>
+<h2 id="добавьте-кнопку-и-счётчик">Добавьте кнопку и счётчик</h2>
+<h3 id="разместите-три-элемента-внизу-окна">Разместите три элемента внизу окна</h3>
+<p>Добавьте <code>import javax.swing.JPanel</code> к импортам. Перед созданием <code>JFrame</code> подготовьте панель, на которой будут обе кнопки и счётчик. Переменная <code>next</code> уже есть в исходной галерее.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">previous</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JButton</span><span class="p">(</span><span class="s">&quot;Предыдущее фото&quot;</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLabel</span><span class="p">()</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">controls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JPanel</span><span class="p">()</span>
+<span class="n">controls</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">previous</span><span class="p">)</span>
+<span class="n">controls</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
+<span class="n">controls</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">next</span><span class="p">)</span>
+</code></pre></div>
+<p>Замените <code>window.add(next, BorderLayout.SOUTH)</code> строкой <code>window.add(controls, BorderLayout.SOUTH)</code>. После запуска внизу окна должны быть две кнопки. Текст счётчика появится после следующего шага.</p>
+<h3 id="свяжите-экран-с-текущей-позицией">Свяжите экран с текущей позицией</h3>
+<p>После объявления <code>current</code> и <code>position</code> добавьте локальную функцию <code>renderCurrent()</code>. Внутри неё вызовите <code>showPhoto</code> с выбранной записью и задайте <code>position.text</code>. Число слева — порядковый номер для зрителя, число справа — <code>photos.size</code>. Например, для внутреннего индекса <code>0</code> в списке из пяти фотографий счётчик показывает «1 из 5».</p>
+<p>Вызовите <code>renderCurrent()</code> вместо прежнего начального показа и вместо прямого вызова <code>showPhoto(photos[current])</code> в обработчике <code>next</code>. Так при запуске и при переходе обновятся изображение, подпись и счётчик.</p>
+<h3 id="подключите-движение-назад">Подключите движение назад</h3>
+<p>Добавьте обработчик <code>previous.addActionListener</code> перед созданием окна. Внутри измените тот же <code>current</code> по <a href="051-kotlin-gallery-navigation-tests.html#%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%BF%D0%B5%D1%80%D0%B5%D1%85%D0%BE%D0%B4%D0%B0">правилу для обратного перехода</a>. После присваивания вызовите <code>renderCurrent()</code>. Запустите программу и попробуйте нажать «Предыдущее фото» на первом снимке.</p>
+<h2 id="проверьте-на-своём-наборе">Проверьте на своём наборе</h2>
+<ol>
+<li><strong>При запуске</strong> сравните первый снимок, подпись и счётчик.</li>
+<li><strong>В середине показа</strong> нажмите «Следующее фото», затем «Предыдущее фото». Должна восстановиться исходная тройка: снимок, подпись и счётчик.</li>
+<li><strong>На краях списка</strong> нажмите «Предыдущее фото» с первого снимка и «Следующее фото» с последнего. Сверьте результат с прогнозами из <a href="051-kotlin-gallery-navigation-tests.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82-%D0%B2-%D0%BE%D0%BA%D0%BD%D0%B5">таблицы проверок</a>.</li>
+<li><strong>С одним снимком</strong> временно оставьте одну запись в копии списка, запустите программу и нажмите обе кнопки. Снимок и подпись сохраняются, счётчик показывает «1 из 1». Верните свой полный список и запустите итоговый вариант ещё раз.</li>
+</ol>
+<aside class="callout" data-callout="check">
+<p class="callout-title">Работа готова к показу</p><p>При запуске и после каждого нажатия изображение, подпись и счётчик соответствуют выбранному снимку. Оба перехода через край работают, галерея из одного снимка выдерживает нажатия обеих кнопок.</p>
+</aside>
+<h2 id="покажите-результат">Покажите результат</h2>
+<p>Откройте свою галерею с полным набором фотографий. Покажите обычное переключение и оба перехода через край. Для одного перехода назовите начальный индекс, покажите условие в обработчике и объясните, откуда функция получает подпись и числа для счётчика. Если при работе нашли ошибку, покажите, каким действием вы её обнаружили и как проверили исправление.</p></main>
+    <footer class="site-footer">
+      <nav class="site-section-links" aria-label="Разделы сайта">
+        <a href="../../index.html">Старт</a>
+        <a href="../spo.html">СПО</a>
+        <a href="../index.html">Школа</a>
+        <a href="../../qr.html">QR</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
