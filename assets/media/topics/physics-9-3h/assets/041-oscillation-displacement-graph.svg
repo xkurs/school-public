@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="262" viewBox="0 0 540 262" role="img" aria-labelledby="title description">
+  <title id="title">Амплитуда и период на графике смещения</title>
+  <desc id="description">Синусоида с амплитудой 4 сантиметра и периодом 2 секунды. Соседние максимумы отмечены на 0,5 и 2,5 секунды.</desc>
+  <defs>
+    <marker id="axis-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#334155"/>
+    </marker>
+    <marker id="measure-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#9a3412"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="538" height="260" rx="12" fill="#fff" stroke="#cbd5e1"/>
+  <g fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 4">
+    <path d="M66 88 H488 M66 224 H465"/>
+    <path d="M123 47 V156 M351 47 V156"/>
+  </g>
+  <g fill="none" stroke="#334155" stroke-width="1.7">
+    <path d="M66 234 V30" marker-end="url(#axis-arrow)"/>
+    <path d="M66 156 H503" marker-end="url(#axis-arrow)"/>
+    <path d="M61 88 H66 M61 224 H66 M123 152 V162 M180 152 V162 M237 152 V162 M294 152 V162 M351 152 V162 M408 152 V162 M465 152 V162"/>
+  </g>
+  <path d="M66 156 C85 120 104 88 123 88 S161 120 180 156 S218 224 237 224 S275 192 294 156 S332 88 351 88 S389 120 408 156 S446 224 465 224" fill="none" stroke="#075985" stroke-width="3.6" stroke-linecap="round"/>
+  <g fill="#075985">
+    <circle cx="123" cy="88" r="4.5"/>
+    <circle cx="351" cy="88" r="4.5"/>
+  </g>
+  <g fill="none" stroke="#9a3412" stroke-width="1.8" marker-start="url(#measure-arrow)" marker-end="url(#measure-arrow)">
+    <path d="M125 47 H349"/>
+    <path d="M488 90 V154"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#1e293b">
+    <text x="23" y="26">x, см</text>
+    <text x="506" y="178">t, с</text>
+    <g text-anchor="end">
+      <text x="55" y="94">4</text>
+      <text x="55" y="162">0</text>
+      <text x="55" y="230">−4</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="123" y="181">0,5</text>
+      <text x="180" y="148">1</text>
+      <text x="237" y="148">1,5</text>
+      <text x="294" y="181">2</text>
+      <text x="351" y="181">2,5</text>
+      <text x="408" y="148">3</text>
+      <text x="465" y="148">3,5</text>
+    </g>
+    <g fill="#9a3412" font-weight="bold">
+      <text x="237" y="35" text-anchor="middle">T</text>
+      <text x="499" y="128">A</text>
+    </g>
+  </g>
+</svg>

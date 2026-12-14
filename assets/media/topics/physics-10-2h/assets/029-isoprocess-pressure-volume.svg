@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="266" viewBox="0 0 480 266" role="img" aria-labelledby="title description">
+  <title id="title">Изопроцессы на графике давления от объёма</title>
+  <desc id="description">Изотерма убывает по гиперболе, изобара проходит горизонтально, изохора вертикальна. Три линии пересекаются в одном состоянии газа.</desc>
+  <defs>
+    <marker id="axis-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="478" height="264" rx="12" fill="#fff" stroke="#cbd5e1"/>
+  <g fill="none" stroke="#334155" stroke-width="1.7">
+    <path d="M60 230 V36" marker-end="url(#axis-arrow)"/>
+    <path d="M60 230 H428" marker-end="url(#axis-arrow)"/>
+    <path d="M54 145 H60 M180 230 V236"/>
+  </g>
+  <g fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4">
+    <path d="M60 145 H77 M180 214 V230"/>
+  </g>
+  <g fill="none" stroke-width="3.2" stroke-linecap="round">
+    <path d="M120 60 C130 88.3 140 104.1 150 116.7 S170 137.9 180 145 S220 167 240 173.3 S280 184 300 187.5 S340 193.7 360 196" stroke="#075985"/>
+    <path d="M77 145 H409" stroke="#9a3412" stroke-dasharray="10 5"/>
+    <path d="M180 46 V214" stroke="#166534" stroke-dasharray="3 5"/>
+  </g>
+  <circle cx="180" cy="145" r="4.5" fill="#1e293b"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#1e293b">
+    <text x="18" y="28">p, кПа</text>
+    <text x="435" y="235">V, л</text>
+    <text x="50" y="151" text-anchor="end">100</text>
+    <text x="180" y="253" text-anchor="middle">4</text>
+    <text x="195" y="57" fill="#166534">Изохора</text>
+    <text x="333" y="132" fill="#9a3412">Изобара</text>
+    <text x="309" y="219" fill="#075985">Изотерма</text>
+  </g>
+</svg>
