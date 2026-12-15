@@ -14,7 +14,7 @@
   <script defer src="../../assets/offline.js"></script>
   <script defer src="../../assets/quotes.js"></script>
   
-  
+  <script defer src="../../assets/article.js"></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main-content">К содержанию</a>
@@ -31,16 +31,6 @@
   <div class="layout">
     <main id="main-content"><h1 id="условия-if-и-when-диапазоны-и-циклы">Условия if и when, диапазоны и циклы</h1>
 <p>В <a href="035-kotlin-calculations-and-strings.html">задачах №1–2</a> для любых допустимых данных выполнялись одни и те же вычисления. Теперь программа сможет выбрать результат по условию и повторить вычисление для нескольких чисел. Запускайте каждый пример отдельно в OpenIDE или в режиме JVM в Kotlin Playground.</p>
-<nav aria-label="Содержание" class="article-contents">
-<p class="callout-title">Содержание</p><ul>
-<li><a href="036-kotlin-conditions-ranges-and-loops.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D0%B9-%D1%87%D0%B5%D1%80%D0%B5%D0%B7-if">Проверка условий через if</a></li>
-<li><a href="036-kotlin-conditions-ranges-and-loops.html#%D0%B2%D1%8B%D0%B1%D0%BE%D1%80-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B8-%D1%87%D0%B5%D1%80%D0%B5%D0%B7-when">Выбор операции через when</a></li>
-<li><a href="036-kotlin-conditions-ranges-and-loops.html#%D0%B4%D0%B8%D0%B0%D0%BF%D0%B0%D0%B7%D0%BE%D0%BD%D1%8B-%D0%B8-%D1%86%D0%B8%D0%BA%D0%BB-for">Диапазоны и цикл for</a></li>
-<li><a href="036-kotlin-conditions-ranges-and-loops.html#%D1%86%D0%B8%D0%BA%D0%BB-while-%D0%B8-%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D0%B5-%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B8">Цикл while и условие остановки</a></li>
-<li><a href="036-kotlin-conditions-ranges-and-loops.html#%D1%81%D0%B0%D0%BC%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8-3-%D0%B8-4">Самостоятельные задачи 3 и 4</a></li>
-<li><a href="036-kotlin-conditions-ranges-and-loops.html#%D1%81%D0%B0%D0%BC%D0%BE%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0">Самопроверка</a></li>
-</ul>
-</nav>
 <h2 id="проверка-условий-через-if">Проверка условий через if</h2>
 <p>Определим знак целого числа. Сравнения <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> и <code>==</code> дают <code>true</code> или <code>false</code>. Знак <code>=</code> присваивает значение, а <code>==</code> сравнивает значения. Оператор <code>&amp;&amp;</code> означает «и», оператор <code>||</code> означает «или». Например, условие <code>n &gt;= 10 &amp;&amp; n &lt;= 99</code> истинно для положительных двузначных целых чисел.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>

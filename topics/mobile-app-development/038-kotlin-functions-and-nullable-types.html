@@ -14,7 +14,7 @@
   <script defer src="../../assets/offline.js"></script>
   <script defer src="../../assets/quotes.js"></script>
   
-  
+  <script defer src="../../assets/article.js"></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main-content">К содержанию</a>
@@ -31,16 +31,6 @@
   <div class="layout">
     <main id="main-content"><h1 id="функции-параметры-nullable-типы-и-проверка-данных">Функции, параметры, nullable-типы и проверка данных</h1>
 <p>В <a href="037-kotlin-actions-and-boundary-tests.html">предыдущих задачах</a> исходные числа уже были записаны в коде как числа. Пользователь приложения вводит данные в текстовое поле, и сначала программа получает строку. На примере таймера разберём, как превратить строку в целое число, проверить допустимый диапазон и передать подготовленное значение в функцию расчёта.</p>
-<nav aria-label="Содержание" class="article-contents">
-<p class="callout-title">Содержание</p><ul>
-<li><a href="038-kotlin-functions-and-nullable-types.html#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B0%D1%80%D0%B3%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B-%D0%B8-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8">Параметры, аргументы и результат функции</a></li>
-<li><a href="038-kotlin-functions-and-nullable-types.html#%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B0-%D1%86%D0%B5%D0%BB%D0%BE%D0%B5-%D1%87%D0%B8%D1%81%D0%BB%D0%BE-%D0%B8-null">Строка, целое число и null</a></li>
-<li><a href="038-kotlin-functions-and-nullable-types.html#%D0%BF%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85">Порядок проверки данных</a></li>
-<li><a href="038-kotlin-functions-and-nullable-types.html#%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80-%D1%81-%D1%82%D0%B0%D0%B9%D0%BC%D0%B5%D1%80%D0%BE%D0%BC">Демонстрационный пример с таймером</a></li>
-<li><a href="038-kotlin-functions-and-nullable-types.html#%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4-%D0%B8-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D1%81%D0%B5%D0%B1%D1%8F">Предскажите вывод и проверьте себя</a></li>
-<li><a href="038-kotlin-functions-and-nullable-types.html#%D0%BD%D0%B0%D0%BF%D0%B8%D1%88%D0%B8%D1%82%D0%B5-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8E-parseminutes">Напишите функцию parseMinutes</a></li>
-</ul>
-</nav>
 <h2 id="параметры-аргументы-и-результат-функции">Параметры, аргументы и результат функции</h2>
 <p>Функция <code>minutesToSeconds</code> получает целое число минут и возвращает целое число секунд.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">minutesToSeconds</span><span class="p">(</span><span class="n">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>

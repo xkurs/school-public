@@ -14,7 +14,7 @@
   <script defer src="../../assets/offline.js"></script>
   <script defer src="../../assets/quotes.js"></script>
   
-  
+  <script defer src="../../assets/article.js"></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main-content">К содержанию</a>
@@ -31,13 +31,6 @@
   <div class="layout">
     <main id="main-content"><h1 id="проверка-границы-неверного-ввода-и-пустого-списка">Проверка границы, неверного ввода и пустого списка</h1>
 <p>Готовая программа ниже проверяет функции из <a href="046-kotlin-route-report.html">планировщика пары 46</a>. Разберите, какие данные получает каждая проверка, с чем она сравнивает результат и какое сообщение укажет на ошибку. На защите нужно объяснить ход проверки по коду.</p>
-<nav aria-label="Содержание" class="article-contents">
-<p class="callout-title">Содержание</p><ul>
-<li><a href="047-kotlin-route-edge-cases.html#%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D0%B5-%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%8B%D0%B5-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8">Запустите готовые проверки</a></li>
-<li><a href="047-kotlin-route-edge-cases.html#%D0%BA%D0%B0%D0%BA-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D1%8B-%D0%BF%D1%8F%D1%82%D1%8C-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BE%D0%BA">Как устроены пять проверок</a></li>
-<li><a href="047-kotlin-route-edge-cases.html#%D1%83%D1%81%D1%82%D0%BD%D0%B0%D1%8F-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0">Устная защита</a></li>
-</ul>
-</nav>
 <h2 id="запустите-готовые-проверки">Запустите готовые проверки</h2>
 <p>Скопируйте пример целиком в отдельный <code>Main.kt</code> проекта Kotlin/JVM и запустите <code>main</code>. При успешном запуске в консоли появятся пять строк с отметками о прохождении.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ExcursionSite</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>

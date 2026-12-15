@@ -15,7 +15,7 @@
   <script defer src="../../assets/quotes.js"></script>
   
   <script src="../../assets/math.js"></script>
-<script defer src="../../assets/mathjax/es5/tex-svg.js"></script>
+<script defer src="../../assets/mathjax/es5/tex-svg.js"></script><script defer src="../../assets/article.js"></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main-content">К содержанию</a>
@@ -32,14 +32,6 @@
   <div class="layout">
     <main id="main-content"><h1 id="первые-программы-kotlin-вычисления-и-строки">Первые программы Kotlin: вычисления и строки</h1>
 <p>Начинаем общий блок задач под номерами 1–6. Первые две — про прямоугольник и перевод минут. Работайте в среде, которая запустилась на <a href="034-kotlin-playground-basics.html">задании 34</a>. Входные данные задавайте в начале программы, чтобы менять их между запусками.</p>
-<nav aria-label="Содержание" class="article-contents">
-<p class="callout-title">Содержание</p><ul>
-<li><a href="035-kotlin-calculations-and-strings.html#%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B8-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%B0">Вычисления и вывод</a></li>
-<li><a href="035-kotlin-calculations-and-strings.html#%D1%86%D0%B5%D0%BB%D0%BE%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5-%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B8-%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%BE%D0%BA">Деление и остаток</a></li>
-<li><a href="035-kotlin-calculations-and-strings.html#%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8-1-%D0%B8-2">Задачи 1 и 2</a></li>
-<li><a href="035-kotlin-calculations-and-strings.html#%D0%BA%D0%B0%D0%BA-%D1%81%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D1%8C-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D1%8B">Как сохранить результаты</a></li>
-</ul>
-</nav>
 <h2 id="вычисления-и-вывод-результата">Вычисления и вывод результата</h2>
 <p>Пусть длина стороны квадрата <span class="arithmatex">\(a = 2.5\)</span> см. Его периметр <span class="arithmatex">\(P = 4a\)</span>. Сохраним сторону и результат в отдельных переменных.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>

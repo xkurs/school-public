@@ -14,7 +14,7 @@
   <script defer src="../../assets/offline.js"></script>
   <script defer src="../../assets/quotes.js"></script>
   
-  
+  <script defer src="../../assets/article.js"></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main-content">К содержанию</a>
@@ -31,14 +31,6 @@
   <div class="layout">
     <main id="main-content"><h1 id="выбор-действия-повторение-и-проверка-граничных-случаев">Выбор действия, повторение и проверка граничных случаев</h1>
 <p>Продолжите общий блок математических задач. Примените цикл <code>for</code> и условие <code>if</code> из <a href="036-kotlin-conditions-ranges-and-loops.html">предыдущей статьи</a> к поиску наибольшего общего делителя, а <code>when</code> — к выбору действия в калькуляторе. Работайте в OpenIDE или Kotlin Playground в режиме JVM. Для каждого запуска задавайте данные прямо в коде через <code>val</code> и меняйте их для самопроверки.</p>
-<nav aria-label="Содержание" class="article-contents">
-<p class="callout-title">Содержание</p><ul>
-<li><a href="037-kotlin-actions-and-boundary-tests.html#%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0-5-%D0%BD%D0%B0%D0%B8%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D0%B9-%D0%BE%D0%B1%D1%89%D0%B8%D0%B9-%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C">Задача №5</a></li>
-<li><a href="037-kotlin-actions-and-boundary-tests.html#%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0-6-%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80-%D1%87%D0%B5%D1%82%D1%8B%D1%80%D1%91%D1%85-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B9">Задача №6</a></li>
-<li><a href="037-kotlin-actions-and-boundary-tests.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D0%BE%D0%B1%D1%8B%D1%87%D0%BD%D1%8B%D0%B5-%D0%B8-%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B5-%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B8">Проверьте обычные и граничные случаи</a></li>
-<li><a href="037-kotlin-actions-and-boundary-tests.html#%D0%BF%D0%BE%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82">Покажите результат</a></li>
-</ul>
-</nav>
 <h2 id="задача-5-наибольший-общий-делитель">Задача №5. Наибольший общий делитель</h2>
 <p>Задайте в <code>Gcd.kt</code> два целых числа <code>a</code> и <code>b</code>. Если хотя бы одно выходит за пределы <code>1..1000</code>, выведите <code>Введите числа от 1 до 1000</code> и пропустите поиск. Для допустимых чисел найдите и выведите их наибольший общий делитель (НОД) перебором.</p>
 <p>Положительное число <code>divisor</code> делит <code>a</code>, если остаток <code>a % divisor</code> равен нулю. Общий делитель должен делить оба числа. Например, общие делители 8 и 12 — это 1, 2 и 4. Самый большой из них — 4. Для своей программы определите, почему достаточно перебирать числа от 1 до меньшего из двух входных значений. Для меньшего значения можно использовать <code>minOf(a, b)</code>.</p>

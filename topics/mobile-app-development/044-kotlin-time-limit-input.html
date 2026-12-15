@@ -14,7 +14,7 @@
   <script defer src="../../assets/offline.js"></script>
   <script defer src="../../assets/quotes.js"></script>
   
-  
+  <script defer src="../../assets/article.js"></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main-content">К содержанию</a>
@@ -31,15 +31,6 @@
   <div class="layout">
     <main id="main-content"><h1 id="ввод-ограничения-по-времени-и-проверка-данных-в-kotlin">Ввод ограничения по времени и проверка данных в Kotlin</h1>
 <p>В <a href="043-kotlin-console-route-prototype.html">первом прототипе</a> предел был записан в коде. В готовой программе ниже пользователь вводит его с клавиатуры. Запустите программу, проследите, как данные проходят от ввода до отчёта, и подготовьтесь устно объяснить её работу, показывая нужные строки кода.</p>
-<nav aria-label="Содержание" class="article-contents">
-<p class="callout-title">Содержание</p><ul>
-<li><a href="044-kotlin-time-limit-input.html#%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D0%B5-%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%83%D1%8E-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83">Запустите готовую программу</a></li>
-<li><a href="044-kotlin-time-limit-input.html#%D0%BA%D1%82%D0%BE-%D0%BA%D0%BE%D0%B3%D0%BE-%D0%B2%D1%8B%D0%B7%D1%8B%D0%B2%D0%B0%D0%B5%D1%82">Кто кого вызывает</a></li>
-<li><a href="044-kotlin-time-limit-input.html#%D0%BA%D0%B0%D0%BA-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8F%D0%B5%D1%82-%D0%B2%D0%B2%D0%BE%D0%B4">Как программа проверяет ввод</a></li>
-<li><a href="044-kotlin-time-limit-input.html#%D0%BA%D0%B0%D0%BA-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82-%D0%BE%D1%82%D1%87%D1%91%D1%82">Как программа строит отчёт</a></li>
-<li><a href="044-kotlin-time-limit-input.html#%D1%83%D1%81%D1%82%D0%BD%D0%B0%D1%8F-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0">Устная защита</a></li>
-</ul>
-</nav>
 <h2 id="запустите-готовую-программу">Запустите готовую программу</h2>
 <p>Скопируйте весь пример в один файл <code>Main.kt</code> консольного проекта Kotlin/JVM. Запустите <code>main</code> в OpenIDE, щёлкните в консоли, введите <code>10</code> и нажмите Enter. Для каждого следующего примера запускайте программу заново.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ExcursionSite</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
