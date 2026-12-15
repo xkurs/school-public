@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Расписания, физика и информатика">
-  <title>Итоги Kotlin: данные, состояние и события в фотогалерее — shkolar.site</title>
+  <title>Итоги курса: App Inventor, PWA и Kotlin — shkolar.site</title>
   <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/050-kotlin-gallery-state-and-events.html">
   <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
   <link rel="manifest" href="../../manifest.webmanifest">
@@ -29,71 +29,32 @@
     </details>
   </header>
   <div class="layout">
-    <main id="main-content"><h1 id="итоги-kotlin-данные-состояние-и-события-в-фотогалерее">Итоги Kotlin: данные, состояние и события в фотогалерее</h1>
-<p>В <a href="048-kotlin-route-selection-rule.html">заготовке фотогалереи</a> функция <code>showPhoto</code> получает запись со снимком и подписью. На <a href="049-kotlin-peer-review-and-debugging.html">предыдущей паре</a> мы добавили переход вперёд. Проследим одно нажатие от кнопки до экрана и разберём, какая часть программы отвечает за каждый шаг.</p>
+    <main id="main-content"><h1 id="итоги-курса-app-inventor-pwa-и-kotlin">Итоги курса: App Inventor, PWA и Kotlin</h1>
+<p>За курс мы сделали прототип в App Inventor, веб-приложение PWA и фотогалерею на Kotlin. Соберём из этих работ мини-справочник из трёх страниц. Каждая страница напомнит, что мы сделали, как это работало и что проверяли.</p>
 <nav aria-label="Содержание" class="article-contents">
 <p class="callout-title">Содержание</p><ul>
-<li><a href="050-kotlin-gallery-state-and-events.html#%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5-%D0%B8-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD">Данные, состояние и экран</a></li>
-<li><a href="050-kotlin-gallery-state-and-events.html#%D1%87%D1%82%D0%BE-%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82-%D0%BF%D1%80%D0%B8-%D0%BD%D0%B0%D0%B6%D0%B0%D1%82%D0%B8%D0%B8">Что происходит при нажатии</a></li>
-<li><a href="050-kotlin-gallery-state-and-events.html#%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5-%D0%B4%D0%B2%D0%B0-%D0%BD%D0%B0%D0%B6%D0%B0%D1%82%D0%B8%D1%8F">Предскажите два нажатия</a></li>
+<li><a href="050-kotlin-gallery-state-and-events.html#app-inventor-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD-%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8-%D0%B8-%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D1%8F">App Inventor — экран, блоки и события</a></li>
+<li><a href="050-kotlin-gallery-state-and-events.html#pwa-%D0%B2%D0%B5%D0%B1-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BD%D0%B0-%D1%82%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%D0%B5">PWA — веб-приложение на телефоне</a></li>
+<li><a href="050-kotlin-gallery-state-and-events.html#kotlin-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5-%D0%B8-%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D1%8F">Kotlin — данные, состояние и события</a></li>
+<li><a href="050-kotlin-gallery-state-and-events.html#%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%8C%D1%82%D0%B5-%D1%82%D1%80%D0%B8-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B">Подготовьте три страницы</a></li>
 </ul>
 </nav>
-<h2 id="данные-состояние-и-экран">Данные, состояние и экран</h2>
-<p>Возьмём для разбора три фотографии. Индекс в списке начинается с нуля, а порядковый номер для зрителя начинается с единицы.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">Индекс</th>
-<th>Файл из записи <code>Photo</code></th>
-<th>Подпись из той же записи</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">0</td>
-<td><code>entrance.jpg</code></td>
-<td>Вход</td>
-</tr>
-<tr>
-<td style="text-align: right;">1</td>
-<td><code>library.jpg</code></td>
-<td>Библиотека</td>
-</tr>
-<tr>
-<td style="text-align: right;">2</td>
-<td><code>workshop.jpg</code></td>
-<td>Мастерская</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>Данные</strong> — список <code>photos</code>. Каждая запись <code>Photo</code> связывает имя файла с подписью. Чтобы переименовать подпись, найдите нужную запись в списке.</li>
-<li><strong>Состояние</strong> — переменная <code>current</code>. Она хранит индекс снимка, который сейчас выбран. При старте <code>current</code> равно <code>0</code>.</li>
-<li><strong>Отображение</strong> — функция <code>showPhoto(photos[current])</code>. Она получает одну запись, по её имени файла загружает изображение, а её подпись выводит в окне.</li>
-</ul>
-<aside class="callout" data-callout="note">
-<p class="callout-title">Один индекс для всего экрана</p><p>Снимок и подпись берутся из одной записи <code>Photo</code>. Когда появится счётчик, его тоже можно вычислить из <code>current</code> и размера списка. Так все три элемента будут описывать один и тот же снимок.</p>
-</aside>
-<h2 id="что-происходит-при-нажатии">Что происходит при нажатии</h2>
-<p>Вот обработчик кнопки из галереи с переходом вперёд. Переменная <code>current</code> объявлена снаружи обработчика, рядом со списком <code>photos</code>.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="n">next</span><span class="p">.</span><span class="na">addActionListener</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">current</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">photos</span><span class="p">.</span><span class="na">lastIndex</span><span class="p">)</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span>
-<span class="w">    </span><span class="n">showPhoto</span><span class="p">(</span><span class="n">photos</span><span class="o">[</span><span class="n">current</span><span class="o">]</span><span class="p">)</span>
-<span class="p">}</span>
+<h2 id="app-inventor-экран-блоки-и-события">App Inventor — экран, блоки и события</h2>
+<p>В App Inventor вы размещали кнопки, подписи и другие компоненты экрана в Designer. Во вкладке Blocks задавали поведение. Например, блок события нажатия кнопки открывал другой экран. Обратный переход тоже проверяли на телефоне. Откройте <a href="008-multi-screen-app-refinement.html">работу над многоэкранным приложением</a> и назовите компонент, его событие и видимый результат.</p>
+<h2 id="pwa-веб-приложение-на-телефоне">PWA — веб-приложение на телефоне</h2>
+<p>HTML задавал структуру страниц, CSS отвечал за оформление и адаптацию к узкому экрану, JavaScript обрабатывал действия пользователя. В <a href="029-https-manifest-and-installation.html">работе с манифестом</a> вы задавали имя приложения, значок и стартовую страницу. <a href="030-service-worker-and-offline-cache.html">Service worker</a> мог сохранять нужные файлы в кеш, чтобы выбранный сценарий работал без сети. Запуск с иконки и работа без сети — две отдельные проверки. Вспомните, какой маршрут по своему веб-проекту вы могли показать на телефоне.</p>
+<h2 id="kotlin-данные-состояние-и-события">Kotlin — данные, состояние и события</h2>
+<p>В <a href="049-kotlin-peer-review-and-debugging.html">фотогалерее</a> список хранил файлы и подписи, переменная <code>current</code> запоминала выбранный индекс, а обработчик кнопки менял его и обновлял окно. Эту же логику перенесём в справочник. Теперь запись содержит три поля.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CoursePage</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">title</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">imageFile</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">summary</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
 </code></pre></div>
-<ol>
-<li>До нажатия открыта «Библиотека», поэтому <code>current</code> равно <code>1</code>.</li>
-<li>Нажатие запускает блок внутри <code>addActionListener</code>. Последний индекс равен <code>2</code>, поэтому условие <code>current == photos.lastIndex</code> ложно и в <code>current</code> записывается <code>2</code>.</li>
-<li>В вызов <code>showPhoto(photos[current])</code> попадает <code>photos[2]</code>. Окно показывает <code>workshop.jpg</code> и подпись «Мастерская».</li>
-</ol>
-<p>Переменная хранит новое значение между нажатиями. Если нажать кнопку ещё раз, обработчик начнёт с индекса <code>2</code> и выберет <code>0</code>. Вызов <code>showPhoto</code> снова обновит оба элемента. Если убрать этот вызов, запись в <code>current</code> состоится, а окно продолжит показывать прежний снимок.</p>
-<h2 id="предскажите-два-нажатия">Предскажите два нажатия</h2>
-<ol>
-<li>Галерея только открылась. Запишите индекс и подпись сразу после запуска, после первого нажатия и после второго нажатия.</li>
-<li>Начните с «Мастерской» и снова предскажите два нажатия. В какой момент сработала ветвь с <code>0</code>?</li>
-<li>Объясните, что изменится при нажатии, если объявить <code>var current = 0</code> внутри обработчика и убрать внешнее объявление. Учитывайте, что начальный показ в таком варианте вызывается отдельно через <code>showPhoto(photos[0])</code>.</li>
-</ol>
-<p>На <a href="051-kotlin-gallery-navigation-tests.html">следующей паре</a> добавим правило для обратного перехода и составим проверки для обоих направлений.</p></main>
+<p>Когда меняется <code>current</code>, программа берёт одну запись и выводит её заголовок, картинку и краткое объяснение. Например, при выборе страницы PWA пользователь должен увидеть заголовок PWA, изображение веб-каталога и текст о веб-проекте.</p>
+<aside class="callout" data-callout="note">
+<p class="callout-title">Что объединяет три работы</p><p>В App Inventor блок реагирует на кнопку, в PWA обработчик JavaScript — на действие в браузере, в Kotlin обработчик Swing — на кнопку в окне. В каждом случае можно проследить, что сделал пользователь, какие данные изменила программа и что появилось на экране.</p>
+</aside>
+<h2 id="подготовьте-три-страницы">Подготовьте три страницы</h2>
+<p>Для App Inventor, PWA и Kotlin запишите по три коротких пункта. Сверьтесь с <a href="052-kotlin-gallery-final-practice.html#%D1%87%D1%82%D0%BE-%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE-%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%BE-%D0%B1%D1%8B%D1%82%D1%8C-%D0%BD%D0%B0-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%D1%85">требованиями к содержанию</a>. Самостоятельно <a href="052-kotlin-gallery-final-practice.html#%D0%BF%D0%BE%D0%B4%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5-%D0%B8%D0%BB%D0%BB%D1%8E%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8">подберите к каждой теме иллюстрацию</a>, которая поможет объяснить один из ваших пунктов.</p>
+<p>Пример страницы App Inventor. «В Designer разместил кнопку „Каталог“. В Blocks связал нажатие этой кнопки с открытием экрана каталога. На телефоне проверил, что каталог открывается и из него можно вернуться на главный экран». Напишите страницы PWA и Kotlin по тому же принципу, опираясь на свои проекты.</p>
+<p>На <a href="051-kotlin-gallery-navigation-tests.html">следующей паре</a> разберём, как перелистывать эти страницы и проверять счётчик.</p></main>
     <footer class="site-footer">
       <nav class="site-section-links" aria-label="Разделы сайта">
         <a href="../../index.html">Старт</a>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Расписания, физика и информатика">
-  <title>Итоговая работа по Kotlin: доработка и демонстрация фотогалереи — shkolar.site</title>
+  <title>Итоговая работа: три страницы курса на Kotlin — shkolar.site</title>
   <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/052-kotlin-gallery-final-practice.html">
   <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
   <link rel="manifest" href="../../manifest.webmanifest">
@@ -29,49 +29,146 @@
     </details>
   </header>
   <div class="layout">
-    <main id="main-content"><h1 id="итоговая-работа-по-kotlin-доработка-и-демонстрация-фотогалереи">Итоговая работа по Kotlin: доработка и демонстрация фотогалереи</h1>
-<p>Откройте свой проект Kotlin/JVM с <a href="049-kotlin-peer-review-and-debugging.html">фотогалереей</a>. Добавьте кнопку «Предыдущее фото» и счётчик вида «2 из 5». Используйте фотографии, которые уже лежат в проекте. В конце покажите работу обеих кнопок и объясните один переход по коду.</p>
+    <main id="main-content"><h1 id="итоговая-работа-три-страницы-курса-на-kotlin">Итоговая работа: три страницы курса на Kotlin</h1>
+<p>Соберите в OpenIDE настольное приложение «Три страницы курса». В нём будут три иллюстрированные страницы об App Inventor, PWA и Kotlin. Используйте принцип <a href="049-kotlin-peer-review-and-debugging.html">фотогалереи</a> и добавьте две кнопки, «Предыдущая» и «Следующая», и счётчик страниц.</p>
 <nav aria-label="Содержание" class="article-contents">
 <p class="callout-title">Содержание</p><ul>
-<li><a href="052-kotlin-gallery-final-practice.html#%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D0%B5-%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%83%D1%8E-%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B5%D1%8E">Запустите исходную галерею</a></li>
-<li><a href="052-kotlin-gallery-final-practice.html#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D1%8C%D1%82%D0%B5-%D0%BA%D0%BD%D0%BE%D0%BF%D0%BA%D1%83-%D0%B8-%D1%81%D1%87%D1%91%D1%82%D1%87%D0%B8%D0%BA">Добавьте кнопку и счётчик</a></li>
-<li><a href="052-kotlin-gallery-final-practice.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D0%BD%D0%B0-%D1%81%D0%B2%D0%BE%D1%91%D0%BC-%D0%BD%D0%B0%D0%B1%D0%BE%D1%80%D0%B5">Проверьте на своём наборе</a></li>
-<li><a href="052-kotlin-gallery-final-practice.html#%D0%BF%D0%BE%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82">Покажите результат</a></li>
+<li><a href="052-kotlin-gallery-final-practice.html#%D1%87%D1%82%D0%BE-%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE-%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%BE-%D0%B1%D1%8B%D1%82%D1%8C-%D0%BD%D0%B0-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%D1%85">Что обязательно должно быть на страницах</a></li>
+<li><a href="052-kotlin-gallery-final-practice.html#%D0%BF%D0%BE%D0%B4%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5-%D0%B8%D0%BB%D0%BB%D1%8E%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8">Подберите иллюстрации</a></li>
+<li><a href="052-kotlin-gallery-final-practice.html#%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D0%B5-%D0%B7%D0%B0%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D1%83">Запустите заготовку</a></li>
+<li><a href="052-kotlin-gallery-final-practice.html#%D0%B7%D0%B0%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D1%82%D0%B5-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8E">Завершите навигацию</a></li>
+<li><a href="052-kotlin-gallery-final-practice.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D0%B8-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82">Проверьте и покажите результат</a></li>
 </ul>
 </nav>
-<h2 id="запустите-исходную-галерею">Запустите исходную галерею</h2>
-<p>В OpenIDE откройте свой <code>Main.kt</code> и запустите <code>main</code>. Убедитесь, что видно первый снимок, подпись совпадает с изображением, а «Следующее фото» переключает снимки и возвращает первый после последнего.</p>
-<aside class="callout" data-callout="tip">
-<p class="callout-title">Если переход вперёд ещё не работает</p><p>Сначала восстановите один общий <code>current</code> и рабочий обработчик «Следующее фото». Используйте <a href="050-kotlin-gallery-state-and-events.html#%D1%87%D1%82%D0%BE-%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82-%D0%BF%D1%80%D0%B8-%D0%BD%D0%B0%D0%B6%D0%B0%D1%82%D0%B8%D0%B8">разобранный обработчик</a> и снова запустите галерею. Если своего рабочего проекта нет, начните с <a href="048-kotlin-route-selection-rule.html">исходной заготовки с двумя снимками</a>.</p>
-</aside>
-<h2 id="добавьте-кнопку-и-счётчик">Добавьте кнопку и счётчик</h2>
-<h3 id="разместите-три-элемента-внизу-окна">Разместите три элемента внизу окна</h3>
-<p>Добавьте <code>import javax.swing.JPanel</code> к импортам. Перед созданием <code>JFrame</code> подготовьте панель, на которой будут обе кнопки и счётчик. Переменная <code>next</code> уже есть в исходной галерее.</p>
-<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">previous</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JButton</span><span class="p">(</span><span class="s">&quot;Предыдущее фото&quot;</span><span class="p">)</span>
-<span class="kd">val</span><span class="w"> </span><span class="nv">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLabel</span><span class="p">()</span>
-<span class="kd">val</span><span class="w"> </span><span class="nv">controls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JPanel</span><span class="p">()</span>
-<span class="n">controls</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">previous</span><span class="p">)</span>
-<span class="n">controls</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
-<span class="n">controls</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">next</span><span class="p">)</span>
-</code></pre></div>
-<p>Замените <code>window.add(next, BorderLayout.SOUTH)</code> строкой <code>window.add(controls, BorderLayout.SOUTH)</code>. После запуска внизу окна должны быть две кнопки. Текст счётчика появится после следующего шага.</p>
-<h3 id="свяжите-экран-с-текущей-позицией">Свяжите экран с текущей позицией</h3>
-<p>После объявления <code>current</code> и <code>position</code> добавьте локальную функцию <code>renderCurrent()</code>. Внутри неё вызовите <code>showPhoto</code> с выбранной записью и задайте <code>position.text</code>. Число слева — порядковый номер для зрителя, число справа — <code>photos.size</code>. Например, для внутреннего индекса <code>0</code> в списке из пяти фотографий счётчик показывает «1 из 5».</p>
-<p>Вызовите <code>renderCurrent()</code> вместо прежнего начального показа и вместо прямого вызова <code>showPhoto(photos[current])</code> в обработчике <code>next</code>. Так при запуске и при переходе обновятся изображение, подпись и счётчик.</p>
-<h3 id="подключите-движение-назад">Подключите движение назад</h3>
-<p>Добавьте обработчик <code>previous.addActionListener</code> перед созданием окна. Внутри измените тот же <code>current</code> по <a href="051-kotlin-gallery-navigation-tests.html#%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%BF%D0%B5%D1%80%D0%B5%D1%85%D0%BE%D0%B4%D0%B0">правилу для обратного перехода</a>. После присваивания вызовите <code>renderCurrent()</code>. Запустите программу и попробуйте нажать «Предыдущее фото» на первом снимке.</p>
-<h2 id="проверьте-на-своём-наборе">Проверьте на своём наборе</h2>
+<h2 id="что-обязательно-должно-быть-на-страницах">Что обязательно должно быть на страницах</h2>
+<p>Для каждой страницы нужны заголовок, одна подходящая иллюстрация и три коротких пункта. Используйте формулировки из <a href="050-kotlin-gallery-state-and-events.html">обзора курса</a> и добавьте примеры из своих проектов.</p>
+<h3 id="app-inventor">App Inventor</h3>
 <ol>
-<li><strong>При запуске</strong> сравните первый снимок, подпись и счётчик.</li>
-<li><strong>В середине показа</strong> нажмите «Следующее фото», затем «Предыдущее фото». Должна восстановиться исходная тройка: снимок, подпись и счётчик.</li>
-<li><strong>На краях списка</strong> нажмите «Предыдущее фото» с первого снимка и «Следующее фото» с последнего. Сверьте результат с прогнозами из <a href="051-kotlin-gallery-navigation-tests.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82-%D0%B2-%D0%BE%D0%BA%D0%BD%D0%B5">таблицы проверок</a>.</li>
-<li><strong>С одним снимком</strong> временно оставьте одну запись в копии списка, запустите программу и нажмите обе кнопки. Снимок и подпись сохраняются, счётчик показывает «1 из 1». Верните свой полный список и запустите итоговый вариант ещё раз.</li>
+<li>Назовите компонент, который вы разместили в Designer, и объясните, какое поведение задали ему в Blocks.</li>
+<li>Приведите одну связку «событие → действие». Например, объясните, что делает блок нажатия кнопки и какой экран он открывает.</li>
+<li>Опишите проверку на телефоне. Укажите, что нажали для перехода и как проверили возврат на предыдущий экран.</li>
+</ol>
+<h3 id="pwa">PWA</h3>
+<ol>
+<li>На примере своей страницы объясните, что в ней задаёт HTML, что оформляет CSS и какое действие обрабатывает JavaScript.</li>
+<li>Укажите, что задаёт манифест (например, имя, значок и стартовую страницу) и как service worker использует кеш для выбранного сценария без сети.</li>
+<li>Опишите две отдельные проверки: запуск приложения с иконки и прохождение выбранного сценария без сети. Если вы не проводили одну из проверок, запишите, как её выполнить и какой результат ожидается.</li>
+</ol>
+<h3 id="kotlin">Kotlin</h3>
+<ol>
+<li>Покажите, что хранит один объект <code>CoursePage</code> и зачем эти объекты собраны в список.</li>
+<li>Объясните, как событие нажатия меняет индекс <code>current</code> и как после этого обновляются заголовок, картинка, текст и счётчик.</li>
+<li>Разберите один граничный переход по своему коду. Назовите исходный индекс, новый индекс и страницу, которая откроется.</li>
 </ol>
 <aside class="callout" data-callout="check">
-<p class="callout-title">Работа готова к показу</p><p>При запуске и после каждого нажатия изображение, подпись и счётчик соответствуют выбранному снимку. Оба перехода через край работают, галерея из одного снимка выдерживает нажатия обеих кнопок.</p>
+<p class="callout-title">Что показать при сдаче</p><p>Все три страницы объясняют перечисленные пункты. В каждой есть пример из вашей работы или конкретный сценарий проверки. Обе кнопки и счётчик работают на обычных и граничных переходах.</p>
 </aside>
-<h2 id="покажите-результат">Покажите результат</h2>
-<p>Откройте свою галерею с полным набором фотографий. Покажите обычное переключение и оба перехода через край. Для одного перехода назовите начальный индекс, покажите условие в обработчике и объясните, откуда функция получает подпись и числа для счётчика. Если при работе нашли ошибку, покажите, каким действием вы её обнаружили и как проверили исправление.</p></main>
+<h2 id="подберите-иллюстрации">Подберите иллюстрации</h2>
+<p>Самостоятельно найдите или сделайте по одной иллюстрации к каждой странице. Выбирайте изображение, которое помогает объяснить конкретный пункт вашего текста. Подойдёт снимок блоков App Inventor, мобильного экрана PWA или окна вашей программы на Kotlin.</p>
+<p>Сохраните картинки в PNG или JPEG и поместите их в рабочую папку запуска Kotlin/JVM. Заготовка выводит путь к этой папке в консоль. Запишите точное имя каждого файла вместе с расширением и подставьте его в соответствующий объект <code>CoursePage</code>. Имена <code>app-inventor.png</code>, <code>pwa.png</code> и <code>kotlin.png</code> в примере показывают, где указать свои файлы.</p>
+<h2 id="запустите-заготовку">Запустите заготовку</h2>
+<p>Откройте проект Kotlin/JVM в OpenIDE. Вставьте пример в <code>Main.kt</code>. Если в файле есть строка <code>package ...</code>, оставьте её над импортами. Заготовка уже показывает три страницы и перелистывает их вперёд. Кнопка «Предыдущая» и счётчик подготовлены для доработки.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-language">Kotlin</span></div><pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">java.awt.BorderLayout</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.awt.Dimension</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.awt.Image</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.io.File</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.io.IOException</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.imageio.ImageIO</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.ImageIcon</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.JButton</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.JFrame</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.JLabel</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.JPanel</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.JScrollPane</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.JTextArea</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.SwingConstants</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">javax.swing.SwingUtilities</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CoursePage</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">title</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">imageFile</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">summary</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SwingUtilities</span><span class="p">.</span><span class="na">invokeLater</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">CoursePage</span><span class="p">(</span><span class="s">&quot;App Inventor&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;app-inventor.png&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s">&quot;В Designer размещали компоненты. В Blocks задавали события и переходы.&quot;</span><span class="p">),</span>
+<span class="w">        </span><span class="n">CoursePage</span><span class="p">(</span><span class="s">&quot;PWA&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;pwa.png&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s">&quot;HTML, CSS и JavaScript образуют веб-приложение. Запуск и работу без сети проверяем отдельно.&quot;</span><span class="p">),</span>
+<span class="w">        </span><span class="n">CoursePage</span><span class="p">(</span><span class="s">&quot;Kotlin&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;kotlin.png&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s">&quot;Список хранит страницы, а кнопка меняет индекс и обновляет окно.&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Рабочая папка: </span><span class="si">${</span><span class="n">File</span><span class="p">(</span><span class="s">&quot;</span><span class="p">.</span><span class="s">&quot;</span><span class="p">).</span><span class="na">canonicalPath</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">heading</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLabel</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">SwingConstants</span><span class="p">.</span><span class="na">CENTER</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">picture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLabel</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">SwingConstants</span><span class="p">.</span><span class="na">CENTER</span><span class="p">)</span>
+<span class="w">    </span><span class="n">picture</span><span class="p">.</span><span class="na">preferredSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dimension</span><span class="p">(</span><span class="m">540</span><span class="p">,</span><span class="w"> </span><span class="m">300</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">summary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JTextArea</span><span class="p">(</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">44</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">isEditable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">        </span><span class="n">lineWrap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="n">wrapStyleWord</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">previous</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JButton</span><span class="p">(</span><span class="s">&quot;Предыдущая&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JButton</span><span class="p">(</span><span class="s">&quot;Следующая&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLabel</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">controls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JPanel</span><span class="p">().</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">add</span><span class="p">(</span><span class="n">previous</span><span class="p">)</span>
+<span class="w">        </span><span class="n">add</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
+<span class="w">        </span><span class="n">add</span><span class="p">(</span><span class="n">next</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">showCurrentPage</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">page</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pages</span><span class="o">[</span><span class="n">current</span><span class="o">]</span>
+<span class="w">        </span><span class="n">heading</span><span class="p">.</span><span class="na">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">page</span><span class="p">.</span><span class="na">title</span>
+<span class="w">        </span><span class="n">summary</span><span class="p">.</span><span class="na">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">page</span><span class="p">.</span><span class="na">summary</span>
+<span class="w">        </span><span class="n">summary</span><span class="p">.</span><span class="na">caretPosition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="n">page</span><span class="p">.</span><span class="na">imageFile</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ImageIO</span><span class="p">.</span><span class="na">read</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kc">null</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">picture</span><span class="p">.</span><span class="na">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">image</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kc">null</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">minOf</span><span class="p">(</span><span class="m">540.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">image</span><span class="p">.</span><span class="na">width</span><span class="p">,</span><span class="w"> </span><span class="m">300.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">image</span><span class="p">.</span><span class="na">height</span><span class="p">,</span><span class="w"> </span><span class="m">1.0</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">image</span><span class="p">.</span><span class="na">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">scale</span><span class="p">).</span><span class="na">toInt</span><span class="p">().</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">image</span><span class="p">.</span><span class="na">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">scale</span><span class="p">).</span><span class="na">toInt</span><span class="p">().</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
+<span class="w">            </span><span class="n">ImageIcon</span><span class="p">(</span><span class="n">image</span><span class="p">.</span><span class="na">getScaledInstance</span><span class="p">(</span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="p">,</span><span class="w"> </span><span class="n">Image</span><span class="p">.</span><span class="na">SCALE_SMOOTH</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">picture</span><span class="p">.</span><span class="na">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">image</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="s">&quot;Проверьте файл: </span><span class="si">${</span><span class="n">file</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">&quot;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">        </span><span class="c1">// Здесь обновите текст счётчика.</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">next</span><span class="p">.</span><span class="na">addActionListener</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">current</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">pages</span><span class="p">.</span><span class="na">lastIndex</span><span class="p">)</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span>
+<span class="w">        </span><span class="n">showCurrentPage</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// Здесь добавьте обработчик кнопки previous.</span>
+<span class="w">    </span><span class="n">showCurrentPage</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JPanel</span><span class="p">(</span><span class="n">BorderLayout</span><span class="p">(</span><span class="m">8</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="p">)).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">add</span><span class="p">(</span><span class="n">heading</span><span class="p">,</span><span class="w"> </span><span class="n">BorderLayout</span><span class="p">.</span><span class="na">NORTH</span><span class="p">)</span>
+<span class="w">        </span><span class="n">add</span><span class="p">(</span><span class="n">picture</span><span class="p">,</span><span class="w"> </span><span class="n">BorderLayout</span><span class="p">.</span><span class="na">CENTER</span><span class="p">)</span>
+<span class="w">        </span><span class="n">add</span><span class="p">(</span><span class="n">JScrollPane</span><span class="p">(</span><span class="n">summary</span><span class="p">),</span><span class="w"> </span><span class="n">BorderLayout</span><span class="p">.</span><span class="na">SOUTH</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">window</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JFrame</span><span class="p">(</span><span class="s">&quot;Три страницы курса&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">defaultCloseOperation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JFrame</span><span class="p">.</span><span class="na">EXIT_ON_CLOSE</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">content</span><span class="p">,</span><span class="w"> </span><span class="n">BorderLayout</span><span class="p">.</span><span class="na">CENTER</span><span class="p">)</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">controls</span><span class="p">,</span><span class="w"> </span><span class="n">BorderLayout</span><span class="p">.</span><span class="na">SOUTH</span><span class="p">)</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">pack</span><span class="p">()</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">setLocationRelativeTo</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
+<span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="na">isVisible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Запустите <code>main</code> и пролистайте все страницы кнопкой «Следующая». Если вместо изображения видна подсказка, сравните имя и расширение файла с записью <code>CoursePage</code> и проверьте рабочую папку из консоли.</p>
+<h2 id="завершите-навигацию">Завершите навигацию</h2>
+<ol>
+<li>В <code>showCurrentPage()</code> обновите <code>position.text</code>. Слева выведите номер страницы для читателя, справа — общее число страниц. После запуска должно появиться «1 из 3».</li>
+<li>Зарегистрируйте обработчик <code>previous.addActionListener</code>. Используйте <a href="051-kotlin-gallery-navigation-tests.html#%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%BF%D0%B5%D1%80%D0%B5%D1%85%D0%BE%D0%B4%D0%B0">правило перехода назад</a>. После изменения <code>current</code> вызовите <code>showCurrentPage()</code>.</li>
+<li>Замените краткие тексты заготовки своими пунктами по трём темам. Для текста в несколько строк используйте тройные кавычки Kotlin и <code>trimIndent()</code> либо вставьте <code>\n</code> между пунктами. Если меняете изображение, обновите имя файла в той же записи <code>CoursePage</code>.</li>
+</ol>
+<h2 id="проверьте-и-покажите-результат">Проверьте и покажите результат</h2>
+<p>Пройдите <a href="051-kotlin-gallery-navigation-tests.html#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82-%D0%B2-%D0%BE%D0%BA%D0%BD%D0%B5">проверки переходов</a>. При показе откройте каждую страницу и назовите по одному важному моменту из неё. Затем покажите оба перехода через край и объясните по коду, почему счётчик, иллюстрация и описание переключаются вместе.</p></main>
     <footer class="site-footer">
       <nav class="site-section-links" aria-label="Разделы сайта">
         <a href="../../index.html">Старт</a>
