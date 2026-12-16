@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="284" viewBox="0 0 440 284" role="img" aria-labelledby="title desc">
+  <title id="title">Силы взаимодействия двух зарядов</title>
+  <desc id="desc">Верхняя пара отталкивается, нижняя притягивается. Стрелки каждой пары одинаковой длины.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#183955" d="M0 0 14 7 0 14 3 7Z"/>
+    </marker>
+    <g id="positive">
+      <circle r="23" fill="#ffe7dc" stroke="#a3390e" stroke-width="2"/>
+      <path d="M-10 0H10M0-10V10" stroke="#a3390e" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="440" height="284" rx="16" fill="#f3f7fb"/>
+  <path d="M20 142H420" stroke="#c6d6e3"/>
+  <g font-family="Segoe UI, sans-serif" text-anchor="middle" font-weight="600" font-size="23" fill="#183955">
+    <text x="220" y="36">Отталкивание</text>
+    <text x="220" y="178">Притяжение</text>
+  </g>
+  <use href="#positive" x="120" y="90"/>
+  <use href="#positive" x="320" y="90"/>
+  <use href="#positive" x="120" y="232"/>
+  <circle cx="320" cy="232" r="23" fill="#dcefff" stroke="#11599b" stroke-width="2"/>
+  <path d="M310 232H330" stroke="#11599b" stroke-width="4"/>
+  <g stroke="#183955" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M96 90H36"/>
+    <path d="M344 90H404"/>
+    <path d="M144 232H204"/>
+    <path d="M296 232H236"/>
+  </g>
+</svg>

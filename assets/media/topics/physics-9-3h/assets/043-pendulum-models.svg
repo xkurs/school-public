@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="480" viewBox="0 0 440 480" role="img" aria-labelledby="title desc">
+  <title id="title">Два способа вернуть груз к равновесию</title>
+  <desc id="desc">Вверху шарик движется по дуге вокруг точки подвеса. Внизу груз на пружине движется по прямой. Стрелки показывают направление возвращающей составляющей силы.</desc>
+  <defs>
+    <marker id="head" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 12 6 0 12 3 6Z" fill="#ab4416"/>
+    </marker>
+  </defs>
+  <rect width="440" height="480" rx="16" fill="#f3f7fb"/>
+  <g font-family="Segoe UI, sans-serif" font-size="21" fill="#183955" text-anchor="middle">
+    <text x="220" y="32" font-weight="bold">Математический маятник</text>
+    <path d="M175 55H265" stroke="#183955" stroke-width="7"/>
+    <path d="M220 55V205 M145 185A150 150 0 0 0 295 185" fill="none" stroke="#537488" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M220 55 295 185" stroke="#183955" stroke-width="3"/>
+    <circle cx="220" cy="55" r="5" fill="#183955"/>
+    <text x="274" y="115" font-style="italic">ℓ</text>
+    <circle cx="220" cy="205" r="14" fill="white" stroke="#537488" stroke-dasharray="4 3" stroke-width="2"/>
+    <circle cx="295" cy="185" r="14" fill="#086d85"/>
+    <path d="M280 194 238 218" stroke="#ab4416" stroke-width="4" marker-end="url(#head)"/>
+    <text x="220" y="245">Равновесие</text>
+    <path d="M20 266H420" stroke="#c6d6e3"/>
+    <text x="220" y="300" font-weight="bold">Пружинный маятник</text>
+    <path d="M32 332V406H410" fill="none" stroke="#183955" stroke-width="5"/>
+    <path d="M32 378H52l9-15 16 30 16-30 16 30 16-30 16 30 16-30 16 30 16-30 16 30 16-30 16 30 16-30 16 30 16-30 8 15H316" stroke="#183955" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <rect x="194" y="352" width="52" height="52" rx="5" stroke="#537488" stroke-dasharray="5 3" stroke-width="2" fill="white" fill-opacity=".7"/>
+    <rect x="316" y="352" width="52" height="52" rx="5" fill="#086d85"/>
+    <text x="342" y="386" fill="white" font-style="italic">m</text>
+    <path d="M342 334H226" stroke="#ab4416" stroke-width="4" marker-end="url(#head)"/>
+    <path d="M220 408V426" stroke="#537488" stroke-width="2"/>
+    <text x="220" y="453">Равновесие</text>
+  </g>
+</svg>
