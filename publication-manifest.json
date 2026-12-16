@@ -1339,7 +1339,7 @@
     "topics/physics-9-3h/assets/043-pendulum-models.svg"
   ],
   "stamp_version": 1,
-  "source_digest": "a51a29f8c55be7625158b78947b06d503d826c0091952b581687b1f8fdbf83d4",
+  "source_digest": "583db15a425183ed1701dc3da0eadf04e471a5bb6ad08132944d7af0679a20b7",
   "output_files": {
     ".gitattributes": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1537,7 +1537,7 @@
     "schedules/personal/2026-12-16.html": "6076c85a5fd90f1b0ae5448faaa10f1ea68734397d4f5a7c215b26fff95db01a",
     "schedules/personal/2026-12-17.html": "8e664877ef940d34b3939c78044bab3a81704b2e69a8db6e234a9b982039028d",
     "schedules/personal/2026-12-19.html": "b305595bf18148f875dee2d46b8fb11a31ed10215c2314cbf39b97957a06258a",
-    "sw.js": "3586b8d1b5078c08269b26e19c647711c20f685eb42bc4ef0927e09cf7c87e88",
+    "sw.js": "14261cc5d62c6d6f04a5c383cf420edddbeb7052a0854217803e54f166bcdf3e",
     "topics/index.html": "c6daa7781b936e262c8875949c62020d856fbf53ce79db71d1e1f9e48cb655cc",
     "topics/informatics-10-1h/computer-safety-and-principles-of-operation.html": "01673c9ac03d6e5c24c03231b8d2feb4d14b60e37f0edd99ce5183ad6ab7dcfc",
     "topics/informatics-10-1h/computer-technology-development-trends.html": "711b03b5d850546b8c70edd26f59a5cd6bfa256b6cc1ee16425d816b4b848833",
@@ -1811,7 +1811,7 @@
     "topics/physics-9-3h/index.html": "70f3a490fd36bc8f7e5966528e7472a59052098f90dc269da47113554aafa368",
     "topics/physics-9-3h/kinetic-energy-and-work.html": "cb7022b917f8e785df0f9e1660a8a525625432b2a6c6569daafa6aa738c0f586",
     "topics/physics-9-3h/mechanical-motion-and-material-point.html": "e691ab51d7f6ac02728c5fe94aba53795644104362c5a778d5825bd161cdefff",
-    "topics/physics-9-3h/mechanical-work-and-power.html": "d0ba818a344d59bcf0e47a7b10195f8f81c2bfa8a65809dd5b972ec6a29019d3",
+    "topics/physics-9-3h/mechanical-work-and-power.html": "d26a95d06c8089455366756dd3e86ca082eefc3f9a2b6794f94513793ec13e4a",
     "topics/physics-9-3h/momentum-and-collisions.html": "c47a8012101d9cadd9138f7689df8387427e2e285740171affe76b294a6f0e18",
     "topics/physics-9-3h/momentum-conservation-problems.html": "d9f3c95dca1b3c332759ea638ca5d1935d53fbc447a630813010ce5783108fda",
     "topics/physics-9-3h/motion-and-interaction-review.html": "8dd6d70f6f5768c67f37e85cdfc124df253049c3fea1d8693dfb25b6c0103922",
@@ -1821,7 +1821,7 @@
     "topics/physics-9-3h/nonuniform-linear-motion-average-and-instantaneous-speed.html": "61b9a8386777b5166b29a7bb3d1c832018b16dab5d400f09820436afd994adfa",
     "topics/physics-9-3h/oscillatory-motion.html": "0994efe25495351813105146ded7aa6cbdb4c86dc5bb3f0b745d7056910f08ae",
     "topics/physics-9-3h/reaction-motion.html": "843e5e99f94b9e0c08d38f44d0e5410647afbc71f6adc11fff67e362df2169e5",
-    "topics/physics-9-3h/simple-and-spring-pendulums.html": "cb9c5e348b3369a3ea212eac7128c72298378fff02023bc88eb8a741350f4a46",
+    "topics/physics-9-3h/simple-and-spring-pendulums.html": "6c415b2402666ebd7a23cf381ac68f2d2a1a64a68080c31a1b3f729ac333a362",
     "topics/physics-9-3h/sliding-friction-coefficient-lab.html": "bb2d18838bea0e283830d20c641e7628fa0aaec5e26bc0691fca13a6f7a9d400",
     "topics/physics-9-3h/speed-of-uniformly-accelerated-motion-and-velocity-graph.html": "699f6b18031c0e7a1568aa26d4a1c2635ced659038006f8b18d493e626c21d1d",
     "topics/physics-9-3h/spring-stiffness-lab.html": "4d55816d1c961c2bcf3bbcb11189f07d7747bf55efaae19d9f96011aa9cdbf23",
@@ -1832,5 +1832,5 @@
     "topics/physics-9-3h/work-of-gravity-elasticity-and-friction.html": "523da91d61b15513ae9182cef37339d8b574af3570197d9f51dfd2f2b5751244",
     "topics/spo.html": "fb8a858e94e99ad6f916e896b20e5831e4540675d80e37841f21df32b494fbe0"
   },
-  "manifest_digest": "8a2c406daeeaed24099bc07aab10a264497e59e7aa1f5ffb72c5eae7cd71505a"
+  "manifest_digest": "1759474b3641a6f8d19d02f01ff22a8ef3c8efecb0664ee35c814ff6c05f6b55"
 }
