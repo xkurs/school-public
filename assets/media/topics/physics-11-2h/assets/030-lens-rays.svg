@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 470" width="480" height="470" role="img" aria-labelledby="title">
+<title id="title">Построение изображения стрелки в собирающей и рассеивающей линзах</title>
+<rect width="480" height="470" rx="12" fill="#f7fafc"/>
+<defs>
+  <marker id="dir" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path fill="#af4718" d="M0 0 6 3 0 6Z"/></marker>
+  <g id="base">
+    <path d="M16 0H464" stroke="#65758b" stroke-width="1.5"/>
+    <path d="M120 -5V5M280 -5V5" stroke="#172b42" stroke-width="3"/>
+    <text x="120" y="25">F</text><text x="184" y="25">O</text><text x="280" y="25">F</text>
+    <path d="M80 0V-40m-6 10 6-10 6 10" fill="none" stroke="#006958" stroke-width="4"/>
+    <text x="60" y="-51" fill="#006958">A</text>
+  </g>
+</defs>
+<g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#172b42">
+  <g transform="translate(0 132)">
+    <text x="240" y="-102" font-size="21" font-weight="bold">Собирающая линза</text>
+    <use href="#base"/>
+    <path d="M200 -87V87 M191 -74 200 -87 209 -74M191 74 200 87 209 74" fill="none" stroke="#27548a" stroke-width="3"/>
+    <g fill="none" stroke="#af4718" stroke-width="2">
+      <path marker-mid="url(#dir)" d="M80 -40H154 200L350 35 440 80"/>
+      <path marker-mid="url(#dir)" d="M80 -40 140 -20 200 0 320 40 440 80"/>
+      
+    </g>
+    <path stroke="#7438a5" stroke-width="4" fill="none" d="M440 0V80m-6 -10 6 10 6 -10"/>
+    <text fill="#7438a5" x="458" y="84">A′</text>
+  </g>
+  <g transform="translate(0 372)">
+    <text x="240" y="-102" font-size="21" font-weight="bold">Рассеивающая линза</text>
+    <use href="#base"/>
+    <path d="M200 -87V87 M191 -87 200 -74 209 -87M191 87 200 74 209 87" fill="none" stroke="#27548a" stroke-width="3"/>
+    <g fill="none" stroke="#af4718" stroke-width="2">
+      <path marker-mid="url(#dir)" d="M80 -40H154 200L250 -65 292 -86"/>
+      <path marker-mid="url(#dir)" d="M80 -40 140 -20 200 0 320 40 440 80"/>
+      <path stroke-dasharray="5 4" d="M120 0 200 -40"/>
+    </g>
+    <path stroke="#7438a5" stroke-width="4" fill="none" d="M152 0V-16m-5 8 5-8 5 8"/>
+    <text fill="#7438a5" x="151" y="-54">A′</text>
+  </g>
+</g>
+</svg>

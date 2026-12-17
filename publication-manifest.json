@@ -262,6 +262,11 @@
       "title": "17 декабря, Чт"
     },
     {
+      "source": "schedules/personal/2026-12-18.md",
+      "output": "schedules/personal/2026-12-18.html",
+      "title": "18 декабря, Пт"
+    },
+    {
       "source": "schedules/personal/2026-12-19.md",
       "output": "schedules/personal/2026-12-19.html",
       "title": "19 декабря, Сб"
@@ -627,6 +632,11 @@
       "title": "Физика 10"
     },
     {
+      "source": "topics/physics-10-2h/030-internal-energy.md",
+      "output": "topics/physics-10-2h/internal-energy.html",
+      "title": "Внутренняя энергия термодинамической системы и способы её изменения. Количество теплоты и работа. Внутренняя энергия одноатомного идеального газа"
+    },
+    {
       "source": "topics/physics-10-2h/020-kinematics-dynamics-conservation-test.md",
       "output": "topics/physics-10-2h/kinematics-dynamics-conservation-test.html",
       "title": "Контрольная работа по теме «Кинематика. Динамика. Законы сохранения в механике»"
@@ -775,6 +785,11 @@
       "source": "topics/physics-11-2h/028-refraction-and-total-internal-reflection.md",
       "output": "topics/physics-11-2h/refraction-and-total-internal-reflection.html",
       "title": "Преломление света. Полное внутреннее отражение. Предельный угол полного внутреннего отражения"
+    },
+    {
+      "source": "topics/physics-11-2h/030-thin-lenses.md",
+      "output": "topics/physics-11-2h/thin-lenses.html",
+      "title": "Линзы. Построение изображений в линзе. Формула тонкой линзы. Увеличение линзы"
     },
     {
       "source": "topics/physics-11-2h/015-thomson-formula-and-lc-circuit-energy.md",
@@ -1297,6 +1312,7 @@
     "topics/physics-11-2h/assets/027-plane-mirror-rays.svg",
     "topics/physics-11-2h/assets/028-critical-angle-cases.svg",
     "topics/physics-11-2h/assets/028-refraction-at-water.svg",
+    "topics/physics-11-2h/assets/030-lens-rays.svg",
     "topics/physics-7-2h/assets/016-density-comparison.svg",
     "topics/physics-7-2h/assets/016-density-relations.svg",
     "topics/physics-7-2h/assets/016-displacement-volume.svg",
@@ -1339,7 +1355,7 @@
     "topics/physics-9-3h/assets/043-pendulum-models.svg"
   ],
   "stamp_version": 1,
-  "source_digest": "583db15a425183ed1701dc3da0eadf04e471a5bb6ad08132944d7af0679a20b7",
+  "source_digest": "768e13998099cb2a1302fbd8d67e6ef7abefabd35db18ba0cf6c392fc075289d",
   "output_files": {
     ".gitattributes": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1436,6 +1452,7 @@
     "assets/media/topics/physics-11-2h/assets/027-plane-mirror-rays.svg": "ee003bb16e072ddd24bf073a9f7901b600b84ca42f8284af85c4c899f02eb300",
     "assets/media/topics/physics-11-2h/assets/028-critical-angle-cases.svg": "fe8c19709d48fb55d0c91d2a19d6df5a5adfd2a9a10c6f26202bca98dbb680e8",
     "assets/media/topics/physics-11-2h/assets/028-refraction-at-water.svg": "47de244e8274bf620276da64e236c3fa810b1cabd4585693c95a5f2837a15327",
+    "assets/media/topics/physics-11-2h/assets/030-lens-rays.svg": "73b9fb999876013e8d4080ebf61ace9fa956e75ec6290fed2c334877fd456091",
     "assets/media/topics/physics-7-2h/assets/016-density-comparison.svg": "cab5fd2aa7cceff3918b40b8c10cc3ad0fe68b08d9ea80b0c560367258e7dc7d",
     "assets/media/topics/physics-7-2h/assets/016-density-relations.svg": "37321f92b2879edec604b27d10d004d4d69004526f853fb37df6e7e69b79a38c",
     "assets/media/topics/physics-7-2h/assets/016-displacement-volume.svg": "a4ec81d812e628252211d1984cbab2e1255c3cb4ad7929a6975b0ff9c1d69c7b",
@@ -1480,13 +1497,13 @@
     "assets/quotes.js": "d89491faa073a922c6149cc5187ae25b1813c6d48d4d65793e00b61837c555f1",
     "assets/site-qr.svg": "16bc79deb9d4a3b2a3335861d0950eeef92de31e7988e96c7eec68fd5bff3b21",
     "assets/style.css": "1e3482d9c4441bd5e75887a89329c94fa7a0d784cdeab653f9380f9f99692265",
-    "calendar/2026-10.html": "8f440235b7dc7beab042a807a1ab7866cbe8b05f6601c7705e393ee4041d9c32",
-    "calendar/2026-11.html": "b33eed61221ba47b7c17999af610340adc3c99c48d3bc63a3c8636d3dc41255d",
-    "calendar/2026-12.html": "fd485daf366edb13d3af8fcfa6a494762fe73f2c0fdca9aa71b2c72977c9a2cc",
+    "calendar/2026-10.html": "1893636cfdf9483ecfff4d9a7a91cd711c7da2f9823f0850b23277dc2c665d3e",
+    "calendar/2026-11.html": "32ad7632ee1a42c09d2bd67140b651b1d19d489715bb47eda2cc473024e91d9f",
+    "calendar/2026-12.html": "2b82281528e8da0fc06a78d48a58b0d4bf0b78e137aa8a6a8576fbc833fde0c4",
     "calendar/index.html": "6717decbf91075b75b3746693f9994099c226d8ef155eefbbdb7a3ef7dfc620f",
     "CNAME": "a88e58d2742981a3f92b2ca125fdde4b4072ab55106487f4973ceb23b7e66a12",
     "favicon.ico": "db28c1f3a1477b9fe964d09306431d787457f1e95d61dd0effcc461d20837f4c",
-    "index.html": "a3c21b649a4cbe3487d9d058891eb769c7f5b0258cf971936ed62412389ffa5b",
+    "index.html": "a6fdd673b85e24ab2bb11886c6c88e057866c93926c3ec43b2717da395172771",
     "manifest.webmanifest": "ba674853c58c5a3c0e5e39fead502e046df483b587a4424326be2fb40560a5e0",
     "qr.html": "722fae967b4a9125890fe0760e3142496c4c909072d72f7caa91b26bae6b092e",
     "schedules/personal/2026-10-14.html": "53cd5afaffd0865ca1b1b18c1d4546809065c92139046f7e0c07ab742477acda",
@@ -1535,9 +1552,10 @@
     "schedules/personal/2026-12-14.html": "303435c76e23ad42cdf97cbf68fbcdd60cfe15997b0f8e3c08c40a50a599fa47",
     "schedules/personal/2026-12-15.html": "dd136f8e74b8940adb76c23c0b2e0b29fd388e0a45412a6aa743babb2e335379",
     "schedules/personal/2026-12-16.html": "6076c85a5fd90f1b0ae5448faaa10f1ea68734397d4f5a7c215b26fff95db01a",
-    "schedules/personal/2026-12-17.html": "8e664877ef940d34b3939c78044bab3a81704b2e69a8db6e234a9b982039028d",
+    "schedules/personal/2026-12-17.html": "c4c2d596492a5376792574922eb985b9d61726abc03d968a3f83d851d7a6e61a",
+    "schedules/personal/2026-12-18.html": "08435b86a273c412a58832d8d586c3f7586aa4f067a9e0f407add150d101bb0a",
     "schedules/personal/2026-12-19.html": "b305595bf18148f875dee2d46b8fb11a31ed10215c2314cbf39b97957a06258a",
-    "sw.js": "14261cc5d62c6d6f04a5c383cf420edddbeb7052a0854217803e54f166bcdf3e",
+    "sw.js": "30db65335a7acddf4184b07ed6b9a051c7d63fe6bd82438cfa11f62d8d7575ff",
     "topics/index.html": "c6daa7781b936e262c8875949c62020d856fbf53ce79db71d1e1f9e48cb655cc",
     "topics/informatics-10-1h/computer-safety-and-principles-of-operation.html": "01673c9ac03d6e5c24c03231b8d2feb4d14b60e37f0edd99ce5183ad6ab7dcfc",
     "topics/informatics-10-1h/computer-technology-development-trends.html": "711b03b5d850546b8c70edd26f59a5cd6bfa256b6cc1ee16425d816b4b848833",
@@ -1724,7 +1742,8 @@
     "topics/physics-10-2h/galilean-relativity-inertial-frames-and-newtons-first-law.html": "7307e98e0fcb116abe36091d6bf5a0136265b5261543e12d0eef0e69b6eb1be8",
     "topics/physics-10-2h/ideal-gas-and-kinetic-theory-equation.html": "1fbedf7deb37590691baa106ee0379fbf15931daf245715c9099e508d659e620",
     "topics/physics-10-2h/ideal-gas-isoprocess-graphs.html": "ffbe22d7cc9047f430f864e6cb0a0346b83041204f4756a937bc13db7fc6e00c",
-    "topics/physics-10-2h/index.html": "1404b706074d0e90b652d79b11b62141704653cf2baae378441cb5bfd6b4b366",
+    "topics/physics-10-2h/index.html": "8a8b308e745655c44ee02d58a16fdaac088c66e9d00f89a5ef819b0a49ab8aff",
+    "topics/physics-10-2h/internal-energy.html": "520b4790bfe8ed2fa03a72bb153ce93ee1a0077f2670260210333f8ffa685fd1",
     "topics/physics-10-2h/kinematics-dynamics-conservation-test.html": "188d4635374359847c754f8efe4eb8b56cacad3d82835c5feafd8a860e0e3b1a",
     "topics/physics-10-2h/low-density-gas-lab.html": "b26362b62c4f3564085a8a1a9487aaeeff81f5c3102bb686dc25f1755181738d",
     "topics/physics-10-2h/mechanical-motion-relativity-displacement-velocity-and-acceleration.html": "df8b441810e98e44153a0ad16baf195274503c9c269e3f51cad0195518722a47",
@@ -1743,7 +1762,7 @@
     "topics/physics-11-2h/electromagnetic-waves-and-spectrum.html": "f080f95901f4f3030dfa6c53724fc1a7abb8e2337c5fce181e1dc03d716094dc",
     "topics/physics-11-2h/free-mechanical-and-harmonic-oscillations.html": "039b69808fff34e62332e2fd39685493fb797a5a6ce2a838dcdc3ba860a208e1",
     "topics/physics-11-2h/ideal-lc-circuit-and-oscillation-analogy.html": "05820a4fe776be63d075ff221ba72250f67f524483ea7d1ddf9335f5163318fa",
-    "topics/physics-11-2h/index.html": "0b64c7cb4f1665d5a99896e49872725e98ddf0be29be257611b999df403a77fa",
+    "topics/physics-11-2h/index.html": "bdc701d02d3f285cea20418546502ce2de7b62907a0f88e6979284007c706782",
     "topics/physics-11-2h/inductance-self-induction-and-magnetic-field-energy.html": "6cdc9348d2cb03ace1583a13376aacadb2f521c5636ce11bf7e270d79b5d173d",
     "topics/physics-11-2h/light-reflection-and-plane-mirrors.html": "4a9fa4b6b873ad0dffc72a33fa53698c100cfe3fa410cfe56e2f813720188048",
     "topics/physics-11-2h/lorentz-force-and-its-work.html": "ea40c39e864b7ff8bb6c07a252a1b1227d76363137e7d99b439f7bcaee1bef0e",
@@ -1755,6 +1774,7 @@
     "topics/physics-11-2h/pendulum-period-length-and-mass-lab.html": "5b91475a73dce37c589d72ab7e7e7a58c4fa40e1082f123afe7d0c43f7288264",
     "topics/physics-11-2h/permanent-magnets-and-magnetic-field.html": "500cf908f77c26c3b99b8eca37a374c31e73f29186f90d82797b72402c01d402",
     "topics/physics-11-2h/refraction-and-total-internal-reflection.html": "87cf93f5e3a612aad0ea493f8966ac2970acccbde373bf5a508db09ff65b8f7e",
+    "topics/physics-11-2h/thin-lenses.html": "b23a61662237569ae24e7b1d4722cbec04f290411e337b963a91dae211048068",
     "topics/physics-11-2h/thomson-formula-and-lc-circuit-energy.html": "055ac4ad8c0162d2546910990d7db4bf8f16037d6d44ee5c73aacedcf73c6c03",
     "topics/physics-7-2h/density-mass-and-volume.html": "bb5157ab52154be596b8d170d3fb21dfa45d5ddc7c32493255c9f80912ef3100",
     "topics/physics-7-2h/density-problems.html": "8dcf97410cc0f83345f820b7149f490425d815a75946487c494b786f9223e105",
@@ -1763,7 +1783,7 @@
     "topics/physics-7-2h/gravitation-and-gravity.html": "9279b1f58f37ac819ad17419019c4e24ea66241287334be12f4e41624cd90171",
     "topics/physics-7-2h/gravity-on-other-planets.html": "aceab71c53c4431b60700a7fe0704de1ed9ac11b94c9e666530d1f937a859ad2",
     "topics/physics-7-2h/horizontal-launch-height-and-range.html": "30a6844ca1a9ccadfa353bdc9c9818683ab520cdbad9edd2cdf96e96c0b62cba",
-    "topics/physics-7-2h/index.html": "9d780b4648402fccaab04812f64b320e885d298c851b629a1a02ab44ff75af46",
+    "topics/physics-7-2h/index.html": "6accdc8df3e235c1d59f49bd1ca0e89563f2d27beba30fe1aa762dd065d35b67",
     "topics/physics-7-2h/inertia-and-interaction-of-bodies.html": "d1bda5050659459e35e61689e3d3fa964f90ac701bd4869f8cedd31f877d5f0b",
     "topics/physics-7-2h/mechanical-motion-uniform-and-nonuniform.html": "4779e96af3b4d703cce9273891d0ca3b29a56b0908fa10d9c6ec136baf19f9a1",
     "topics/physics-7-2h/motion-of-particles.html": "e0843425a04d43d5c8aca64ee2a4283003a5a38cde34391b1c31c34ac728eb6d",
@@ -1808,7 +1828,7 @@
     "topics/physics-9-3h/friction-work-lab.html": "7543990ddae51e900be8664f2eb7a4b9cea6bb23fb5c0fd5d47468947dfbc82f",
     "topics/physics-9-3h/gravity-and-universal-gravitation-problems.html": "4107f0047f7fd0ddf9e7050953463ff1c95791674d21d5b8302fe646b0655bef",
     "topics/physics-9-3h/gravity-and-universal-gravitation.html": "a976cb339edfc8c8016446bbca25c3fbf04643c6252eb7a146f1659e319ea69b",
-    "topics/physics-9-3h/index.html": "70f3a490fd36bc8f7e5966528e7472a59052098f90dc269da47113554aafa368",
+    "topics/physics-9-3h/index.html": "6c3ad47419120738e7c96503159e62fd5f24a7709882ba956e8200f8059ef378",
     "topics/physics-9-3h/kinetic-energy-and-work.html": "cb7022b917f8e785df0f9e1660a8a525625432b2a6c6569daafa6aa738c0f586",
     "topics/physics-9-3h/mechanical-motion-and-material-point.html": "e691ab51d7f6ac02728c5fe94aba53795644104362c5a778d5825bd161cdefff",
     "topics/physics-9-3h/mechanical-work-and-power.html": "d26a95d06c8089455366756dd3e86ca082eefc3f9a2b6794f94513793ec13e4a",
@@ -1832,5 +1852,5 @@
     "topics/physics-9-3h/work-of-gravity-elasticity-and-friction.html": "523da91d61b15513ae9182cef37339d8b574af3570197d9f51dfd2f2b5751244",
     "topics/spo.html": "fb8a858e94e99ad6f916e896b20e5831e4540675d80e37841f21df32b494fbe0"
   },
-  "manifest_digest": "1759474b3641a6f8d19d02f01ff22a8ef3c8efecb0664ee35c814ff6c05f6b55"
+  "manifest_digest": "367cb789d6fc15f0c999ee6d1a98db0a22005c9329cce6c85f06ed66bba664bd"
 }
