@@ -160,7 +160,10 @@ body {
     margin-left: max(2rem, 50vw - 36rem);
   }
 }
-#catalog { scroll-margin-top: 1rem; }
+#catalog {
+  scroll-margin-top: 1rem;
+  border-bottom: 1px solid #d4deea;
+}
 #catalog details, #search details {
   margin: 0;
   padding: 0;
@@ -184,7 +187,7 @@ details[open] .discipline span:last-child { transform: rotate(45deg); }
 }
 .classes { flex-wrap: wrap; gap: .25rem 1.5rem; justify-content: flex-start; padding-bottom: 1rem; }
 .classes a { padding: .6rem 0; }
-#search { margin: .75rem 0; scroll-margin-top: 15rem; }
+#search { margin: .75rem 0 1.25rem; scroll-margin-top: 15rem; }
 #search [role=status]:empty { display: none; }
 #search summary { padding: 1rem 0; cursor: pointer; font-weight: 600; }
 #search input {
