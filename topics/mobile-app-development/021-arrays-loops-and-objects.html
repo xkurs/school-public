@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Расписания, физика и информатика">
+  <meta name="description" content="Учебные материалы СПО и школы, физика, информатика и календарь занятий">
   <title>JavaScript — массивы, циклы и простые объекты — shkolar.site</title>
   <link rel="canonical" href="https://shkolar.site/topics/mobile-app-development/021-arrays-loops-and-objects.html">
   <link rel="icon" href="../../favicon.ico?v=db28c1f3a147" type="image/x-icon">
@@ -12,23 +12,21 @@
   <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="../../assets/style.css">
   <script defer src="../../assets/offline.js"></script>
-  <script defer src="../../assets/quotes.js"></script>
   
   <script defer src="../../assets/article.js"></script>
+  <script defer src="../../assets/back-to-top.js"></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
-    <p class="site-title"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></p>
-    <details class="site-quote" id="site-quote" hidden>
-      <summary lang="la" data-quote-latin></summary>
-      <div class="quote-translation" lang="ru">
-        <p data-quote-translation></p>
-        <p class="quote-attribution" data-quote-source></p>
-      </div>
-    </details>
+    <p class="site-title"><a href="../../index.html"><span class="site-wordmark">shkolar<img class="site-brand-icon" src="../../assets/icons/header-tree.png" alt=".">site</span></a></p>
   </header>
   <div class="layout">
+    <nav class="top-links" aria-label="Основное меню">
+      <a href="../../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10.5 12 2l10 8.5M4 9v12h5v-7h6v7h5V9"/></svg></a>
+        <a href="../../index.html#calendar" aria-label="Календарь" title="Календарь"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h.1M7 17h1m4 0h1"/></svg></a>
+        <a href="../../qr.html" aria-label="QR-код сайта" title="QR-код сайта"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM6.5 6.5h.01m11 0h.01m-11 11h.01M14 14h3v3h-3v4m7-7v3m-3 3h3v1"/></svg></a>
+    </nav>
     <main id="main-content"><div class="lesson-code-style"><h1 id="javascript-массивы-циклы-и-простые-объекты">JavaScript — массивы, циклы и простые объекты</h1>
 <p>Свяжем функцию <code class="code-inline language-javascript"><span class="nx">getResult</span></code> из <a href="020-conditions-and-functions.html">пары 20</a> с каталогом: карточки → объекты → массив → цикл → расчёт выбранной записи.</p>
 <p><strong>Результат:</strong> <code>catalog.js</code> в своей папке <code>VariantNN-web</code>: три карточки, общий вывод, выбор по названию и расчёт. Карточки возьмите из своего <code>catalog.html</code>, числа — из расчёта пары 20. Если своего проекта нет, используйте данные из раздела <a href="021-arrays-loops-and-objects.html#%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80">«Демонстрационный пример»</a>.</p>
@@ -427,12 +425,7 @@
 <p>После каждого опыта восстановите исходные данные. Покажите преподавателю массив, один объект, обращение к свойству, условие и счётчик. Объясните, почему неверное количество не меняет число найденных записей. Для быстрого продолжения выберите поиск по части названия или контроль пустых описаний из статьи пары.</p>
 <p>Подсказки с изображениями кода находятся в <a href="021-arrays-loops-and-objects.html#%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B8-%D0%B4%D0%BB%D1%8F-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%D0%B0">основной статье пары 21</a>.</p></div></main>
     <footer class="site-footer">
-      <nav class="site-section-links" aria-label="Разделы сайта">
-        <a href="../../index.html">Старт</a>
-        <a href="../spo.html">СПО</a>
-        <a href="../index.html">Школа</a>
-        <a href="../../qr.html">QR</a>
-      </nav>
+      <a href="#page-top" aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4M4 12l8-8 8 8"/></svg></a>
     </footer>
   </div>
 </body>

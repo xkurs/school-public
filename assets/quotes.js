@@ -1,26 +1,11 @@
 (() => {
   "use strict";
 
-  const disclosure = document.getElementById("site-quote");
-  if (!disclosure) return;
-  const latin = disclosure.querySelector("[data-quote-latin]");
-  const translation = disclosure.querySelector("[data-quote-translation]");
-  const source = disclosure.querySelector("[data-quote-source]");
-  disclosure.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse") disclosure.open = true;
-  });
-  disclosure.addEventListener("pointerleave", (event) => {
-    if (event.pointerType === "mouse") disclosure.open = false;
-  });
-  disclosure.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      disclosure.open = false;
-      latin.focus();
-    }
-  });
-  document.addEventListener("pointerdown", (event) => {
-    if (!disclosure.contains(event.target)) disclosure.open = false;
-  });
+  const figure = document.getElementById("site-quote");
+  if (!figure) return;
+  const latin = figure.querySelector("[data-quote-latin]");
+  const translation = figure.querySelector("[data-quote-translation]");
+  const source = figure.querySelector("[data-quote-source]");
 
   const quotes = [
     {
@@ -143,7 +128,7 @@
       translation.textContent = quote.translation;
       source.textContent = quote.author || quote.source;
       source.title = quote.source;
-      disclosure.hidden = false;
+      figure.hidden = false;
       lastDay = day;
     }
     window.clearTimeout(timer);
