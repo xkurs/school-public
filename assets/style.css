@@ -160,7 +160,7 @@ body {
     margin-left: max(2rem, 50vw - 36rem);
   }
 }
-.catalog-intro {
+.catalog-intro:not([hidden]) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -176,7 +176,7 @@ body {
 .catalog-intro h2 {
   font: normal clamp(1.5rem, 7vw, 3rem)/1.05 Georgia, serif;
   letter-spacing: -.035em;
-  margin: .45rem 0 0;
+  margin: 0 0 .45rem;
 }
 .orbits {
   width: 38%;

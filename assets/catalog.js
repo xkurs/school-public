@@ -4,13 +4,14 @@
   const status = search.querySelector('[role=status]');
   const results = search.querySelector('details');
   const catalog = document.getElementById('catalog');
+  const intro = document.querySelector('.catalog-intro');
   const normalize = value => value.toLowerCase().replaceAll('ё', 'е');
   const entries = Array.from(search.querySelectorAll('li'), item => [item, normalize(item.textContent)]);
   input.hidden = false;
   results.querySelector('summary').hidden = true;
   function filter() {
     const query = normalize(input.value).trim();
-    catalog.hidden = results.open = Boolean(query);
+    intro.hidden = catalog.hidden = results.open = Boolean(query);
     if (!query) {
       status.textContent = '';
       return;
