@@ -277,897 +277,897 @@
       "title": "Школа"
     },
     {
-      "source": "topics/informatics-10-1h/001-computer-safety-and-principles-of-operation.md",
+      "source": "topics/school/informatics/informatics-10-1h/001-computer-safety-and-principles-of-operation.md",
       "output": "topics/informatics-10-1h/computer-safety-and-principles-of-operation.html",
       "title": "Техника безопасности и гигиена при работе с компьютерами. Принципы работы компьютера"
     },
     {
-      "source": "topics/informatics-10-1h/002-computer-technology-development-trends.md",
+      "source": "topics/school/informatics/informatics-10-1h/002-computer-technology-development-trends.md",
       "output": "topics/informatics-10-1h/computer-technology-development-trends.html",
       "title": "Тенденции развития компьютерных технологий"
     },
     {
-      "source": "topics/informatics-10-1h/README.md",
+      "source": "topics/school/informatics/informatics-10-1h/README.md",
       "output": "topics/informatics-10-1h/index.html",
       "title": "Информатика 10 — 1 час"
     },
     {
-      "source": "topics/informatics-11-1h/001-computer-networks-and-internet-addressing.md",
+      "source": "topics/school/informatics/informatics-11-1h/001-computer-networks-and-internet-addressing.md",
       "output": "topics/informatics-11-1h/computer-networks-and-internet-addressing.html",
       "title": "Информатика 11. Компьютерные сети и адресация в Интернете"
     },
     {
-      "source": "topics/informatics-11-1h/README.md",
+      "source": "topics/school/informatics/informatics-11-1h/README.md",
       "output": "topics/informatics-11-1h/index.html",
       "title": "Информатика 11 — 1 час"
     },
     {
-      "source": "topics/informatics-11-1h/003-internet-activities-and-services.md",
+      "source": "topics/school/informatics/informatics-11-1h/003-internet-activities-and-services.md",
       "output": "topics/informatics-11-1h/internet-activities-and-services.html",
       "title": "Виды деятельности в сети Интернет. Сервисы Интернета"
     },
     {
-      "source": "topics/informatics-11-1h/004-netiquette-and-information-authenticity.md",
+      "source": "topics/school/informatics/informatics-11-1h/004-netiquette-and-information-authenticity.md",
       "output": "topics/informatics-11-1h/netiquette-and-information-authenticity.html",
       "title": "Сетевой этикет. Проблема подлинности полученной информации"
     },
     {
-      "source": "topics/informatics-11-1h/002-website-webpage-and-web-applications.md",
+      "source": "topics/school/informatics/informatics-11-1h/002-website-webpage-and-web-applications.md",
       "output": "topics/informatics-11-1h/website-webpage-and-web-applications.html",
       "title": "Информатика 11. Веб-сайт, веб-страница и интернет-приложения"
     },
     {
-      "source": "topics/mobile-app-development/001-mobile-app-types.md",
+      "source": "topics/spo/mobile-app-development/001-mobile-app-types.md",
       "output": "topics/mobile-app-development/001-mobile-app-types.html",
       "title": "Какие бывают мобильные приложения"
     },
     {
-      "source": "topics/mobile-app-development/002-technology-choice-and-diagnostics.md",
+      "source": "topics/spo/mobile-app-development/002-technology-choice-and-diagnostics.md",
       "output": "topics/mobile-app-development/002-technology-choice-and-diagnostics.html",
       "title": "Сравнение подходов и диагностика группы"
     },
     {
-      "source": "topics/mobile-app-development/003-mit-app-inventor.md",
+      "source": "topics/spo/mobile-app-development/003-mit-app-inventor.md",
       "output": "topics/mobile-app-development/003-mit-app-inventor.html",
       "title": "Интерфейс MIT App Inventor и подключение телефона"
     },
     {
-      "source": "topics/mobile-app-development/004-first-screen.md",
+      "source": "topics/spo/mobile-app-development/004-first-screen.md",
       "output": "topics/mobile-app-development/004-first-screen.html",
       "title": "Собираем первый экран"
     },
     {
-      "source": "topics/mobile-app-development/005-events-and-state.md",
+      "source": "topics/spo/mobile-app-development/005-events-and-state.md",
       "output": "topics/mobile-app-development/005-events-and-state.html",
       "title": "Событие, переменная и изменение состояния"
     },
     {
-      "source": "topics/mobile-app-development/006-visual-interface-design.md",
+      "source": "topics/spo/mobile-app-development/006-visual-interface-design.md",
       "output": "topics/mobile-app-development/006-visual-interface-design.html",
       "title": "Проектирование визуального интерфейса мобильного приложения"
     },
     {
-      "source": "topics/mobile-app-development/007-variables-and-lists.md",
+      "source": "topics/spo/mobile-app-development/007-variables-and-lists.md",
       "output": "topics/mobile-app-development/007-variables-and-lists.html",
       "title": "Реализация навигации и проверка многоэкранного прототипа мобильного приложения"
     },
     {
-      "source": "topics/mobile-app-development/008-multi-screen-app-refinement.md",
+      "source": "topics/spo/mobile-app-development/008-multi-screen-app-refinement.md",
       "output": "topics/mobile-app-development/008-multi-screen-app-refinement.html",
       "title": "Доработка многоэкранного приложения в MIT App Inventor"
     },
     {
-      "source": "topics/mobile-app-development/009-phone-testing-and-navigation.md",
+      "source": "topics/spo/mobile-app-development/009-phone-testing-and-navigation.md",
       "output": "topics/mobile-app-development/009-phone-testing-and-navigation.html",
       "title": "Проверка приложения на телефоне и разбор событий и переходов"
     },
     {
-      "source": "topics/mobile-app-development/010-mobile-web-page.md",
+      "source": "topics/spo/mobile-app-development/010-mobile-web-page.md",
       "output": "topics/mobile-app-development/010-mobile-web-page.html",
       "title": "Первая HTML-страница: самостоятельная практическая работа"
     },
     {
-      "source": "topics/mobile-app-development/011-first-web-project.md",
+      "source": "topics/spo/mobile-app-development/011-first-web-project.md",
       "output": "topics/mobile-app-development/011-first-web-project.html",
       "title": "Проверка HTML-страницы, списки и ссылки"
     },
     {
-      "source": "topics/mobile-app-development/012-html-content-structure.md",
+      "source": "topics/spo/mobile-app-development/012-html-content-structure.md",
       "output": "topics/mobile-app-development/012-html-content-structure.html",
       "title": "Разбор HTML-страницы и первые стили CSS"
     },
     {
-      "source": "topics/mobile-app-development/013-home-page-and-catalog.md",
+      "source": "topics/spo/mobile-app-development/013-home-page-and-catalog.md",
       "output": "topics/mobile-app-development/013-home-page-and-catalog.html",
       "title": "Разметка главной страницы и каталога своего приложения"
     },
     {
-      "source": "topics/mobile-app-development/014-html-form.md",
+      "source": "topics/spo/mobile-app-development/014-html-form.md",
       "output": "topics/mobile-app-development/014-html-form.html",
       "title": "HTML-форма: поля, подписи, кнопки и встроенная проверка ввода"
     },
     {
-      "source": "topics/mobile-app-development/015-css-selectors-and-box-model.md",
+      "source": "topics/spo/mobile-app-development/015-css-selectors-and-box-model.md",
       "output": "topics/mobile-app-development/015-css-selectors-and-box-model.html",
       "title": "CSS: селекторы, каскад, размеры, отступы и блочная модель"
     },
     {
-      "source": "topics/mobile-app-development/016-styling-pages-cards-and-form.md",
+      "source": "topics/spo/mobile-app-development/016-styling-pages-cards-and-form.md",
       "output": "topics/mobile-app-development/016-styling-pages-cards-and-form.html",
       "title": "Оформление страниц, карточек каталога и формы"
     },
     {
-      "source": "topics/mobile-app-development/017-flexbox-and-mobile-viewport.md",
+      "source": "topics/spo/mobile-app-development/017-flexbox-and-mobile-viewport.md",
       "output": "topics/mobile-app-development/017-flexbox-and-mobile-viewport.html",
       "title": "Flexbox, viewport и адаптивный интерфейс мобильной страницы"
     },
     {
-      "source": "topics/mobile-app-development/018-responsive-layout-and-browser-testing.md",
+      "source": "topics/spo/mobile-app-development/018-responsive-layout-and-browser-testing.md",
       "output": "topics/mobile-app-development/018-responsive-layout-and-browser-testing.html",
       "title": "Адаптация интерфейса к узкому экрану и проверка в браузере"
     },
     {
-      "source": "topics/mobile-app-development/019-javascript-values-and-input.md",
+      "source": "topics/spo/mobile-app-development/019-javascript-values-and-input.md",
       "output": "topics/mobile-app-development/019-javascript-values-and-input.html",
       "title": "JavaScript — переменные, типы, операции и преобразование пользовательского ввода"
     },
     {
-      "source": "topics/mobile-app-development/020-conditions-and-functions.md",
+      "source": "topics/spo/mobile-app-development/020-conditions-and-functions.md",
       "output": "topics/mobile-app-development/020-conditions-and-functions.html",
       "title": "Условия и функции: проверка данных и вычисление результата"
     },
     {
-      "source": "topics/mobile-app-development/021-arrays-loops-and-objects.md",
+      "source": "topics/spo/mobile-app-development/021-arrays-loops-and-objects.md",
       "output": "topics/mobile-app-development/021-arrays-loops-and-objects.html",
       "title": "JavaScript — массивы, циклы и простые объекты"
     },
     {
-      "source": "topics/mobile-app-development/022-list-processing-and-console-checks.md",
+      "source": "topics/spo/mobile-app-development/022-list-processing-and-console-checks.md",
       "output": "topics/mobile-app-development/022-list-processing-and-console-checks.html",
       "title": "Обработка списка записей и проверка функций в консоли"
     },
     {
-      "source": "topics/mobile-app-development/023-dom-elements-and-events.md",
+      "source": "topics/spo/mobile-app-development/023-dom-elements-and-events.md",
       "output": "topics/mobile-app-development/023-dom-elements-and-events.html",
       "title": "DOM и события: поиск элементов, изменение страницы и обработчики"
     },
     {
-      "source": "topics/mobile-app-development/024-form-submit-and-error-messages.md",
+      "source": "topics/spo/mobile-app-development/024-form-submit-and-error-messages.md",
       "output": "topics/mobile-app-development/024-form-submit-and-error-messages.html",
       "title": "Обработка формы и вывод результата с сообщениями об ошибках"
     },
     {
-      "source": "topics/mobile-app-development/025-catalog-rendering-and-filtering.md",
+      "source": "topics/spo/mobile-app-development/025-catalog-rendering-and-filtering.md",
       "output": "topics/mobile-app-development/025-catalog-rendering-and-filtering.html",
       "title": "Вывод и фильтрация каталога по данным массива"
     },
     {
-      "source": "topics/mobile-app-development/026-json-and-localstorage.md",
+      "source": "topics/spo/mobile-app-development/026-json-and-localstorage.md",
       "output": "topics/mobile-app-development/026-json-and-localstorage.html",
       "title": "JSON и localStorage: как приложению запомнить поиск"
     },
     {
-      "source": "topics/mobile-app-development/027-interface-logic-and-diagnostics.md",
+      "source": "topics/spo/mobile-app-development/027-interface-logic-and-diagnostics.md",
       "output": "topics/mobile-app-development/027-interface-logic-and-diagnostics.html",
       "title": "Соединение интерфейса и логики: поиск, экран и поиск ошибок"
     },
     {
-      "source": "topics/mobile-app-development/028-git-history-and-phone-testing.md",
+      "source": "topics/spo/mobile-app-development/028-git-history-and-phone-testing.md",
       "output": "topics/mobile-app-development/028-git-history-and-phone-testing.html",
       "title": "Установка Git и первые коммиты своего веб-проекта"
     },
     {
-      "source": "topics/mobile-app-development/029-https-manifest-and-installation.md",
+      "source": "topics/spo/mobile-app-development/029-https-manifest-and-installation.md",
       "output": "topics/mobile-app-development/029-https-manifest-and-installation.html",
       "title": "Подключение проекта к GitHub, публикация сайта и первые шаги PWA"
     },
     {
-      "source": "topics/mobile-app-development/030-service-worker-and-offline-cache.md",
+      "source": "topics/spo/mobile-app-development/030-service-worker-and-offline-cache.md",
       "output": "topics/mobile-app-development/030-service-worker-and-offline-cache.html",
       "title": "Service worker, кеширование, автономный режим и обновление приложения"
     },
     {
-      "source": "topics/mobile-app-development/031-pwa-install-offline-and-update-checks.md",
+      "source": "topics/spo/mobile-app-development/031-pwa-install-offline-and-update-checks.md",
       "output": "topics/mobile-app-development/031-pwa-install-offline-and-update-checks.html",
       "title": "Настройка PWA и проверка установки, автономной работы и обновления"
     },
     {
-      "source": "topics/mobile-app-development/032-pwa-validation-and-offline-testing.md",
+      "source": "topics/spo/mobile-app-development/032-pwa-validation-and-offline-testing.md",
       "output": "topics/mobile-app-development/032-pwa-validation-and-offline-testing.html",
       "title": "Доработка PWA: проверка ввода, сохранения данных и поведения без сети"
     },
     {
-      "source": "topics/mobile-app-development/033-web-app-defense.md",
+      "source": "topics/spo/mobile-app-development/033-web-app-defense.md",
       "output": "topics/mobile-app-development/033-web-app-defense.html",
       "title": "Защита веб-приложения: самостоятельное изменение проекта и объяснение кода"
     },
     {
-      "source": "topics/mobile-app-development/034-kotlin-playground-basics.md",
+      "source": "topics/spo/mobile-app-development/034-kotlin-playground-basics.md",
       "output": "topics/mobile-app-development/034-kotlin-playground-basics.html",
       "title": "Установка среды для Kotlin и первый запуск"
     },
     {
-      "source": "topics/mobile-app-development/035-kotlin-calculations-and-strings.md",
+      "source": "topics/spo/mobile-app-development/035-kotlin-calculations-and-strings.md",
       "output": "topics/mobile-app-development/035-kotlin-calculations-and-strings.html",
       "title": "Первые программы Kotlin: вычисления и строки"
     },
     {
-      "source": "topics/mobile-app-development/036-kotlin-conditions-ranges-and-loops.md",
+      "source": "topics/spo/mobile-app-development/036-kotlin-conditions-ranges-and-loops.md",
       "output": "topics/mobile-app-development/036-kotlin-conditions-ranges-and-loops.html",
       "title": "Условия if и when, диапазоны и циклы"
     },
     {
-      "source": "topics/mobile-app-development/037-kotlin-actions-and-boundary-tests.md",
+      "source": "topics/spo/mobile-app-development/037-kotlin-actions-and-boundary-tests.md",
       "output": "topics/mobile-app-development/037-kotlin-actions-and-boundary-tests.html",
       "title": "Выбор действия, повторение и проверка граничных случаев"
     },
     {
-      "source": "topics/mobile-app-development/038-kotlin-functions-and-nullable-types.md",
+      "source": "topics/spo/mobile-app-development/038-kotlin-functions-and-nullable-types.md",
       "output": "topics/mobile-app-development/038-kotlin-functions-and-nullable-types.html",
       "title": "Функции, параметры, nullable-типы и проверка данных"
     },
     {
-      "source": "topics/mobile-app-development/039-kotlin-functions-and-invalid-input.md",
+      "source": "topics/spo/mobile-app-development/039-kotlin-functions-and-invalid-input.md",
       "output": "topics/mobile-app-development/039-kotlin-functions-and-invalid-input.html",
       "title": "Разделение задачи на функции и обработка неверных значений"
     },
     {
-      "source": "topics/mobile-app-development/040-kotlin-classes-and-collections.md",
+      "source": "topics/spo/mobile-app-development/040-kotlin-classes-and-collections.md",
       "output": "topics/mobile-app-development/040-kotlin-classes-and-collections.html",
       "title": "Классы, data class, списки и изменяемые коллекции"
     },
     {
-      "source": "topics/mobile-app-development/041-kotlin-route-list-operations.md",
+      "source": "topics/spo/mobile-app-development/041-kotlin-route-list-operations.md",
       "output": "topics/mobile-app-development/041-kotlin-route-list-operations.html",
       "title": "Модель данных и операции со списком записей"
     },
     {
-      "source": "topics/mobile-app-development/042-kotlin-lambdas-and-filtering.md",
+      "source": "topics/spo/mobile-app-development/042-kotlin-lambdas-and-filtering.md",
       "output": "topics/mobile-app-development/042-kotlin-lambdas-and-filtering.html",
       "title": "Лямбды, отбор данных и состояние программы"
     },
     {
-      "source": "topics/mobile-app-development/043-kotlin-console-route-prototype.md",
+      "source": "topics/spo/mobile-app-development/043-kotlin-console-route-prototype.md",
       "output": "topics/mobile-app-development/043-kotlin-console-route-prototype.html",
       "title": "Консольный прототип логики будущего приложения"
     },
     {
-      "source": "topics/mobile-app-development/044-kotlin-time-limit-input.md",
+      "source": "topics/spo/mobile-app-development/044-kotlin-time-limit-input.md",
       "output": "topics/mobile-app-development/044-kotlin-time-limit-input.html",
       "title": "Ввод ограничения по времени и проверка данных в Kotlin"
     },
     {
-      "source": "topics/mobile-app-development/045-kotlin-route-calculations.md",
+      "source": "topics/spo/mobile-app-development/045-kotlin-route-calculations.md",
       "output": "topics/mobile-app-development/045-kotlin-route-calculations.html",
       "title": "Отбор объектов и расчёт общего времени отдельными функциями"
     },
     {
-      "source": "topics/mobile-app-development/046-kotlin-route-report.md",
+      "source": "topics/spo/mobile-app-development/046-kotlin-route-report.md",
       "output": "topics/mobile-app-development/046-kotlin-route-report.html",
       "title": "Вывод маршрута и сообщение при пустом результате"
     },
     {
-      "source": "topics/mobile-app-development/047-kotlin-route-edge-cases.md",
+      "source": "topics/spo/mobile-app-development/047-kotlin-route-edge-cases.md",
       "output": "topics/mobile-app-development/047-kotlin-route-edge-cases.html",
       "title": "Проверка границы, неверного ввода и пустого списка"
     },
     {
-      "source": "topics/mobile-app-development/048-kotlin-route-selection-rule.md",
+      "source": "topics/spo/mobile-app-development/048-kotlin-route-selection-rule.md",
       "output": "topics/mobile-app-development/048-kotlin-route-selection-rule.html",
       "title": "Фотогалерея в Kotlin"
     },
     {
-      "source": "topics/mobile-app-development/049-kotlin-peer-review-and-debugging.md",
+      "source": "topics/spo/mobile-app-development/049-kotlin-peer-review-and-debugging.md",
       "output": "topics/mobile-app-development/049-kotlin-peer-review-and-debugging.html",
       "title": "Доработка фотогалереи"
     },
     {
-      "source": "topics/mobile-app-development/050-kotlin-gallery-state-and-events.md",
+      "source": "topics/spo/mobile-app-development/050-kotlin-gallery-state-and-events.md",
       "output": "topics/mobile-app-development/050-kotlin-gallery-state-and-events.html",
       "title": "Итоги курса: App Inventor, PWA и Kotlin"
     },
     {
-      "source": "topics/mobile-app-development/051-kotlin-gallery-navigation-tests.md",
+      "source": "topics/spo/mobile-app-development/051-kotlin-gallery-navigation-tests.md",
       "output": "topics/mobile-app-development/051-kotlin-gallery-navigation-tests.html",
       "title": "Мини-справочник на Kotlin: навигация и граничные случаи"
     },
     {
-      "source": "topics/mobile-app-development/052-kotlin-gallery-final-practice.md",
+      "source": "topics/spo/mobile-app-development/052-kotlin-gallery-final-practice.md",
       "output": "topics/mobile-app-development/052-kotlin-gallery-final-practice.html",
       "title": "Итоговая работа: три страницы курса на Kotlin"
     },
     {
-      "source": "topics/mobile-app-development/055-mobile-store-exam.md",
+      "source": "topics/spo/mobile-app-development/055-mobile-store-exam.md",
       "output": "topics/mobile-app-development/055-mobile-store-exam.html",
       "title": "Экзамен: прототип мобильного магазина"
     },
     {
-      "source": "topics/mobile-app-development/README.md",
+      "source": "topics/spo/mobile-app-development/README.md",
       "output": "topics/mobile-app-development/index.html",
       "title": "СПО — разработка мобильных приложений"
     },
     {
-      "source": "topics/physics-10-1h/README.md",
+      "source": "topics/school/physics/physics-10-1h/README.md",
       "output": "topics/physics-10-1h/index.html",
       "title": "Физика 10В — 1 час"
     },
     {
-      "source": "topics/physics-10-2h/026-absolute-temperature-and-ideal-gas-equation.md",
+      "source": "topics/school/physics/physics-10-2h/026-absolute-temperature-and-ideal-gas-equation.md",
       "output": "topics/physics-10-2h/absolute-temperature-and-ideal-gas-equation.html",
       "title": "Абсолютная температура как мера средней кинетической энергии движения молекул. Уравнение Менделеева-Клапейрона"
     },
     {
-      "source": "topics/physics-10-2h/007-curvilinear-motion-and-circular-motion.md",
+      "source": "topics/school/physics/physics-10-2h/007-curvilinear-motion-and-circular-motion.md",
       "output": "topics/physics-10-2h/curvilinear-motion-and-circular-motion.html",
       "title": "Криволинейное движение. Движение материальной точки по окружности"
     },
     {
-      "source": "topics/physics-10-2h/027-daltons-law-and-gas-laws.md",
+      "source": "topics/school/physics/physics-10-2h/027-daltons-law-and-gas-laws.md",
       "output": "topics/physics-10-2h/daltons-law-and-gas-laws.html",
       "title": "Закон Дальтона. Газовые законы"
     },
     {
-      "source": "topics/physics-10-2h/012-elastic-force-hookes-law-and-weight.md",
+      "source": "topics/school/physics/physics-10-2h/012-elastic-force-hookes-law-and-weight.md",
       "output": "topics/physics-10-2h/elastic-force-hookes-law-and-weight.html",
       "title": "Сила упругости. Закон Гука. Вес тела"
     },
     {
-      "source": "topics/physics-10-2h/013-friction-coefficient-and-fluid-resistance.md",
+      "source": "topics/school/physics/physics-10-2h/013-friction-coefficient-and-fluid-resistance.md",
       "output": "topics/physics-10-2h/friction-coefficient-and-fluid-resistance.html",
       "title": "Сила трения. Коэффициент трения. Сопротивление среды"
     },
     {
-      "source": "topics/physics-10-2h/008-galilean-relativity-inertial-frames-and-newtons-first-law.md",
+      "source": "topics/school/physics/physics-10-2h/008-galilean-relativity-inertial-frames-and-newtons-first-law.md",
       "output": "topics/physics-10-2h/galilean-relativity-inertial-frames-and-newtons-first-law.html",
       "title": "Принцип относительности Галилея. Инерциальные системы отсчета. Первый закон Ньютона"
     },
     {
-      "source": "topics/physics-10-2h/025-ideal-gas-and-kinetic-theory-equation.md",
+      "source": "topics/school/physics/physics-10-2h/025-ideal-gas-and-kinetic-theory-equation.md",
       "output": "topics/physics-10-2h/ideal-gas-and-kinetic-theory-equation.html",
       "title": "Идеальный газ в МКТ. Основное уравнение МКТ"
     },
     {
-      "source": "topics/physics-10-2h/029-ideal-gas-isoprocess-graphs.md",
+      "source": "topics/school/physics/physics-10-2h/029-ideal-gas-isoprocess-graphs.md",
       "output": "topics/physics-10-2h/ideal-gas-isoprocess-graphs.html",
       "title": "Изопроцессы в идеальном газе и их графическое представление"
     },
     {
-      "source": "topics/physics-10-2h/README.md",
+      "source": "topics/school/physics/physics-10-2h/README.md",
       "output": "topics/physics-10-2h/index.html",
       "title": "Физика 10"
     },
     {
-      "source": "topics/physics-10-2h/030-internal-energy.md",
+      "source": "topics/school/physics/physics-10-2h/030-internal-energy.md",
       "output": "topics/physics-10-2h/internal-energy.html",
       "title": "Внутренняя энергия термодинамической системы и способы её изменения. Количество теплоты и работа. Внутренняя энергия одноатомного идеального газа"
     },
     {
-      "source": "topics/physics-10-2h/020-kinematics-dynamics-conservation-test.md",
+      "source": "topics/school/physics/physics-10-2h/020-kinematics-dynamics-conservation-test.md",
       "output": "topics/physics-10-2h/kinematics-dynamics-conservation-test.html",
       "title": "Контрольная работа по теме «Кинематика. Динамика. Законы сохранения в механике»"
     },
     {
-      "source": "topics/physics-10-2h/028-low-density-gas-lab.md",
+      "source": "topics/school/physics/physics-10-2h/028-low-density-gas-lab.md",
       "output": "topics/physics-10-2h/low-density-gas-lab.html",
       "title": "Лабораторная работа «Исследование зависимости между параметрами состояния разреженного газа»"
     },
     {
-      "source": "topics/physics-10-2h/003-mechanical-motion-relativity-displacement-velocity-and-acceleration.md",
+      "source": "topics/school/physics/physics-10-2h/003-mechanical-motion-relativity-displacement-velocity-and-acceleration.md",
       "output": "topics/physics-10-2h/mechanical-motion-relativity-displacement-velocity-and-acceleration.html",
       "title": "Механическое движение. Относительность движения. Перемещение, скорость, ускорение"
     },
     {
-      "source": "topics/physics-10-2h/023-molecular-mass-and-avogadro-constant.md",
+      "source": "topics/school/physics/physics-10-2h/023-molecular-mass-and-avogadro-constant.md",
       "output": "topics/physics-10-2h/molecular-mass-and-avogadro-constant.html",
       "title": "Масса молекул. Количество вещества. Постоянная Авогадро"
     },
     {
-      "source": "topics/physics-10-2h/015-momentum-impulse-conservation-and-jet-propulsion.md",
+      "source": "topics/school/physics/physics-10-2h/015-momentum-impulse-conservation-and-jet-propulsion.md",
       "output": "topics/physics-10-2h/momentum-impulse-conservation-and-jet-propulsion.html",
       "title": "Импульс тела. Импульс силы. Закон сохранения импульса. Реактивное движение"
     },
     {
-      "source": "topics/physics-10-2h/014-rigid-body-motion-and-equilibrium.md",
+      "source": "topics/school/physics/physics-10-2h/014-rigid-body-motion-and-equilibrium.md",
       "output": "topics/physics-10-2h/rigid-body-motion-and-equilibrium.html",
       "title": "Поступательное и вращательное движение абсолютно твёрдого тела. Условия равновесия"
     },
     {
-      "source": "topics/physics-10-2h/019-rubber-cord-work-and-mechanical-energy-lab.md",
+      "source": "topics/school/physics/physics-10-2h/019-rubber-cord-work-and-mechanical-energy-lab.md",
       "output": "topics/physics-10-2h/rubber-cord-work-and-mechanical-energy-lab.html",
       "title": "Лабораторная работа «Изучение закона сохранения механической энергии»"
     },
     {
-      "source": "topics/physics-10-2h/004-uniform-rectilinear-motion.md",
+      "source": "topics/school/physics/physics-10-2h/004-uniform-rectilinear-motion.md",
       "output": "topics/physics-10-2h/uniform-rectilinear-motion.html",
       "title": "Равномерное прямолинейное движение"
     },
     {
-      "source": "topics/physics-10-2h/005-uniformly-accelerated-rectilinear-motion.md",
+      "source": "topics/school/physics/physics-10-2h/005-uniformly-accelerated-rectilinear-motion.md",
       "output": "topics/physics-10-2h/uniformly-accelerated-rectilinear-motion.html",
       "title": "Равноускоренное прямолинейное движение"
     },
     {
-      "source": "topics/physics-10-2h/011-universal-gravitation-and-first-cosmic-speed.md",
+      "source": "topics/school/physics/physics-10-2h/011-universal-gravitation-and-first-cosmic-speed.md",
       "output": "topics/physics-10-2h/universal-gravitation-and-first-cosmic-speed.html",
       "title": "Закон всемирного тяготения. Сила тяжести. Первая космическая скорость"
     },
     {
-      "source": "topics/physics-10-2h/016-work-power-and-kinetic-energy.md",
+      "source": "topics/school/physics/physics-10-2h/016-work-power-and-kinetic-energy.md",
       "output": "topics/physics-10-2h/work-power-and-kinetic-energy.html",
       "title": "Работа и мощность силы. Кинетическая энергия"
     },
     {
-      "source": "topics/physics-11-1h/README.md",
+      "source": "topics/school/physics/physics-11-1h/README.md",
       "output": "topics/physics-11-1h/index.html",
       "title": "Физика 11В — 1 час"
     },
     {
-      "source": "topics/physics-11-2h/017-alternating-current-rms-and-power.md",
+      "source": "topics/school/physics/physics-11-2h/017-alternating-current-rms-and-power.md",
       "output": "topics/physics-11-2h/alternating-current-rms-and-power.html",
       "title": "Переменный ток. Действующие значения и мощность"
     },
     {
-      "source": "topics/physics-11-2h/004-ampere-force-and-current-loop-in-magnetic-field.md",
+      "source": "topics/school/physics/physics-11-2h/004-ampere-force-and-current-loop-in-magnetic-field.md",
       "output": "topics/physics-11-2h/ampere-force-and-current-loop-in-magnetic-field.html",
       "title": "Физика 11. Действие магнитного поля на проводник с током. Сила Ампера"
     },
     {
-      "source": "topics/physics-11-2h/006-electromagnetic-induction-magnetic-flux-and-faradays-law.md",
+      "source": "topics/school/physics/physics-11-2h/006-electromagnetic-induction-magnetic-flux-and-faradays-law.md",
       "output": "topics/physics-11-2h/electromagnetic-induction-magnetic-flux-and-faradays-law.html",
       "title": "Физика 11. Электромагнитная индукция. Магнитный поток. Закон Фарадея"
     },
     {
-      "source": "topics/physics-11-2h/023-electromagnetic-waves-and-spectrum.md",
+      "source": "topics/school/physics/physics-11-2h/023-electromagnetic-waves-and-spectrum.md",
       "output": "topics/physics-11-2h/electromagnetic-waves-and-spectrum.html",
       "title": "Электромагнитные волны, их свойства и скорость. Шкала электромагнитных волн"
     },
     {
-      "source": "topics/physics-11-2h/012-free-mechanical-and-harmonic-oscillations.md",
+      "source": "topics/school/physics/physics-11-2h/012-free-mechanical-and-harmonic-oscillations.md",
       "output": "topics/physics-11-2h/free-mechanical-and-harmonic-oscillations.html",
       "title": "Свободные механические и гармонические колебания. Превращение энергии"
     },
     {
-      "source": "topics/physics-11-2h/014-ideal-lc-circuit-and-oscillation-analogy.md",
+      "source": "topics/school/physics/physics-11-2h/014-ideal-lc-circuit-and-oscillation-analogy.md",
       "output": "topics/physics-11-2h/ideal-lc-circuit-and-oscillation-analogy.html",
       "title": "Колебательный контур. Свободные электромагнитные колебания и их механическая аналогия"
     },
     {
-      "source": "topics/physics-11-2h/README.md",
+      "source": "topics/school/physics/physics-11-2h/README.md",
       "output": "topics/physics-11-2h/index.html",
       "title": "Физика 11"
     },
     {
-      "source": "topics/physics-11-2h/008-inductance-self-induction-and-magnetic-field-energy.md",
+      "source": "topics/school/physics/physics-11-2h/008-inductance-self-induction-and-magnetic-field-energy.md",
       "output": "topics/physics-11-2h/inductance-self-induction-and-magnetic-field-energy.html",
       "title": "Индуктивность. Самоиндукция. Энергия магнитного поля. Электромагнитное поле"
     },
     {
-      "source": "topics/physics-11-2h/027-light-reflection-and-plane-mirrors.md",
+      "source": "topics/school/physics/physics-11-2h/027-light-reflection-and-plane-mirrors.md",
       "output": "topics/physics-11-2h/light-reflection-and-plane-mirrors.html",
       "title": "Отражение света. Изображение в плоском зеркале"
     },
     {
-      "source": "topics/physics-11-2h/005-lorentz-force-and-its-work.md",
+      "source": "topics/school/physics/physics-11-2h/005-lorentz-force-and-its-work.md",
       "output": "topics/physics-11-2h/lorentz-force-and-its-work.html",
       "title": "Физика 11. Действие магнитного поля на движущуюся заряженную частицу. Сила Лоренца. Работа силы Лоренца"
     },
     {
-      "source": "topics/physics-11-2h/011-magnetic-field-and-electromagnetic-induction-test.md",
+      "source": "topics/school/physics/physics-11-2h/011-magnetic-field-and-electromagnetic-induction-test.md",
       "output": "topics/physics-11-2h/magnetic-field-and-electromagnetic-induction-test.html",
       "title": "Контрольная работа «Магнитное поле. Электромагнитная индукция»"
     },
     {
-      "source": "topics/physics-11-2h/003-magnetic-field-of-coil-force-dependence-on-current.md",
+      "source": "topics/school/physics/physics-11-2h/003-magnetic-field-of-coil-force-dependence-on-current.md",
       "output": "topics/physics-11-2h/magnetic-field-of-coil-force-dependence-on-current.html",
       "title": "Физика 11. Изучение магнитного поля катушки с током"
     },
     {
-      "source": "topics/physics-11-2h/002-magnetic-field-of-current-carrying-conductor-and-ersted-experiment.md",
+      "source": "topics/school/physics/physics-11-2h/002-magnetic-field-of-current-carrying-conductor-and-ersted-experiment.md",
       "output": "topics/physics-11-2h/magnetic-field-of-current-carrying-conductor-and-ersted-experiment.html",
       "title": "Физика 11. Магнитное поле проводника с током. Опыт Эрстеда. Взаимодействие проводников с током"
     },
     {
-      "source": "topics/physics-11-2h/021-mechanical-waves-speed-and-wavelength.md",
+      "source": "topics/school/physics/physics-11-2h/021-mechanical-waves-speed-and-wavelength.md",
       "output": "topics/physics-11-2h/mechanical-waves-speed-and-wavelength.html",
       "title": "Механические волны. Скорость и длина волны"
     },
     {
-      "source": "topics/physics-11-2h/025-oscillations-and-waves-test.md",
+      "source": "topics/school/physics/physics-11-2h/025-oscillations-and-waves-test.md",
       "output": "topics/physics-11-2h/oscillations-and-waves-test.html",
       "title": "Контрольная работа «Колебания и волны»"
     },
     {
-      "source": "topics/physics-11-2h/013-pendulum-period-length-and-mass-lab.md",
+      "source": "topics/school/physics/physics-11-2h/013-pendulum-period-length-and-mass-lab.md",
       "output": "topics/physics-11-2h/pendulum-period-length-and-mass-lab.html",
       "title": "Лабораторная работа «Исследование зависимости периода малых колебаний груза на нити от длины нити и массы груза»"
     },
     {
-      "source": "topics/physics-11-2h/001-permanent-magnets-and-magnetic-field.md",
+      "source": "topics/school/physics/physics-11-2h/001-permanent-magnets-and-magnetic-field.md",
       "output": "topics/physics-11-2h/permanent-magnets-and-magnetic-field.html",
       "title": "Постоянные магниты. Магнитное поле. Вектор магнитной индукции"
     },
     {
-      "source": "topics/physics-11-2h/028-refraction-and-total-internal-reflection.md",
+      "source": "topics/school/physics/physics-11-2h/028-refraction-and-total-internal-reflection.md",
       "output": "topics/physics-11-2h/refraction-and-total-internal-reflection.html",
       "title": "Преломление света. Полное внутреннее отражение. Предельный угол полного внутреннего отражения"
     },
     {
-      "source": "topics/physics-11-2h/030-thin-lenses.md",
+      "source": "topics/school/physics/physics-11-2h/030-thin-lenses.md",
       "output": "topics/physics-11-2h/thin-lenses.html",
       "title": "Линзы. Построение изображений в линзе. Формула тонкой линзы. Увеличение линзы"
     },
     {
-      "source": "topics/physics-11-2h/015-thomson-formula-and-lc-circuit-energy.md",
+      "source": "topics/school/physics/physics-11-2h/015-thomson-formula-and-lc-circuit-energy.md",
       "output": "topics/physics-11-2h/thomson-formula-and-lc-circuit-energy.html",
       "title": "Формула Томсона. Закон сохранения энергии в идеальном колебательном контуре"
     },
     {
-      "source": "topics/physics-7-2h/016-density-mass-and-volume.md",
+      "source": "topics/school/physics/physics-7-2h/016-density-mass-and-volume.md",
       "output": "topics/physics-7-2h/density-mass-and-volume.html",
       "title": "Плотность вещества. Расчёт массы и объёма тела"
     },
     {
-      "source": "topics/physics-7-2h/018-density-problems.md",
+      "source": "topics/school/physics/physics-7-2h/018-density-problems.md",
       "output": "topics/physics-7-2h/density-problems.html",
       "title": "Решение задач по теме «Плотность вещества»"
     },
     {
-      "source": "topics/physics-7-2h/014-distance-and-travel-time.md",
+      "source": "topics/school/physics/physics-7-2h/014-distance-and-travel-time.md",
       "output": "topics/physics-7-2h/distance-and-travel-time.html",
       "title": "Расчёт пути и времени движения"
     },
     {
-      "source": "topics/physics-7-2h/019-force-elasticity-and-hookes-law.md",
+      "source": "topics/school/physics/physics-7-2h/019-force-elasticity-and-hookes-law.md",
       "output": "topics/physics-7-2h/force-elasticity-and-hookes-law.html",
       "title": "Сила как характеристика взаимодействия тел. Сила упругости. Закон Гука"
     },
     {
-      "source": "topics/physics-7-2h/021-gravitation-and-gravity.md",
+      "source": "topics/school/physics/physics-7-2h/021-gravitation-and-gravity.md",
       "output": "topics/physics-7-2h/gravitation-and-gravity.html",
       "title": "Явление тяготения. Сила тяжести"
     },
     {
-      "source": "topics/physics-7-2h/023-gravity-on-other-planets.md",
+      "source": "topics/school/physics/physics-7-2h/023-gravity-on-other-planets.md",
       "output": "topics/physics-7-2h/gravity-on-other-planets.html",
       "title": "Сила тяжести на других планетах. Физические характеристики планет"
     },
     {
-      "source": "topics/physics-7-2h/006-horizontal-launch-height-and-range.md",
+      "source": "topics/school/physics/physics-7-2h/006-horizontal-launch-height-and-range.md",
       "output": "topics/physics-7-2h/horizontal-launch-height-and-range.html",
       "title": "Как высота пуска влияет на дальность полёта шарика"
     },
     {
-      "source": "topics/physics-7-2h/README.md",
+      "source": "topics/school/physics/physics-7-2h/README.md",
       "output": "topics/physics-7-2h/index.html",
       "title": "Физика 7"
     },
     {
-      "source": "topics/physics-7-2h/015-inertia-and-interaction-of-bodies.md",
+      "source": "topics/school/physics/physics-7-2h/015-inertia-and-interaction-of-bodies.md",
       "output": "topics/physics-7-2h/inertia-and-interaction-of-bodies.html",
       "title": "Инерция и взаимодействие тел"
     },
     {
-      "source": "topics/physics-7-2h/012-mechanical-motion-uniform-and-nonuniform.md",
+      "source": "topics/school/physics/physics-7-2h/012-mechanical-motion-uniform-and-nonuniform.md",
       "output": "topics/physics-7-2h/mechanical-motion-uniform-and-nonuniform.html",
       "title": "Механическое движение. Равномерное и неравномерное движение"
     },
     {
-      "source": "topics/physics-7-2h/008-motion-of-particles.md",
+      "source": "topics/school/physics/physics-7-2h/008-motion-of-particles.md",
       "output": "topics/physics-7-2h/motion-of-particles.html",
       "title": "Движение частиц вещества"
     },
     {
-      "source": "topics/physics-7-2h/005-natural-science-method-and-models.md",
+      "source": "topics/school/physics/physics-7-2h/005-natural-science-method-and-models.md",
       "output": "topics/physics-7-2h/natural-science-method-and-models.html",
       "title": "Как физика и другие естественные науки изучают природу"
     },
     {
-      "source": "topics/physics-7-2h/027-net-force-practice.md",
+      "source": "topics/school/physics/physics-7-2h/027-net-force-practice.md",
       "output": "topics/physics-7-2h/net-force-practice.html",
       "title": "Решение задач по теме «Равнодействующая сил»"
     },
     {
-      "source": "topics/physics-7-2h/003-physical-quantities-and-measurement.md",
+      "source": "topics/school/physics/physics-7-2h/003-physical-quantities-and-measurement.md",
       "output": "topics/physics-7-2h/physical-quantities-and-measurement.html",
       "title": "Физические величины и их измерение"
     },
     {
-      "source": "topics/physics-7-2h/001-physics-as-science-and-natural-phenomena.md",
+      "source": "topics/school/physics/physics-7-2h/001-physics-as-science-and-natural-phenomena.md",
       "output": "topics/physics-7-2h/physics-as-science-and-natural-phenomena.html",
       "title": "Физика — наука о природе. Явления природы"
     },
     {
-      "source": "topics/physics-7-2h/026-resultant-of-collinear-forces.md",
+      "source": "topics/school/physics/physics-7-2h/026-resultant-of-collinear-forces.md",
       "output": "topics/physics-7-2h/resultant-of-collinear-forces.html",
       "title": "Сложение двух сил, направленных по одной прямой. Равнодействующая сил"
     },
     {
-      "source": "topics/physics-7-2h/013-speed-and-speed-units.md",
+      "source": "topics/school/physics/physics-7-2h/013-speed-and-speed-units.md",
       "output": "topics/physics-7-2h/speed-and-speed-units.html",
       "title": "Скорость. Единицы скорости"
     },
     {
-      "source": "topics/physics-7-2h/028-static-and-sliding-friction.md",
+      "source": "topics/school/physics/physics-7-2h/028-static-and-sliding-friction.md",
       "output": "topics/physics-7-2h/static-and-sliding-friction.html",
       "title": "Трение скольжения и трение покоя. Трение в природе и технике"
     },
     {
-      "source": "topics/physics-7-2h/007-structure-of-matter-and-discrete-model.md",
+      "source": "topics/school/physics/physics-7-2h/007-structure-of-matter-and-discrete-model.md",
       "output": "topics/physics-7-2h/structure-of-matter-and-discrete-model.html",
       "title": "Строение вещества и опыты, доказывающие его дискретность"
     },
     {
-      "source": "topics/physics-7-2h/004-temperature-measurement-with-thermometer-and-sensor.md",
+      "source": "topics/school/physics/physics-7-2h/004-temperature-measurement-with-thermometer-and-sensor.md",
       "output": "topics/physics-7-2h/temperature-measurement-with-thermometer-and-sensor.html",
       "title": "Измерение температуры термометром и датчиком"
     },
     {
-      "source": "topics/physics-7-2h/025-weight-and-weightlessness.md",
+      "source": "topics/school/physics/physics-7-2h/025-weight-and-weightlessness.md",
       "output": "topics/physics-7-2h/weight-and-weightlessness.html",
       "title": "Вес тела. Невесомость"
     },
     {
-      "source": "topics/physics-8-2h/023-air-humidity-problems.md",
+      "source": "topics/school/physics/physics-8-2h/023-air-humidity-problems.md",
       "output": "topics/physics-8-2h/air-humidity-problems.html",
       "title": "Решение задач на определение влажности воздуха"
     },
     {
-      "source": "topics/physics-8-2h/001-basic-principles-of-molecular-kinetic-theory.md",
+      "source": "topics/school/physics/physics-8-2h/001-basic-principles-of-molecular-kinetic-theory.md",
       "output": "topics/physics-8-2h/basic-principles-of-molecular-kinetic-theory.html",
       "title": "Основные положения молекулярно-кинетической теории"
     },
     {
-      "source": "topics/physics-8-2h/021-boiling-and-specific-latent-heat.md",
+      "source": "topics/school/physics/physics-8-2h/021-boiling-and-specific-latent-heat.md",
       "output": "topics/physics-8-2h/boiling-and-specific-latent-heat.html",
       "title": "Кипение. Удельная теплота парообразования и конденсации. Зависимость температуры кипения от атмосферного давления"
     },
     {
-      "source": "topics/physics-8-2h/031-coulombs-law.md",
+      "source": "topics/school/physics/physics-8-2h/031-coulombs-law.md",
       "output": "topics/physics-8-2h/coulombs-law.html",
       "title": "Взаимодействие заряженных тел. Закон Кулона"
     },
     {
-      "source": "topics/physics-8-2h/005-crystalline-and-amorphous-bodies.md",
+      "source": "topics/school/physics/physics-8-2h/005-crystalline-and-amorphous-bodies.md",
       "output": "topics/physics-8-2h/crystalline-and-amorphous-bodies.html",
       "title": "Кристаллические и аморфные тела"
     },
     {
-      "source": "topics/physics-8-2h/026-energy-conservation-in-thermal-processes.md",
+      "source": "topics/school/physics/physics-8-2h/026-energy-conservation-in-thermal-processes.md",
       "output": "topics/physics-8-2h/energy-conservation-in-thermal-processes.html",
       "title": "Закон сохранения и превращения энергии в тепловых процессах"
     },
     {
-      "source": "topics/physics-8-2h/017-fuel-energy-and-specific-heat-of-combustion.md",
+      "source": "topics/school/physics/physics-8-2h/017-fuel-energy-and-specific-heat-of-combustion.md",
       "output": "topics/physics-8-2h/fuel-energy-and-specific-heat-of-combustion.html",
       "title": "Энергия топлива. Удельная теплота сгорания"
     },
     {
-      "source": "topics/physics-8-2h/025-heat-engine-efficiency.md",
+      "source": "topics/school/physics/physics-8-2h/025-heat-engine-efficiency.md",
       "output": "topics/physics-8-2h/heat-engine-efficiency.html",
       "title": "КПД теплового двигателя. Тепловые двигатели и защита окружающей среды"
     },
     {
-      "source": "topics/physics-8-2h/014-heat-exchange-when-mixing-water-lab.md",
+      "source": "topics/school/physics/physics-8-2h/014-heat-exchange-when-mixing-water-lab.md",
       "output": "topics/physics-8-2h/heat-exchange-when-mixing-water-lab.html",
       "title": "Теплообмен при смешивании холодной и горячей воды"
     },
     {
-      "source": "topics/physics-8-2h/012-heat-quantity-and-specific-heat-capacity.md",
+      "source": "topics/school/physics/physics-8-2h/012-heat-quantity-and-specific-heat-capacity.md",
       "output": "topics/physics-8-2h/heat-quantity-and-specific-heat-capacity.html",
       "title": "Количество теплоты. Удельная теплоемкость"
     },
     {
-      "source": "topics/physics-8-2h/015-heating-and-cooling-heat-calculations.md",
+      "source": "topics/school/physics/physics-8-2h/015-heating-and-cooling-heat-calculations.md",
       "output": "topics/physics-8-2h/heating-and-cooling-heat-calculations.html",
       "title": "Расчёт количества теплоты при нагревании и охлаждении"
     },
     {
-      "source": "topics/physics-8-2h/019-ice-specific-latent-heat-lab.md",
+      "source": "topics/school/physics/physics-8-2h/019-ice-specific-latent-heat-lab.md",
       "output": "topics/physics-8-2h/ice-specific-latent-heat-lab.html",
       "title": "Лабораторная работа «Определение удельной теплоты плавления льда»"
     },
     {
-      "source": "topics/physics-8-2h/README.md",
+      "source": "topics/school/physics/physics-8-2h/README.md",
       "output": "topics/physics-8-2h/index.html",
       "title": "Физика 8"
     },
     {
-      "source": "topics/physics-8-2h/009-internal-energy-and-ways-of-changing-it.md",
+      "source": "topics/school/physics/physics-8-2h/009-internal-energy-and-ways-of-changing-it.md",
       "output": "topics/physics-8-2h/internal-energy-and-ways-of-changing-it.html",
       "title": "Внутренняя энергия и способы её изменения"
     },
     {
-      "source": "topics/physics-8-2h/002-mass-and-size-of-atoms-and-molecules.md",
+      "source": "topics/school/physics/physics-8-2h/002-mass-and-size-of-atoms-and-molecules.md",
       "output": "topics/physics-8-2h/mass-and-size-of-atoms-and-molecules.html",
       "title": "Масса и размеры атомов и молекул"
     },
     {
-      "source": "topics/physics-8-2h/018-melting-solidification-and-specific-latent-heat.md",
+      "source": "topics/school/physics/physics-8-2h/018-melting-solidification-and-specific-latent-heat.md",
       "output": "topics/physics-8-2h/melting-solidification-and-specific-latent-heat.html",
       "title": "Плавление и отвердевание кристаллических тел. Удельная теплота плавления"
     },
     {
-      "source": "topics/physics-8-2h/004-properties-of-states-of-matter-from-molecular-kinetic-theory.md",
+      "source": "topics/school/physics/physics-8-2h/004-properties-of-states-of-matter-from-molecular-kinetic-theory.md",
       "output": "topics/physics-8-2h/properties-of-states-of-matter-from-molecular-kinetic-theory.html",
       "title": "Объяснение свойств твёрдого, жидкого и газообразного состояний вещества на основе МКТ"
     },
     {
-      "source": "topics/physics-8-2h/013-thermal-balance-and-thermal-equilibrium.md",
+      "source": "topics/school/physics/physics-8-2h/013-thermal-balance-and-thermal-equilibrium.md",
       "output": "topics/physics-8-2h/thermal-balance-and-thermal-equilibrium.html",
       "title": "Уравнение теплового баланса. Теплообмен и тепловое равновесие"
     },
     {
-      "source": "topics/physics-8-2h/028-thermal-phenomena-assessment.md",
+      "source": "topics/school/physics/physics-8-2h/028-thermal-phenomena-assessment.md",
       "output": "topics/physics-8-2h/thermal-phenomena-assessment.html",
       "title": "Контрольная работа по теме «Тепловые явления. Изменение агрегатных состояний вещества»"
     },
     {
-      "source": "topics/physics-8-2h/027-thermal-phenomena-review.md",
+      "source": "topics/school/physics/physics-8-2h/027-thermal-phenomena-review.md",
       "output": "topics/physics-8-2h/thermal-phenomena-review.html",
       "title": "Подготовка к контрольной работе по теме «Тепловые явления. Изменение агрегатных состояний вещества»"
     },
     {
-      "source": "topics/physics-8-2h/006-wetting-capillarity-and-surface-tension.md",
+      "source": "topics/school/physics/physics-8-2h/006-wetting-capillarity-and-surface-tension.md",
       "output": "topics/physics-8-2h/wetting-capillarity-and-surface-tension.html",
       "title": "Смачивание и капиллярность. Поверхностное натяжение"
     },
     {
-      "source": "topics/physics-9-3h/010-centripetal-acceleration.md",
+      "source": "topics/school/physics/physics-9-3h/010-centripetal-acceleration.md",
       "output": "topics/physics-9-3h/centripetal-acceleration.html",
       "title": "Центростремительное ускорение"
     },
     {
-      "source": "topics/physics-9-3h/040-conservation-of-energy-lab.md",
+      "source": "topics/school/physics/physics-9-3h/040-conservation-of-energy-lab.md",
       "output": "topics/physics-9-3h/conservation-of-energy-lab.html",
       "title": "Лабораторная работа «Изучение закона сохранения энергии»"
     },
     {
-      "source": "topics/physics-9-3h/039-conservation-of-mechanical-energy.md",
+      "source": "topics/school/physics/physics-9-3h/039-conservation-of-mechanical-energy.md",
       "output": "topics/physics-9-3h/conservation-of-mechanical-energy.html",
       "title": "Закон сохранения энергии в механике"
     },
     {
-      "source": "topics/physics-9-3h/015-elastic-force-and-hookes-law.md",
+      "source": "topics/school/physics/physics-9-3h/015-elastic-force-and-hookes-law.md",
       "output": "topics/physics-9-3h/elastic-force-and-hookes-law.html",
       "title": "Сила упругости. Закон Гука"
     },
     {
-      "source": "topics/physics-9-3h/026-equilibrium-torque-and-center-of-gravity.md",
+      "source": "topics/school/physics/physics-9-3h/026-equilibrium-torque-and-center-of-gravity.md",
       "output": "topics/physics-9-3h/equilibrium-torque-and-center-of-gravity.html",
       "title": "Равновесие тел. Момент силы. Центр тяжести"
     },
     {
-      "source": "topics/physics-9-3h/008-free-fall-and-galileos-experiments.md",
+      "source": "topics/school/physics/physics-9-3h/008-free-fall-and-galileos-experiments.md",
       "output": "topics/physics-9-3h/free-fall-and-galileos-experiments.html",
       "title": "Свободное падение тел. Опыты Галилея"
     },
     {
-      "source": "topics/physics-9-3h/018-friction-force.md",
+      "source": "topics/school/physics/physics-9-3h/018-friction-force.md",
       "output": "topics/physics-9-3h/friction-force.html",
       "title": "Сила трения"
     },
     {
-      "source": "topics/physics-9-3h/036-friction-work-lab.md",
+      "source": "topics/school/physics/physics-9-3h/036-friction-work-lab.md",
       "output": "topics/physics-9-3h/friction-work-lab.html",
       "title": "Лабораторная работа «Определение работы силы трения при равномерном движении тела по горизонтальной поверхности»"
     },
     {
-      "source": "topics/physics-9-3h/024-gravity-and-universal-gravitation-problems.md",
+      "source": "topics/school/physics/physics-9-3h/024-gravity-and-universal-gravitation-problems.md",
       "output": "topics/physics-9-3h/gravity-and-universal-gravitation-problems.html",
       "title": "Решение задач по теме «Сила тяжести и закон всемирного тяготения»"
     },
     {
-      "source": "topics/physics-9-3h/022-gravity-and-universal-gravitation.md",
+      "source": "topics/school/physics/physics-9-3h/022-gravity-and-universal-gravitation.md",
       "output": "topics/physics-9-3h/gravity-and-universal-gravitation.html",
       "title": "Сила тяжести и закон всемирного тяготения. Ускорение свободного падения"
     },
     {
-      "source": "topics/physics-9-3h/README.md",
+      "source": "topics/school/physics/physics-9-3h/README.md",
       "output": "topics/physics-9-3h/index.html",
       "title": "Физика 9"
     },
     {
-      "source": "topics/physics-9-3h/038-kinetic-energy-and-work.md",
+      "source": "topics/school/physics/physics-9-3h/038-kinetic-energy-and-work.md",
       "output": "topics/physics-9-3h/kinetic-energy-and-work.html",
       "title": "Кинетическая энергия. Теорема о кинетической энергии"
     },
     {
-      "source": "topics/physics-9-3h/001-mechanical-motion-and-material-point.md",
+      "source": "topics/school/physics/physics-9-3h/001-mechanical-motion-and-material-point.md",
       "output": "topics/physics-9-3h/mechanical-motion-and-material-point.html",
       "title": "Механическое движение. Материальная точка"
     },
     {
-      "source": "topics/physics-9-3h/034-mechanical-work-and-power.md",
+      "source": "topics/school/physics/physics-9-3h/034-mechanical-work-and-power.md",
       "output": "topics/physics-9-3h/mechanical-work-and-power.html",
       "title": "Механическая работа и мощность"
     },
     {
-      "source": "topics/physics-9-3h/031-momentum-and-collisions.md",
+      "source": "topics/school/physics/physics-9-3h/031-momentum-and-collisions.md",
       "output": "topics/physics-9-3h/momentum-and-collisions.html",
       "title": "Импульс тела. Импульс силы. Закон сохранения импульса. Упругое и неупругое взаимодействие"
     },
     {
-      "source": "topics/physics-9-3h/032-momentum-conservation-problems.md",
+      "source": "topics/school/physics/physics-9-3h/032-momentum-conservation-problems.md",
       "output": "topics/physics-9-3h/momentum-conservation-problems.html",
       "title": "Решение задач по теме «Закон сохранения импульса»"
     },
     {
-      "source": "topics/physics-9-3h/029-motion-and-interaction-review.md",
+      "source": "topics/school/physics/physics-9-3h/029-motion-and-interaction-review.md",
       "output": "topics/physics-9-3h/motion-and-interaction-review.html",
       "title": "Подготовка к контрольной работе по теме «Механическое движение. Взаимодействие тел»"
     },
     {
-      "source": "topics/physics-9-3h/030-motion-and-interaction-test.md",
+      "source": "topics/school/physics/physics-9-3h/030-motion-and-interaction-test.md",
       "output": "topics/physics-9-3h/motion-and-interaction-test.html",
       "title": "Контрольная работа по теме «Механическое движение. Взаимодействие тел»"
     },
     {
-      "source": "topics/physics-9-3h/011-newtons-first-law-and-force-vector.md",
+      "source": "topics/school/physics/physics-9-3h/011-newtons-first-law-and-force-vector.md",
       "output": "topics/physics-9-3h/newtons-first-law-and-force-vector.html",
       "title": "Первый закон Ньютона. Вектор силы"
     },
     {
-      "source": "topics/physics-9-3h/021-newtons-laws-elasticity-and-friction-problems.md",
+      "source": "topics/school/physics/physics-9-3h/021-newtons-laws-elasticity-and-friction-problems.md",
       "output": "topics/physics-9-3h/newtons-laws-elasticity-and-friction-problems.html",
       "title": "Решение задач по теме «Законы Ньютона. Сила упругости. Сила трения»"
     },
     {
-      "source": "topics/physics-9-3h/004-nonuniform-linear-motion-average-and-instantaneous-speed.md",
+      "source": "topics/school/physics/physics-9-3h/004-nonuniform-linear-motion-average-and-instantaneous-speed.md",
       "output": "topics/physics-9-3h/nonuniform-linear-motion-average-and-instantaneous-speed.html",
       "title": "Неравномерное прямолинейное движение"
     },
     {
-      "source": "topics/physics-9-3h/041-oscillatory-motion.md",
+      "source": "topics/school/physics/physics-9-3h/041-oscillatory-motion.md",
       "output": "topics/physics-9-3h/oscillatory-motion.html",
       "title": "Колебательное движение и его характеристики"
     },
     {
-      "source": "topics/physics-9-3h/033-reaction-motion.md",
+      "source": "topics/school/physics/physics-9-3h/033-reaction-motion.md",
       "output": "topics/physics-9-3h/reaction-motion.html",
       "title": "Урок-конференция «Реактивное движение в природе и технике»"
     },
     {
-      "source": "topics/physics-9-3h/043-simple-and-spring-pendulums.md",
+      "source": "topics/school/physics/physics-9-3h/043-simple-and-spring-pendulums.md",
       "output": "topics/physics-9-3h/simple-and-spring-pendulums.html",
       "title": "Математический и пружинный маятники"
     },
     {
-      "source": "topics/physics-9-3h/020-sliding-friction-coefficient-lab.md",
+      "source": "topics/school/physics/physics-9-3h/020-sliding-friction-coefficient-lab.md",
       "output": "topics/physics-9-3h/sliding-friction-coefficient-lab.html",
       "title": "Лабораторная работа «Определение коэффициента трения скольжения»"
     },
     {
-      "source": "topics/physics-9-3h/006-speed-of-uniformly-accelerated-motion-and-velocity-graph.md",
+      "source": "topics/school/physics/physics-9-3h/006-speed-of-uniformly-accelerated-motion-and-velocity-graph.md",
       "output": "topics/physics-9-3h/speed-of-uniformly-accelerated-motion-and-velocity-graph.html",
       "title": "Скорость прямолинейного равноускоренного движения. График скорости"
     },
     {
-      "source": "topics/physics-9-3h/017-spring-stiffness-lab.md",
+      "source": "topics/school/physics/physics-9-3h/017-spring-stiffness-lab.md",
       "output": "topics/physics-9-3h/spring-stiffness-lab.html",
       "title": "Лабораторная работа «Определение жёсткости пружины»"
     },
     {
-      "source": "topics/physics-9-3h/009-uniform-circular-motion-period-frequency-and-velocities.md",
+      "source": "topics/school/physics/physics-9-3h/009-uniform-circular-motion-period-frequency-and-velocities.md",
       "output": "topics/physics-9-3h/uniform-circular-motion-period-frequency-and-velocities.html",
       "title": "Равномерное движение по окружности: период, частота, линейная и угловая скорости"
     },
     {
-      "source": "topics/physics-9-3h/003-uniform-rectilinear-motion.md",
+      "source": "topics/school/physics/physics-9-3h/003-uniform-rectilinear-motion.md",
       "output": "topics/physics-9-3h/uniform-rectilinear-motion.html",
       "title": "Равномерное прямолинейное движение"
     },
     {
-      "source": "topics/physics-9-3h/005-uniformly-accelerated-motion-and-acceleration.md",
+      "source": "topics/school/physics/physics-9-3h/005-uniformly-accelerated-motion-and-acceleration.md",
       "output": "topics/physics-9-3h/uniformly-accelerated-motion-and-acceleration.html",
       "title": "Прямолинейное равноускоренное движение. Ускорение"
     },
     {
-      "source": "topics/physics-9-3h/037-work-and-potential-energy.md",
+      "source": "topics/school/physics/physics-9-3h/037-work-and-potential-energy.md",
       "output": "topics/physics-9-3h/work-and-potential-energy.html",
       "title": "Связь энергии и работы. Потенциальная энергия"
     },
     {
-      "source": "topics/physics-9-3h/035-work-of-gravity-elasticity-and-friction.md",
+      "source": "topics/school/physics/physics-9-3h/035-work-of-gravity-elasticity-and-friction.md",
       "output": "topics/physics-9-3h/work-of-gravity-elasticity-and-friction.html",
       "title": "Работа силы тяжести, силы упругости и силы трения"
     },
@@ -1188,189 +1188,189 @@
     }
   ],
   "assets": [
-    "topics/mobile-app-development/assets/003-00-blocks-screenshot.jpg",
-    "topics/mobile-app-development/assets/003-00-button-properties-screenshot.jpg",
-    "topics/mobile-app-development/assets/003-00-connect-usb-screenshot.jpg",
-    "topics/mobile-app-development/assets/003-00-designer-and-blocks.png",
-    "topics/mobile-app-development/assets/003-00-designer-screenshot.jpg",
-    "topics/mobile-app-development/assets/003-00-phone-connection.png",
-    "topics/mobile-app-development/assets/004-00-counter-screen.png",
-    "topics/mobile-app-development/assets/004-00-empty-designer.jpg",
-    "topics/mobile-app-development/assets/004-00-finished-screen.jpg",
-    "topics/mobile-app-development/assets/004-00-label-properties.jpg",
-    "topics/mobile-app-development/assets/004-00-rename-label.jpg",
-    "topics/mobile-app-development/assets/004-00-screen-review.png",
-    "topics/mobile-app-development/assets/005-00-add-event.jpg",
-    "topics/mobile-app-development/assets/005-00-add-handler.jpg",
-    "topics/mobile-app-development/assets/005-00-complete-blocks-overview.jpg",
-    "topics/mobile-app-development/assets/005-00-counter-trace.png",
-    "topics/mobile-app-development/assets/005-00-event-state-flow.png",
-    "topics/mobile-app-development/assets/005-00-increment-state.jpg",
-    "topics/mobile-app-development/assets/005-00-initialize-count.jpg",
-    "topics/mobile-app-development/assets/005-00-reset-handler.jpg",
-    "topics/mobile-app-development/assets/005-00-state-and-display.png",
-    "topics/mobile-app-development/assets/008-00-alignment.svg",
-    "topics/mobile-app-development/assets/008-00-booking-back-block.jpg",
-    "topics/mobile-app-development/assets/008-00-button-click-drawer.jpg",
-    "topics/mobile-app-development/assets/008-00-control-screen-blocks.jpg",
-    "topics/mobile-app-development/assets/008-00-editor-steps.svg",
-    "topics/mobile-app-development/assets/008-00-navigation.svg",
-    "topics/mobile-app-development/assets/008-00-routes-blocks.jpg",
-    "topics/mobile-app-development/assets/008-00-screen1-blocks-final.jpg",
-    "topics/mobile-app-development/assets/008-00-text-empty-block.jpg",
-    "topics/mobile-app-development/assets/008-00-textbox-behavior.jpg",
-    "topics/mobile-app-development/assets/010-00-document-structure.svg",
-    "topics/mobile-app-development/assets/010-00-first-page.svg",
-    "topics/mobile-app-development/assets/010-00-fridge.svg",
-    "topics/mobile-app-development/assets/010-00-heading-paragraph.svg",
-    "topics/mobile-app-development/assets/010-00-image-element.svg",
-    "topics/mobile-app-development/assets/010-00-kettle.svg",
-    "topics/mobile-app-development/assets/010-00-section-text.svg",
-    "topics/mobile-app-development/assets/010-00-washer.svg",
-    "topics/mobile-app-development/assets/011-00-catalog-link.svg",
-    "topics/mobile-app-development/assets/011-00-catalog-list.svg",
-    "topics/mobile-app-development/assets/012-00-first-css.svg",
-    "topics/mobile-app-development/assets/012-00-page-regions.svg",
-    "topics/mobile-app-development/assets/013-00-catalog-item.svg",
-    "topics/mobile-app-development/assets/013-00-pages.svg",
-    "topics/mobile-app-development/assets/014-00-form-controls.svg",
-    "topics/mobile-app-development/assets/014-00-label-field.svg",
-    "topics/mobile-app-development/assets/015-00-box-model.svg",
-    "topics/mobile-app-development/assets/016-00-card-and-form.svg",
-    "topics/mobile-app-development/assets/016-00-target-catalog.svg",
-    "topics/mobile-app-development/assets/016-00-target-form.svg",
-    "topics/mobile-app-development/assets/016-00-target-home.svg",
-    "topics/mobile-app-development/assets/017-00-flex-column.svg",
-    "topics/mobile-app-development/assets/017-00-flex-parent-and-buttons.svg",
-    "topics/mobile-app-development/assets/017-00-flex-row.svg",
-    "topics/mobile-app-development/assets/017-00-flex-wrap.svg",
-    "topics/mobile-app-development/assets/018-00-media-query.svg",
-    "topics/mobile-app-development/assets/018-00-responsive-cards.svg",
-    "topics/mobile-app-development/assets/018-00-target-catalog-375.svg",
-    "topics/mobile-app-development/assets/018-00-target-catalog-768.svg",
-    "topics/mobile-app-development/assets/018-00-target-form-375.svg",
-    "topics/mobile-app-development/assets/018-00-target-home-375.svg",
-    "topics/mobile-app-development/assets/020-00-calculation-flow.svg",
-    "topics/mobile-app-development/assets/020-00-code-html-7768d7641f8c44950314d2788a063f384cd4ffdac7e73da12b2292aa3e0e208b.png",
-    "topics/mobile-app-development/assets/020-00-code-js-01-a9eca9be34a0367728a1896a6d3ae931cf59fc42ae353b4ecc8d3c9324204eb4.png",
-    "topics/mobile-app-development/assets/020-00-code-js-02-09a129d0e44a9af34ef918eac976fd86337ed5c0377c78d6d76c51fa918cdc60.png",
-    "topics/mobile-app-development/assets/020-00-code-js-03-f005414a7a074586c438219c4b851f5dc413525cfe1232fce00f2031729437b8.png",
-    "topics/mobile-app-development/assets/020-00-input-checks.svg",
-    "topics/mobile-app-development/assets/020-00-result-checks.svg",
-    "topics/mobile-app-development/assets/021-00-catalog-data.svg",
-    "topics/mobile-app-development/assets/021-00-catalog-loop.svg",
-    "topics/mobile-app-development/assets/021-00-catalog-result.svg",
-    "topics/mobile-app-development/assets/021-00-code-html-026031441ae3639d8f1a3f0b9e993036a1e4d376fc624ead0a0ab27a7693a359.png",
-    "topics/mobile-app-development/assets/021-00-code-js-01-b57beaf3261a7af8915ec6a91719b9dd4aea685e53fce3520dc05a6ffcb12839.png",
-    "topics/mobile-app-development/assets/021-00-code-js-02-a94ff3b0442ae0da9400b04f24fefb30d21789948ffda1bb6f90a49a24731791.png",
-    "topics/mobile-app-development/assets/021-00-code-js-03-f3148a083a8a54fc1db79863da787a010c4274f366df70862db344451b746370.png",
-    "topics/mobile-app-development/assets/026-00-search-reload.svg",
-    "topics/mobile-app-development/assets/026-00-search-storage.svg",
-    "topics/mobile-app-development/assets/026-00-task-01.svg",
-    "topics/mobile-app-development/assets/026-00-task-02.svg",
-    "topics/mobile-app-development/assets/026-00-task-03.svg",
-    "topics/mobile-app-development/assets/026-00-task-04.svg",
-    "topics/mobile-app-development/assets/026-00-task-05.svg",
-    "topics/mobile-app-development/assets/027-00-consistent-screen.svg",
-    "topics/mobile-app-development/assets/027-00-search-cycle.svg",
-    "topics/mobile-app-development/assets/027-00-task-01.svg",
-    "topics/mobile-app-development/assets/027-00-task-02.svg",
-    "topics/mobile-app-development/assets/027-00-task-03.svg",
-    "topics/mobile-app-development/assets/027-00-task-04.svg",
-    "topics/mobile-app-development/assets/027-00-task-05.svg",
-    "topics/mobile-app-development/assets/027-00-task-06.svg",
-    "topics/mobile-app-development/assets/027-00-task-07.svg",
-    "topics/mobile-app-development/assets/029-00-manifest-and-launch.svg",
-    "topics/mobile-app-development/assets/034-00-kotlin-launch-flow.svg",
-    "topics/mobile-app-development/assets/035-00-integer-division-flow.svg",
-    "topics/mobile-app-development/assets/036-00-sum-loop-hint.svg",
-    "topics/mobile-app-development/assets/036-00-while-halving-flow.svg",
-    "topics/mobile-app-development/assets/037-00-common-divisor-hint.svg",
-    "topics/mobile-app-development/assets/037-00-test-a-case-flow.svg",
-    "topics/mobile-app-development/assets/038-00-timer-input.svg",
-    "topics/mobile-app-development/assets/039-00-echo-distance-hint.svg",
-    "topics/mobile-app-development/assets/039-00-floating-body-hint.svg",
-    "topics/mobile-app-development/assets/039-00-lens-image-hint.svg",
-    "topics/mobile-app-development/assets/040-00-read-stop-by-number.svg",
-    "topics/mobile-app-development/assets/041-00-change-duration-hint.svg",
-    "topics/mobile-app-development/assets/043-00-route-output-flow.svg",
-    "topics/mobile-app-development/assets/044-00-planner-call-graph.svg",
-    "topics/mobile-app-development/assets/044-00-planner-input-flow.svg",
-    "topics/mobile-app-development/assets/045-00-calculation-call-graph.svg",
-    "topics/mobile-app-development/assets/046-00-report-call-graph.svg",
-    "topics/mobile-app-development/assets/047-00-checks-call-graph.svg",
-    "topics/mobile-app-development/assets/048-00-river-day.png",
-    "topics/mobile-app-development/assets/048-00-river-evening.png",
-    "topics/mobile-app-development/assets/049-00-photo-window-day.png",
-    "topics/mobile-app-development/assets/049-00-photo-window-evening.png",
-    "topics/physics-10-2h/assets/005-uniformly-accelerated-rectilinear-motion.svg",
-    "topics/physics-10-2h/assets/015-collision-and-recoil.svg",
-    "topics/physics-10-2h/assets/015-momentum-reversal.svg",
-    "topics/physics-10-2h/assets/016-energy-and-stopping-distance.svg",
-    "topics/physics-10-2h/assets/016-work-angle-and-sign.svg",
-    "topics/physics-10-2h/assets/019-dynamometer-energy-apparatus.svg",
-    "topics/physics-10-2h/assets/020-variant-1-force.svg",
-    "topics/physics-10-2h/assets/020-variant-1-velocity.svg",
-    "topics/physics-10-2h/assets/020-variant-2-force.svg",
-    "topics/physics-10-2h/assets/020-variant-2-velocity.svg",
-    "topics/physics-10-2h/assets/023-mass-moles-and-particles.svg",
-    "topics/physics-10-2h/assets/025-molecule-wall-collision.svg",
-    "topics/physics-10-2h/assets/026-molecular-energy-vs-temperature.svg",
-    "topics/physics-10-2h/assets/027-partial-pressures.svg",
-    "topics/physics-10-2h/assets/029-isoprocess-pressure-volume.svg",
-    "topics/physics-11-2h/assets/017-current-and-power.svg",
-    "topics/physics-11-2h/assets/017-current-cycle.svg",
-    "topics/physics-11-2h/assets/017-rms-comparison.svg",
-    "topics/physics-11-2h/assets/021-transverse-and-longitudinal-waves.svg",
-    "topics/physics-11-2h/assets/021-wave-space-and-time.svg",
-    "topics/physics-11-2h/assets/023-electromagnetic-wave-directions.svg",
-    "topics/physics-11-2h/assets/027-plane-mirror-rays.svg",
-    "topics/physics-11-2h/assets/028-critical-angle-cases.svg",
-    "topics/physics-11-2h/assets/028-refraction-at-water.svg",
-    "topics/physics-11-2h/assets/030-lens-rays.svg",
-    "topics/physics-7-2h/assets/016-density-comparison.svg",
-    "topics/physics-7-2h/assets/016-density-relations.svg",
-    "topics/physics-7-2h/assets/016-displacement-volume.svg",
-    "topics/physics-7-2h/assets/019-spring-extension-and-force.svg",
-    "topics/physics-7-2h/assets/021-direction-of-gravity.svg",
-    "topics/physics-7-2h/assets/023-earth-mars-gravity.svg",
-    "topics/physics-7-2h/assets/025-weight-on-support.svg",
-    "topics/physics-7-2h/assets/026-resultant-of-collinear-forces.svg",
-    "topics/physics-7-2h/assets/028-friction-on-a-block.svg",
-    "topics/physics-8-2h/assets/017-fuel-energy-transfer.svg",
-    "topics/physics-8-2h/assets/018-ice-melting-heating-graph.svg",
-    "topics/physics-8-2h/assets/021-boiling-pressure.svg",
-    "topics/physics-8-2h/assets/021-water-heating-and-boiling.svg",
-    "topics/physics-8-2h/assets/025-heat-engine-energy-balance.svg",
-    "topics/physics-8-2h/assets/026-heat-balance.svg",
-    "topics/physics-8-2h/assets/027-heating-and-melting-graph.svg",
-    "topics/physics-8-2h/assets/028-thermal-phenomena-assessment.pdf",
-    "topics/physics-8-2h/assets/031-charge-forces.svg",
-    "topics/physics-9-3h/assets/006-speed-of-uniformly-accelerated-motion-and-velocity-graph.svg",
-    "topics/physics-9-3h/assets/024-centres-and-attraction.svg",
-    "topics/physics-9-3h/assets/024-radius-and-height.svg",
-    "topics/physics-9-3h/assets/026-center-of-gravity-and-stability.svg",
-    "topics/physics-9-3h/assets/026-lever-and-force-arm.svg",
-    "topics/physics-9-3h/assets/029-velocity-time-review.svg",
-    "topics/physics-9-3h/assets/030-variant-1-coordinate.svg",
-    "topics/physics-9-3h/assets/030-variant-1-velocity.svg",
-    "topics/physics-9-3h/assets/030-variant-2-coordinate.svg",
-    "topics/physics-9-3h/assets/030-variant-2-velocity.svg",
-    "topics/physics-9-3h/assets/031-elastic-and-inelastic-collisions.svg",
-    "topics/physics-9-3h/assets/032-opposite-momenta.svg",
-    "topics/physics-9-3h/assets/033-opposite-momenta.svg",
-    "topics/physics-9-3h/assets/034-force-displacement-and-work.svg",
-    "topics/physics-9-3h/assets/035-spring-work-graph.svg",
-    "topics/physics-9-3h/assets/036-friction-work-forces.svg",
-    "topics/physics-9-3h/assets/037-height-and-gravity-work.svg",
-    "topics/physics-9-3h/assets/038-kinetic-energy-graph.svg",
-    "topics/physics-9-3h/assets/039-mechanical-energy-at-three-heights.svg",
-    "topics/physics-9-3h/assets/040-spring-energy-setup.svg",
-    "topics/physics-9-3h/assets/041-oscillation-displacement-graph.svg",
-    "topics/physics-9-3h/assets/043-pendulum-models.svg"
+    "topics/school/physics/physics-10-2h/assets/005-uniformly-accelerated-rectilinear-motion.svg",
+    "topics/school/physics/physics-10-2h/assets/015-collision-and-recoil.svg",
+    "topics/school/physics/physics-10-2h/assets/015-momentum-reversal.svg",
+    "topics/school/physics/physics-10-2h/assets/016-energy-and-stopping-distance.svg",
+    "topics/school/physics/physics-10-2h/assets/016-work-angle-and-sign.svg",
+    "topics/school/physics/physics-10-2h/assets/019-dynamometer-energy-apparatus.svg",
+    "topics/school/physics/physics-10-2h/assets/020-variant-1-force.svg",
+    "topics/school/physics/physics-10-2h/assets/020-variant-1-velocity.svg",
+    "topics/school/physics/physics-10-2h/assets/020-variant-2-force.svg",
+    "topics/school/physics/physics-10-2h/assets/020-variant-2-velocity.svg",
+    "topics/school/physics/physics-10-2h/assets/023-mass-moles-and-particles.svg",
+    "topics/school/physics/physics-10-2h/assets/025-molecule-wall-collision.svg",
+    "topics/school/physics/physics-10-2h/assets/026-molecular-energy-vs-temperature.svg",
+    "topics/school/physics/physics-10-2h/assets/027-partial-pressures.svg",
+    "topics/school/physics/physics-10-2h/assets/029-isoprocess-pressure-volume.svg",
+    "topics/school/physics/physics-11-2h/assets/017-current-and-power.svg",
+    "topics/school/physics/physics-11-2h/assets/017-current-cycle.svg",
+    "topics/school/physics/physics-11-2h/assets/017-rms-comparison.svg",
+    "topics/school/physics/physics-11-2h/assets/021-transverse-and-longitudinal-waves.svg",
+    "topics/school/physics/physics-11-2h/assets/021-wave-space-and-time.svg",
+    "topics/school/physics/physics-11-2h/assets/023-electromagnetic-wave-directions.svg",
+    "topics/school/physics/physics-11-2h/assets/027-plane-mirror-rays.svg",
+    "topics/school/physics/physics-11-2h/assets/028-critical-angle-cases.svg",
+    "topics/school/physics/physics-11-2h/assets/028-refraction-at-water.svg",
+    "topics/school/physics/physics-11-2h/assets/030-lens-rays.svg",
+    "topics/school/physics/physics-7-2h/assets/016-density-comparison.svg",
+    "topics/school/physics/physics-7-2h/assets/016-density-relations.svg",
+    "topics/school/physics/physics-7-2h/assets/016-displacement-volume.svg",
+    "topics/school/physics/physics-7-2h/assets/019-spring-extension-and-force.svg",
+    "topics/school/physics/physics-7-2h/assets/021-direction-of-gravity.svg",
+    "topics/school/physics/physics-7-2h/assets/023-earth-mars-gravity.svg",
+    "topics/school/physics/physics-7-2h/assets/025-weight-on-support.svg",
+    "topics/school/physics/physics-7-2h/assets/026-resultant-of-collinear-forces.svg",
+    "topics/school/physics/physics-7-2h/assets/028-friction-on-a-block.svg",
+    "topics/school/physics/physics-8-2h/assets/017-fuel-energy-transfer.svg",
+    "topics/school/physics/physics-8-2h/assets/018-ice-melting-heating-graph.svg",
+    "topics/school/physics/physics-8-2h/assets/021-boiling-pressure.svg",
+    "topics/school/physics/physics-8-2h/assets/021-water-heating-and-boiling.svg",
+    "topics/school/physics/physics-8-2h/assets/025-heat-engine-energy-balance.svg",
+    "topics/school/physics/physics-8-2h/assets/026-heat-balance.svg",
+    "topics/school/physics/physics-8-2h/assets/027-heating-and-melting-graph.svg",
+    "topics/school/physics/physics-8-2h/assets/028-thermal-phenomena-assessment.pdf",
+    "topics/school/physics/physics-8-2h/assets/031-charge-forces.svg",
+    "topics/school/physics/physics-9-3h/assets/006-speed-of-uniformly-accelerated-motion-and-velocity-graph.svg",
+    "topics/school/physics/physics-9-3h/assets/024-centres-and-attraction.svg",
+    "topics/school/physics/physics-9-3h/assets/024-radius-and-height.svg",
+    "topics/school/physics/physics-9-3h/assets/026-center-of-gravity-and-stability.svg",
+    "topics/school/physics/physics-9-3h/assets/026-lever-and-force-arm.svg",
+    "topics/school/physics/physics-9-3h/assets/029-velocity-time-review.svg",
+    "topics/school/physics/physics-9-3h/assets/030-variant-1-coordinate.svg",
+    "topics/school/physics/physics-9-3h/assets/030-variant-1-velocity.svg",
+    "topics/school/physics/physics-9-3h/assets/030-variant-2-coordinate.svg",
+    "topics/school/physics/physics-9-3h/assets/030-variant-2-velocity.svg",
+    "topics/school/physics/physics-9-3h/assets/031-elastic-and-inelastic-collisions.svg",
+    "topics/school/physics/physics-9-3h/assets/032-opposite-momenta.svg",
+    "topics/school/physics/physics-9-3h/assets/033-opposite-momenta.svg",
+    "topics/school/physics/physics-9-3h/assets/034-force-displacement-and-work.svg",
+    "topics/school/physics/physics-9-3h/assets/035-spring-work-graph.svg",
+    "topics/school/physics/physics-9-3h/assets/036-friction-work-forces.svg",
+    "topics/school/physics/physics-9-3h/assets/037-height-and-gravity-work.svg",
+    "topics/school/physics/physics-9-3h/assets/038-kinetic-energy-graph.svg",
+    "topics/school/physics/physics-9-3h/assets/039-mechanical-energy-at-three-heights.svg",
+    "topics/school/physics/physics-9-3h/assets/040-spring-energy-setup.svg",
+    "topics/school/physics/physics-9-3h/assets/041-oscillation-displacement-graph.svg",
+    "topics/school/physics/physics-9-3h/assets/043-pendulum-models.svg",
+    "topics/spo/mobile-app-development/assets/003-00-blocks-screenshot.jpg",
+    "topics/spo/mobile-app-development/assets/003-00-button-properties-screenshot.jpg",
+    "topics/spo/mobile-app-development/assets/003-00-connect-usb-screenshot.jpg",
+    "topics/spo/mobile-app-development/assets/003-00-designer-and-blocks.png",
+    "topics/spo/mobile-app-development/assets/003-00-designer-screenshot.jpg",
+    "topics/spo/mobile-app-development/assets/003-00-phone-connection.png",
+    "topics/spo/mobile-app-development/assets/004-00-counter-screen.png",
+    "topics/spo/mobile-app-development/assets/004-00-empty-designer.jpg",
+    "topics/spo/mobile-app-development/assets/004-00-finished-screen.jpg",
+    "topics/spo/mobile-app-development/assets/004-00-label-properties.jpg",
+    "topics/spo/mobile-app-development/assets/004-00-rename-label.jpg",
+    "topics/spo/mobile-app-development/assets/004-00-screen-review.png",
+    "topics/spo/mobile-app-development/assets/005-00-add-event.jpg",
+    "topics/spo/mobile-app-development/assets/005-00-add-handler.jpg",
+    "topics/spo/mobile-app-development/assets/005-00-complete-blocks-overview.jpg",
+    "topics/spo/mobile-app-development/assets/005-00-counter-trace.png",
+    "topics/spo/mobile-app-development/assets/005-00-event-state-flow.png",
+    "topics/spo/mobile-app-development/assets/005-00-increment-state.jpg",
+    "topics/spo/mobile-app-development/assets/005-00-initialize-count.jpg",
+    "topics/spo/mobile-app-development/assets/005-00-reset-handler.jpg",
+    "topics/spo/mobile-app-development/assets/005-00-state-and-display.png",
+    "topics/spo/mobile-app-development/assets/008-00-alignment.svg",
+    "topics/spo/mobile-app-development/assets/008-00-booking-back-block.jpg",
+    "topics/spo/mobile-app-development/assets/008-00-button-click-drawer.jpg",
+    "topics/spo/mobile-app-development/assets/008-00-control-screen-blocks.jpg",
+    "topics/spo/mobile-app-development/assets/008-00-editor-steps.svg",
+    "topics/spo/mobile-app-development/assets/008-00-navigation.svg",
+    "topics/spo/mobile-app-development/assets/008-00-routes-blocks.jpg",
+    "topics/spo/mobile-app-development/assets/008-00-screen1-blocks-final.jpg",
+    "topics/spo/mobile-app-development/assets/008-00-text-empty-block.jpg",
+    "topics/spo/mobile-app-development/assets/008-00-textbox-behavior.jpg",
+    "topics/spo/mobile-app-development/assets/010-00-document-structure.svg",
+    "topics/spo/mobile-app-development/assets/010-00-first-page.svg",
+    "topics/spo/mobile-app-development/assets/010-00-fridge.svg",
+    "topics/spo/mobile-app-development/assets/010-00-heading-paragraph.svg",
+    "topics/spo/mobile-app-development/assets/010-00-image-element.svg",
+    "topics/spo/mobile-app-development/assets/010-00-kettle.svg",
+    "topics/spo/mobile-app-development/assets/010-00-section-text.svg",
+    "topics/spo/mobile-app-development/assets/010-00-washer.svg",
+    "topics/spo/mobile-app-development/assets/011-00-catalog-link.svg",
+    "topics/spo/mobile-app-development/assets/011-00-catalog-list.svg",
+    "topics/spo/mobile-app-development/assets/012-00-first-css.svg",
+    "topics/spo/mobile-app-development/assets/012-00-page-regions.svg",
+    "topics/spo/mobile-app-development/assets/013-00-catalog-item.svg",
+    "topics/spo/mobile-app-development/assets/013-00-pages.svg",
+    "topics/spo/mobile-app-development/assets/014-00-form-controls.svg",
+    "topics/spo/mobile-app-development/assets/014-00-label-field.svg",
+    "topics/spo/mobile-app-development/assets/015-00-box-model.svg",
+    "topics/spo/mobile-app-development/assets/016-00-card-and-form.svg",
+    "topics/spo/mobile-app-development/assets/016-00-target-catalog.svg",
+    "topics/spo/mobile-app-development/assets/016-00-target-form.svg",
+    "topics/spo/mobile-app-development/assets/016-00-target-home.svg",
+    "topics/spo/mobile-app-development/assets/017-00-flex-column.svg",
+    "topics/spo/mobile-app-development/assets/017-00-flex-parent-and-buttons.svg",
+    "topics/spo/mobile-app-development/assets/017-00-flex-row.svg",
+    "topics/spo/mobile-app-development/assets/017-00-flex-wrap.svg",
+    "topics/spo/mobile-app-development/assets/018-00-media-query.svg",
+    "topics/spo/mobile-app-development/assets/018-00-responsive-cards.svg",
+    "topics/spo/mobile-app-development/assets/018-00-target-catalog-375.svg",
+    "topics/spo/mobile-app-development/assets/018-00-target-catalog-768.svg",
+    "topics/spo/mobile-app-development/assets/018-00-target-form-375.svg",
+    "topics/spo/mobile-app-development/assets/018-00-target-home-375.svg",
+    "topics/spo/mobile-app-development/assets/020-00-calculation-flow.svg",
+    "topics/spo/mobile-app-development/assets/020-00-code-html-7768d7641f8c44950314d2788a063f384cd4ffdac7e73da12b2292aa3e0e208b.png",
+    "topics/spo/mobile-app-development/assets/020-00-code-js-01-a9eca9be34a0367728a1896a6d3ae931cf59fc42ae353b4ecc8d3c9324204eb4.png",
+    "topics/spo/mobile-app-development/assets/020-00-code-js-02-09a129d0e44a9af34ef918eac976fd86337ed5c0377c78d6d76c51fa918cdc60.png",
+    "topics/spo/mobile-app-development/assets/020-00-code-js-03-f005414a7a074586c438219c4b851f5dc413525cfe1232fce00f2031729437b8.png",
+    "topics/spo/mobile-app-development/assets/020-00-input-checks.svg",
+    "topics/spo/mobile-app-development/assets/020-00-result-checks.svg",
+    "topics/spo/mobile-app-development/assets/021-00-catalog-data.svg",
+    "topics/spo/mobile-app-development/assets/021-00-catalog-loop.svg",
+    "topics/spo/mobile-app-development/assets/021-00-catalog-result.svg",
+    "topics/spo/mobile-app-development/assets/021-00-code-html-026031441ae3639d8f1a3f0b9e993036a1e4d376fc624ead0a0ab27a7693a359.png",
+    "topics/spo/mobile-app-development/assets/021-00-code-js-01-b57beaf3261a7af8915ec6a91719b9dd4aea685e53fce3520dc05a6ffcb12839.png",
+    "topics/spo/mobile-app-development/assets/021-00-code-js-02-a94ff3b0442ae0da9400b04f24fefb30d21789948ffda1bb6f90a49a24731791.png",
+    "topics/spo/mobile-app-development/assets/021-00-code-js-03-f3148a083a8a54fc1db79863da787a010c4274f366df70862db344451b746370.png",
+    "topics/spo/mobile-app-development/assets/026-00-search-reload.svg",
+    "topics/spo/mobile-app-development/assets/026-00-search-storage.svg",
+    "topics/spo/mobile-app-development/assets/026-00-task-01.svg",
+    "topics/spo/mobile-app-development/assets/026-00-task-02.svg",
+    "topics/spo/mobile-app-development/assets/026-00-task-03.svg",
+    "topics/spo/mobile-app-development/assets/026-00-task-04.svg",
+    "topics/spo/mobile-app-development/assets/026-00-task-05.svg",
+    "topics/spo/mobile-app-development/assets/027-00-consistent-screen.svg",
+    "topics/spo/mobile-app-development/assets/027-00-search-cycle.svg",
+    "topics/spo/mobile-app-development/assets/027-00-task-01.svg",
+    "topics/spo/mobile-app-development/assets/027-00-task-02.svg",
+    "topics/spo/mobile-app-development/assets/027-00-task-03.svg",
+    "topics/spo/mobile-app-development/assets/027-00-task-04.svg",
+    "topics/spo/mobile-app-development/assets/027-00-task-05.svg",
+    "topics/spo/mobile-app-development/assets/027-00-task-06.svg",
+    "topics/spo/mobile-app-development/assets/027-00-task-07.svg",
+    "topics/spo/mobile-app-development/assets/029-00-manifest-and-launch.svg",
+    "topics/spo/mobile-app-development/assets/034-00-kotlin-launch-flow.svg",
+    "topics/spo/mobile-app-development/assets/035-00-integer-division-flow.svg",
+    "topics/spo/mobile-app-development/assets/036-00-sum-loop-hint.svg",
+    "topics/spo/mobile-app-development/assets/036-00-while-halving-flow.svg",
+    "topics/spo/mobile-app-development/assets/037-00-common-divisor-hint.svg",
+    "topics/spo/mobile-app-development/assets/037-00-test-a-case-flow.svg",
+    "topics/spo/mobile-app-development/assets/038-00-timer-input.svg",
+    "topics/spo/mobile-app-development/assets/039-00-echo-distance-hint.svg",
+    "topics/spo/mobile-app-development/assets/039-00-floating-body-hint.svg",
+    "topics/spo/mobile-app-development/assets/039-00-lens-image-hint.svg",
+    "topics/spo/mobile-app-development/assets/040-00-read-stop-by-number.svg",
+    "topics/spo/mobile-app-development/assets/041-00-change-duration-hint.svg",
+    "topics/spo/mobile-app-development/assets/043-00-route-output-flow.svg",
+    "topics/spo/mobile-app-development/assets/044-00-planner-call-graph.svg",
+    "topics/spo/mobile-app-development/assets/044-00-planner-input-flow.svg",
+    "topics/spo/mobile-app-development/assets/045-00-calculation-call-graph.svg",
+    "topics/spo/mobile-app-development/assets/046-00-report-call-graph.svg",
+    "topics/spo/mobile-app-development/assets/047-00-checks-call-graph.svg",
+    "topics/spo/mobile-app-development/assets/048-00-river-day.png",
+    "topics/spo/mobile-app-development/assets/048-00-river-evening.png",
+    "topics/spo/mobile-app-development/assets/049-00-photo-window-day.png",
+    "topics/spo/mobile-app-development/assets/049-00-photo-window-evening.png"
   ],
   "stamp_version": 1,
-  "source_digest": "afc8aaf82b4df4d81f802ce91d0017d2336b7316aba34e06df1d9036abcdfca9",
+  "source_digest": "3ae3c2916351f015dd7e829fac309b84c958ea1404b686fc96829ba1feb53dfc",
   "output_files": {
     ".gitattributes": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1872,5 +1872,5 @@
     "topics/spo/system-programming/index.html": "e7c6a7423eac3f0422765493fbf2c577d92dd1ddab980392bb49865e0dfab3db",
     "topics/spo.html": "a0141562d958bf293f2eaf35701a5b1d2211d1f7ce390fc4c92249f3cbf3b2b8"
   },
-  "manifest_digest": "4a3216692741699cfd117d0d1c1a4d52d69aeebbad9eff335a7d31227f6cf155"
+  "manifest_digest": "1cb5d57d986a64b5fe9b0b882d4317b50c6af61cd98df1bfb9dd43842145c543"
 }
