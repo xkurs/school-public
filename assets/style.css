@@ -683,3 +683,36 @@ aside.callout {
     grid-template-columns: 1fr;
   }
 }
+
+.systems-lab {
+  max-width: 38rem;
+  margin: 1.25rem 0;
+  padding: clamp(.6rem, 2vw, 1.25rem);
+  border-radius: .9rem;
+  background: #14274a;
+  color: white;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.systems-lab :is(button,select) {
+  font: inherit;
+  color: white;
+  background: #30496e;
+  border: 0;
+  padding: .5rem .7rem;
+  border-radius: .5rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.systems-lab :focus-visible { outline: 2px solid #ffdb84; outline-offset: 2px; }
+.lab-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: 1rem; }
+.bit-row { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: clamp(3px,1vw,8px); }
+.systems-lab .bit-row button { padding: .5rem 0; }
+.bit-row small, .bit-row b { display: block; }
+.bit-row b { font-size: 1.4rem; }
+.systems-lab [aria-pressed=true], .systems-lab #step-cpu { background: #80ead3; color: #102344; }
+.systems-lab output { display: block; margin: 1rem 0 .3rem; font: bold clamp(.89rem,3vw,1.22rem)/1.6 monospace; }
+.systems-lab ol { padding-left: 1.6rem; font: 1rem/1.85 monospace; }
+.systems-lab li { padding-left: .5rem; color: white; }
+.systems-lab [aria-current=step] { background: #30496e; color: #80ead3; border-left: 3px solid; }
+.systems-lab #step-cpu { margin-top: .5rem; font-weight: 650; }
+.systems-lab #step-cpu:disabled { background: #cbd8ea; cursor: default; }
