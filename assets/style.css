@@ -154,13 +154,14 @@ body {
     margin-left: max(2rem, 50vw - 36rem);
   }
 }
-.catalog-qr {
+.orbits {
   display: block;
+  color: #165fba;
   width: 38%;
   max-width: 18rem;
-  margin: calc(clamp(1rem, 3vw, 2rem) + .5rem) auto 0;
+  margin: 0 auto calc(clamp(1rem, 3vw, 2rem) + .5rem);
 }
-.orbits { display: block; width: 100%; color: #165fba; }
+.catalog-qr { text-align: center; margin-top: 1.25rem; }
 #catalog details, #search details {
   margin: 0;
   padding: 0;
@@ -607,11 +608,11 @@ aside.callout {
 .top-links a:first-child { margin-inline-start: -.525rem; }
 .top-links input[hidden] + a { margin-inline-start: auto; }
 .top-links a:last-child { margin-inline: 0 -.6rem; }
-:is(.top-links, .site-footer) svg {
+:is(.top-links, .site-footer, .catalog-qr) svg {
   width: 1.875rem;
   height: 1.875rem;
 }
-:is(.top-links, .site-footer) a {
+:is(.top-links, .site-footer, .catalog-qr) a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -620,7 +621,7 @@ aside.callout {
   color: #647e99;
   text-decoration: none;
 }
-.top-links a:is(:hover, :focus-visible) {
+:is(.top-links, .catalog-qr) a:is(:hover, :focus-visible) {
   background: #e5f2ff;
   color: #075db8;
   border-radius: .6rem;

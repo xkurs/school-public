@@ -128,7 +128,6 @@
       translation.textContent = quote.translation;
       source.textContent = quote.author || quote.source;
       source.title = quote.source;
-      figure.hidden = false;
       lastDay = day;
     }
     window.clearTimeout(timer);
