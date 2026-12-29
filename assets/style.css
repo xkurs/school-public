@@ -96,17 +96,11 @@ body {
   padding: 1rem 1rem 2.5rem;
 }
 
-.discipline, .classes {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.site-title a, .discipline {
+.site-title a {
   color: inherit;
   text-decoration: none;
 }
-.discipline:hover, #search summary:hover { color: #075db8; }
+#search summary:hover { color: #075db8; }
 
 .site-title {
   height: 2.75rem;
@@ -167,36 +161,22 @@ body {
   margin: calc(clamp(1rem, 3vw, 2rem) + .5rem) auto 0;
 }
 .orbits { display: block; width: 100%; color: #165fba; }
-#catalog {
-  scroll-margin-top: 1rem;
-  border-bottom: 1px solid #d4deea;
-}
 #catalog details, #search details {
   margin: 0;
   padding: 0;
   border: none;
 }
-#catalog > * {
-  border-top: 1px solid #d4deea;
-  border-radius: 0;
-}
-.discipline {
-  cursor: pointer;
-  padding: 1.1rem 0;
-  font: normal clamp(1.25rem, 3.3vw, 1.9rem)/1.2 Georgia, serif;
-  list-style: none;
-}
-.discipline::-webkit-details-marker { display: none; }
-.discipline span:last-child { margin-left: auto; color: #195aa2; }
-details[open] .discipline span:last-child { transform: rotate(45deg); }
-#search small, .discipline small {
+#catalog details + details { margin-top: .6rem; }
+#catalog summary { list-style: none; font: 500 clamp(1.1rem, 2.4vw, 1.25rem)/1.25 system-ui, sans-serif; }
+#catalog summary::-webkit-details-marker { display: none; }
+#catalog small, #search small {
   display: block;
   margin-top: .25rem;
   font: .9rem/1.4 system-ui, sans-serif;
   color: #52667c;
 }
-.classes { flex-wrap: wrap; gap: .25rem 1.5rem; justify-content: flex-start; padding-bottom: 1rem; }
-.classes a { padding: .6rem 0; }
+.classes a { display: block; padding: .625rem 1rem; }
+.classes { padding-block: .5rem; }
 #search { margin: 0 0 1.25rem; scroll-margin-top: 15rem; }
 #search [role=status]:empty { display: none; }
 #search summary { padding: 1rem 0; cursor: pointer; font-weight: 600; }
@@ -559,10 +539,12 @@ div.arithmatex {
   transform: rotate(-45deg);
 }
 
+#catalog details[open] > summary::before,
 .article-toggle[aria-expanded="true"]::before {
   transform: rotate(45deg);
 }
 
+#catalog details[open] > summary,
 .article-toggle:hover,
 .article-toggle[aria-expanded="true"] {
   background: #e5f2ff;

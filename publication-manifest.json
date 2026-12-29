@@ -1370,7 +1370,7 @@
     "topics/spo/mobile-app-development/assets/049-00-photo-window-evening.png"
   ],
   "stamp_version": 1,
-  "source_digest": "0f018edd3ba3cc92ac386deec522abe43f1f767dcb72154c90a84fbf4250fd9a",
+  "source_digest": "7d1417214ab23de15ff2cf9d81e3ce6ea99b81ced6ab3b481192fbf562fba6e7",
   "output_files": {
     ".gitattributes": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1514,13 +1514,13 @@
     "assets/offline.js": "66b45e2c8a0753708c9915ee6655d0d656e2b3e4c627105ca4445324ef25d8f7",
     "assets/quotes.js": "79babbcc02942a002afd85e505b7568e8fcb3d2b7ffe63aa9ea60923e29895aa",
     "assets/site-qr.svg": "16bc79deb9d4a3b2a3335861d0950eeef92de31e7988e96c7eec68fd5bff3b21",
-    "assets/style.css": "80a4a2d11e82ce68878ba0bb5808c3e670062ff93867effa5563800c1ecd2161",
+    "assets/style.css": "f714262435f1d9e5785201be781271805e030e7992744aba95242e4cfa97d7bd",
     "calendar/2026-10.html": "07d7f775f9e7cc500264feecbaee49149017722157089b6a08ee894e666cec7a",
     "calendar/2026-11.html": "12ddaeb8d228255624c43387a2acf02a67d2b5aedc59db79b8fbf9720309cb3f",
     "calendar/2026-12.html": "3f8f917525ece826c05cce385dce0fed7a760bd1e3d96da66a2055fe12320e0f",
     "calendar/index.html": "ce4cacfebe9fdd3a9390a576ae6a5eb8d6869ded574b39bf85dd2a4a91033f5f",
     "favicon.ico": "db28c1f3a1477b9fe964d09306431d787457f1e95d61dd0effcc461d20837f4c",
-    "index.html": "31ddfb413b2b17ed6efabbfbbf0cbecfd3b0ce4b08c57ff52b3e1107eab6ed70",
+    "index.html": "c194226b534eafe27002da9842c2cba491ace2d768eba1748d4820826c88b6ce",
     "manifest.webmanifest": "ba674853c58c5a3c0e5e39fead502e046df483b587a4424326be2fb40560a5e0",
     "qr.html": "5c88a8877be0b5d83340c8b00366eb7d6f9a4ada58d2b0cf3d2c55db0ec3afd4",
     "schedules/personal/2026-10-14.html": "10573087ece62e11b00fdeedc7cb11c89c278b71eb3636d993297e38cafc7026",
@@ -1572,7 +1572,7 @@
     "schedules/personal/2026-12-17.html": "c84c1cca0838bc3c25ca58d374c3701ea5ae8f244deab2de26fecee8ddc77192",
     "schedules/personal/2026-12-18.html": "ba96e55c98b2d6719e2a4a03373622f518668fcc93577602017fc394f08d703e",
     "schedules/personal/2026-12-19.html": "5ccb382a9bbc1b174812241d499f38fff4b8d07850788434372ceec2d9db9ea8",
-    "sw.js": "b3795165e0b21b87a5f3dbc13cefa847412126f2dfb3dc0c845e2f054d579c2f",
+    "sw.js": "c8a823b9eb4896acbe05aaeb491bdb0709a272342b29f99b7c7e4aed47c0396e",
     "topics/index.html": "29e6e2a9bdc39b02576ac288c6fe1f3bb0feaa69cc3be165efda05d2b5b4a645",
     "topics/informatics-10-1h/computer-safety-and-principles-of-operation.html": "90bc8873d554d7c146a822df93eb00ce84cfbb40a2187446fd953ff00c895b0d",
     "topics/informatics-10-1h/computer-technology-development-trends.html": "bf4785a94fb889c315b04dd7df9e364b5acf084b207e79bc02f9d2ecc67b81ad",
@@ -1872,5 +1872,5 @@
     "topics/spo/system-programming/index.html": "44e265a833329abe4c121241669040f71abb41624461e1dfb29cd5329819ed39",
     "topics/spo.html": "769cbc840f431299b15d7cfbdadea9ca5ad5e088bdd5e9d5a3dc0e8aacab31c8"
   },
-  "manifest_digest": "42847a17f229f094e8377ea3cd7ae3d5cce9c380dfa029632eef250ea64f58a2"
+  "manifest_digest": "2f19cbfcb8e69dfa4c83f3a0ab163801408e8225bb63bb24e6a20e70220be2cd"
 }
