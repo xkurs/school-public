@@ -160,23 +160,9 @@ body {
     margin-left: max(2rem, 50vw - 36rem);
   }
 }
-.catalog-intro:not([hidden]) {
+.catalog-intro {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   margin-bottom: calc(clamp(1rem, 3vw, 2rem) + .5rem);
-}
-.catalog-intro span {
-  font: 650 clamp(.75rem, 1.5vw, .875rem)/1.4 system-ui, sans-serif;
-  color: #195aa2;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  margin: 0;
-}
-.catalog-intro h2 {
-  font: normal clamp(1.5rem, 7vw, 3rem)/1.05 Georgia, serif;
-  letter-spacing: -.035em;
-  margin: 0 0 .45rem;
 }
 .orbits {
   width: 38%;
@@ -219,7 +205,7 @@ details[open] .discipline span:last-child { transform: rotate(45deg); }
 #course-search {
   flex: 1;
   min-width: 0;
-  margin-inline-end: clamp(.25rem, 1.5vw, 1rem);
+  margin-inline: clamp(.25rem, 1.5vw, 1rem);
   height: 2.75rem;
   padding: .5rem .5rem .5rem 2.4rem;
   width: 100%;
@@ -637,7 +623,8 @@ aside.callout {
   gap: .25rem;
 }
 /* Align the visible icon strokes with the content while keeping full tap targets. */
-.top-links input[hidden] + a { margin-inline-start: -.525rem; }
+.top-links a:first-child { margin-inline-start: -.525rem; }
+.top-links input[hidden] + a { margin-inline-start: auto; }
 .top-links a:last-child { margin-inline: 0 -.6rem; }
 :is(.top-links, .site-footer) svg {
   width: 1.875rem;
@@ -649,7 +636,7 @@ aside.callout {
   justify-content: center;
   min-height: 2.75rem;
   min-width: 2.75rem;
-  color: #123868;
+  color: #647e99;
   text-decoration: none;
 }
 .top-links a:is(:hover, :focus-visible) {
