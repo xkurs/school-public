@@ -216,22 +216,30 @@ details[open] .discipline span:last-child { transform: rotate(45deg); }
 #search { margin: 0 0 1.25rem; scroll-margin-top: 15rem; }
 #search [role=status]:empty { display: none; }
 #search summary { padding: 1rem 0; cursor: pointer; font-weight: 600; }
-#search input {
-  padding: .75rem .9rem .75rem 2.7rem;
+#course-search {
+  flex: 1;
+  min-width: 0;
+  margin-inline-end: clamp(.25rem, 1.5vw, 1rem);
+  height: 2.75rem;
+  padding: .5rem .5rem .5rem 2.4rem;
   width: 100%;
   background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352667c' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat .85rem center / 1.2rem;
   border: 1px solid #d4deea;
   border-radius: .55rem;
   font: inherit;
 }
-#search input:focus { outline: 2px solid #72869a; outline-offset: -2px; }
-#search input::placeholder { color: #52667c; }
+@media (max-width: 22rem) {
+  #course-search { background-image: none; padding-inline: .5rem; }
+}
+#course-search:focus { outline: 2px solid #72869a; outline-offset: -2px; }
+#course-search::placeholder { color: #52667c; }
 #search ul {
   padding: 0;
   padding-inline-end: max(0px, 4.25rem + env(safe-area-inset-right, 0px) - (100vw - 100%) / 2);
   list-style: none;
 }
-#search li { padding: .6rem 0; }
+#search li { padding: .6rem 0; overflow-wrap: anywhere; }
+#search ul { list-style: none; }
 #calendar:not(:target):not(.month-view), .catalog-view:has(+ #calendar:target) { display: none; }
 #calendar { scroll-margin-top: 12rem; }
 
@@ -629,8 +637,8 @@ aside.callout {
   gap: .25rem;
 }
 /* Align the visible icon strokes with the content while keeping full tap targets. */
-.top-links a:first-child { margin-inline-start: -.525rem; }
-.top-links a:last-child { margin-inline: auto -.6rem; }
+.top-links input[hidden] + a { margin-inline-start: -.525rem; }
+.top-links a:last-child { margin-inline: 0 -.6rem; }
 :is(.top-links, .site-footer) svg {
   width: 1.875rem;
   height: 1.875rem;

@@ -9,7 +9,8 @@
 
   function update() {
     // Measure the content without the space reserved below it for the button.
-    const end = main.getBoundingClientRect().bottom + window.scrollY;
+    const content = main.hidden ? document.getElementById('search') : main;
+    const end = content.getBoundingClientRect().bottom + window.scrollY;
     const overflow = Math.round(end) - document.documentElement.clientHeight;
     footer.toggleAttribute('data-overflow', overflow > 0);
     threshold = overflow > 0 ? Math.min(96, overflow) : Infinity;
@@ -20,6 +21,8 @@
   for (const element of [document.querySelector('.site-header'), document.querySelector('.top-links'), main]) {
     observer.observe(element, { box: 'border-box' });
   }
+  const search = document.getElementById('search');
+  if (search) observer.observe(search);
   window.addEventListener('resize', update);
   window.addEventListener('scroll', updateVisibility, { passive: true });
   window.addEventListener('pageshow', update);
