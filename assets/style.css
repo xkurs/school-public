@@ -518,7 +518,7 @@ div.arithmatex {
   padding: .75rem 1rem;
   border: 1px solid #d5e5f6;
   border-radius: .5rem;
-  background: #f2f8ff;
+  background: #fff;
   color: #174d82;
   font: inherit;
   font-size: clamp(1.1rem, 2.4vw, 1.25rem);
@@ -547,7 +547,6 @@ div.arithmatex {
 #catalog details[open] > summary,
 .article-toggle:hover,
 .article-toggle[aria-expanded="true"] {
-  background: #e5f2ff;
   border-color: #83aed7;
 }
 
