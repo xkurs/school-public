@@ -548,6 +548,8 @@ div.arithmatex {
 }
 
 .article-toggle::before {
+  order: 1;
+  margin-inline-start: auto;
   content: "";
   flex: none;
   width: .45em;
