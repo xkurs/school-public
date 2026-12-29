@@ -161,6 +161,7 @@ body {
   }
 }
 .catalog-intro {
+  justify-content: center;
   display: flex;
   margin-bottom: calc(clamp(1rem, 3vw, 2rem) + .5rem);
 }
