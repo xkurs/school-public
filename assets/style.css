@@ -160,16 +160,13 @@ body {
     margin-left: max(2rem, 50vw - 36rem);
   }
 }
-.catalog-intro {
-  justify-content: center;
-  display: flex;
-  margin-bottom: calc(clamp(1rem, 3vw, 2rem) + .5rem);
-}
-.orbits {
+.catalog-qr {
+  display: block;
   width: 38%;
   max-width: 18rem;
-  color: #165fba;
+  margin: calc(clamp(1rem, 3vw, 2rem) + .5rem) auto 0;
 }
+.orbits { display: block; width: 100%; color: #165fba; }
 #catalog {
   scroll-margin-top: 1rem;
   border-bottom: 1px solid #d4deea;
